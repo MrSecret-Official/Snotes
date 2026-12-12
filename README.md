@@ -5,7 +5,7 @@ es privado.
 
 Snotes guarda y entiende recetas, instrucciones, recibos, notas de voz y cualquier archivo: PDF, Word, hojas de
 cálculo, presentaciones, Markdown, imágenes y audio. Todo vive en tu dispositivo: sin cuenta, sin anuncios y sin
-telemetría.
+telemetría propia.
 
 ## Qué hace
 
@@ -53,19 +53,48 @@ el SHA-256 de `SHA256SUMS.txt`:
 Get-FileHash .\Snotes-1.0.0-windows-x64.zip -Algorithm SHA256
 ```
 
-Para actualizar, descomprime la versión nueva encima de la anterior. Tus notas no están en esa carpeta, así que no se
-tocan.
+Para actualizar, cierra Snotes y descomprime la versión nueva encima de la anterior, reemplazando los archivos. Tus
+notas y ajustes están en otra carpeta (`%APPDATA%\Secret Studios\Snotes`), así que no se tocan.
+
+## Lo que tienes guardado
+
+Actualizar conserva tus notas, carpetas, adjuntos y ajustes:
+
+- Si una versión nueva necesita reorganizar la base de datos, lo hace de una vez (o todo o nada) y antes intenta
+  guardar una copia de ella en la misma carpeta. Esa copia se borra la primera vez que abres ese perfil pasados 30
+  días; hasta entonces conserva también lo que borres en ese tiempo.
+- Una versión anterior no abre los datos de una más nueva: te avisa y no toca nada.
+- Si dos dispositivos tienen versiones distintas y la nueva cambió la forma de sincronizar, el que va por detrás deja
+  de sincronizar y te pide actualizar, en vez de pisar lo que escribió el otro.
+- Un respaldo hecho con una versión más nueva no se restaura a medias: la app te pide actualizar.
 
 ## Actualizaciones
 
 Snotes puede avisarte cuando hay una versión nueva: Ajustes › Acerca de › «Buscar versiones nuevas», apagado de serie.
-Solo pregunta a `api.github.com`, sin cuenta ni datos tuyos, y nunca descarga ni instala nada por su cuenta.
+Solo pregunta a `api.github.com`, sin cuenta ni datos tuyos (GitHub ve tu dirección IP y la hora), y nunca descarga ni
+instala nada por su cuenta.
 
 ## Privacidad
 
-Sin configurar nada, Snotes no se conecta a ningún sitio. Cada conexión posible (sincronizar, respaldar, compartir en
-directo, buscar tu servidor en la red de casa o buscar versiones nuevas) empieza cuando tú la activas. Las fuentes y
-los iconos van dentro de la app.
+Sin configurar nada, Snotes no se conecta a ningún sitio. Cada conexión empieza cuando tú la activas: iniciar sesión
+con Google, sincronizar, respaldar, compartir en directo, buscar tu servidor en la red de casa o buscar versiones
+nuevas. Las fuentes y los iconos van dentro de la app.
+
+Lo que conviene saber:
+
+- **En tu dispositivo** las notas, los adjuntos y las contraseñas que guardes para sincronizar están sin cifrar. Los
+  protege tu sistema: tu cuenta de usuario, BitLocker o el cifrado del teléfono. El bloqueo con PIN o huella impide
+  abrir Snotes, no cifra los datos.
+- **Al sincronizar con cifrado**, el destino no puede leer tus notas, pero ve cuántas hay, su tamaño y cuándo cambian.
+  Sin cifrado, quien gestiona el destino (Google, tu proveedor de Nextcloud) puede leerlas.
+- **En directo**, el servidor no puede leer el texto, pero ve cuándo y cuánto se escribe y en qué parte, los cursores,
+  cuántas personas hay y sus direcciones IP.
+- **Borrar para siempre** quita la nota de este dispositivo y, al sincronizar, de los demás. Pero vuelve si
+  restauras un respaldo que la tenía, Google Drive y Nextcloud pueden guardar versiones anteriores un tiempo, y la
+  copia de antes de actualizar la conserva hasta 30 días.
+- **Leer el texto de las fotos** en Android usa ML Kit de Google, en el teléfono. Snotes quita su envío de métricas
+  a Google, pero aún no está comprobado con tráfico real, así que la función empieza apagada. En Android, Google
+  Play Services puede descargar por su cuenta el selector de fotos del sistema.
 
 ---
 
