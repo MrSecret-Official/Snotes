@@ -1,7 +1,11 @@
 # Snotes
 
-Notas privadas de **Secret Studios** para Windows y Android. Aquí se publican las versiones firmadas; el código fuente
-es privado.
+Notas privadas de **Secret Studios** para Windows y Android. Aquí se publican las versiones firmadas, el servidor
+Snotes y las guías para montarlo. El código de la app es privado.
+
+Web: [mrsecret-official.github.io/Snotes](https://mrsecret-official.github.io/Snotes/) ·
+[Privacidad](https://mrsecret-official.github.io/Snotes/privacidad/) ·
+[Aviso legal](https://mrsecret-official.github.io/Snotes/legal/)
 
 Snotes guarda y entiende recetas, instrucciones, recibos, notas de voz y cualquier archivo: PDF, Word, hojas de
 cálculo, presentaciones, Markdown, imágenes y audio. Todo vive en tu dispositivo: sin cuenta, sin anuncios y sin
@@ -55,6 +59,18 @@ Get-FileHash .\Snotes-1.0.1-windows-x64.zip -Algorithm SHA256
 
 Para actualizar, cierra Snotes y descomprime la versión nueva encima de la anterior, reemplazando los archivos. Tus
 notas y ajustes están en otra carpeta (`%APPDATA%\Secret Studios\Snotes`), así que no se tocan.
+
+## Tu propio servidor
+
+Puedes sincronizar con un servidor tuyo en casa: una Raspberry Pi, otro ordenador o un NAS. Las
+[guías paso a paso](guias/README.md) te llevan desde cero, sin conocimientos técnicos:
+
+- [Raspberry Pi](guias/raspberry-pi.md), desde una recién comprada.
+- [Otro ordenador o un NAS](guias/otro-equipo.md): Windows, Linux, macOS o Docker.
+- [Nextcloud](guias/nextcloud.md) y [otros servicios WebDAV](guias/webdav.md).
+- [Usarlo fuera de casa](guias/fuera-de-casa.md) y [si algo no va](guias/problemas.md).
+
+El servidor está en [`servidor/`](servidor/README.md): un solo archivo de Python 3, sin dependencias.
 
 ## Lo que tienes guardado
 

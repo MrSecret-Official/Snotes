@@ -1,0 +1,41 @@
+[Unit]
+Description=Snotes Server (sincronización y respaldos de Snotes)
+Documentation=file:///opt/snotes/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=snotes
+Group=snotes
+EnvironmentFile=/etc/snotes/server.env
+ExecStart=/usr/bin/python3 /opt/snotes/snotes_server.py
+Restart=on-failure
+RestartSec=5
+
+# Endurecimiento
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/snotes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
