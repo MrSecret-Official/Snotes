@@ -35,7 +35,7 @@ Con el **cifrado de extremo a extremo**, Snotes cifra cada nota en tu dispositiv
 sale de una frase que eliges tú. El servidor solo guarda datos ilegibles. Lo único que sigue a la vista es cuántos
 elementos hay, cuánto ocupan y cuándo cambian.
 
-Dos cosas importantes:
+Tres cosas importantes:
 
 - Usa la misma frase en todos tus dispositivos.
 - Si pierdes la frase, nadie podrá descifrar lo cifrado, ni tú ni Secret Studios: Snotes no la guarda en ningún otro
