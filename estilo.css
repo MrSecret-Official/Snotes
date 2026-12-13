@@ -640,6 +640,11 @@ li + li {
   font: var(--type-small);
 }
 
+/* «En Windows», «En Android»: el subtítulo va pegado a sus pasos. */
+.accion-nota .pasos-titulo {
+  margin-bottom: var(--s-4);
+}
+
 /* Lo que guarda y entiende: lista en dos columnas con sitio. */
 .lista-doble {
   padding-left: 1.4em;
