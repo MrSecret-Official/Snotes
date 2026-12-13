@@ -210,7 +210,7 @@ instalador desde ella.
    python3 snotes_server.py --version
    ```
 
-   Deberías ver `Snotes Server` y su número de versión, por ejemplo `Snotes Server 1.2.1`.
+   Deberías ver `Snotes Server` y su número de versión, por ejemplo `Snotes Server 1.2.2`.
 
 6. Piensa la contraseña del servidor. Es la que escribirás en Snotes en cada dispositivo. Reglas:
    - al menos 12 caracteres (mejor 20 o más);
@@ -244,7 +244,7 @@ instalador desde ella.
 10. Al terminar verás un resumen parecido a este:
 
     ```text
-    Snotes Server está en marcha (1.2.1).
+    Snotes Server está en marcha (1.2.2).
       Dirección:  http://192.168.1.40:8787/dav/
       Usuario:    snotes
       Nombre:     snotes
@@ -290,7 +290,7 @@ Qué ha hecho el instalador, por si te lo preguntas:
    Entre ellas deberías ver una parecida a esta:
 
    ```text
-   INFO Snotes Server 1.2.1 listo: http://192.168.1.40:8787/dav/ (edición en directo en /collab/)
+   INFO Snotes Server 1.2.2 listo: http://192.168.1.40:8787/dav/ (edición en directo en /collab/)
    ```
 
 3. Comprueba que pide contraseña y que acepta la tuya. Escribe esta orden y, cuando te la pida, escribe la contraseña
@@ -396,8 +396,8 @@ Deberías ver al menos una carpeta `snotes`. Son tus notas, cifradas: aunque abr
 En cada uno de tus otros dispositivos, conectado al wifi de casa, repite los pasos A, B y C. Escribe exactamente la
 misma frase de cifrado. Al pulsar «Sincronizar ahora», el dispositivo descarga tus notas.
 
-Si se te olvida escribir la frase antes de sincronizar, verás «Falta la frase de cifrado.». Escríbela, pulsa
-«Guardar» y vuelve a sincronizar.
+Si se te olvida escribir la frase antes de sincronizar, verás «Falta la frase de cifrado.». Escríbela y pulsa
+«Guardar»: verás «Frase guardada. Sincronizando…» y sigue sola.
 
 En el grupo «Cuándo», «Sincronizar automáticamente» viene activado: Snotes sincroniza poco después de cada cambio, al
 abrir la app y cada cierto tiempo. No tienes que hacer nada más.
@@ -485,10 +485,10 @@ En la columna `Avail` verás el espacio libre.
 Cuando se publique una versión nueva del servidor:
 
 1. Entra en la Raspberry por SSH.
-2. Entra en la carpeta donde descargaste los archivos:
+2. Entra en la carpeta de los archivos del servidor. Si lo instalaste de otra forma, esta orden la crea:
 
    ```bash
-   cd ~/snotes-servidor
+   mkdir -p ~/snotes-servidor && cd ~/snotes-servidor
    ```
 
 3. Descarga los archivos nuevos (sustituyen a los anteriores). La orden va en una sola línea:
@@ -507,19 +507,25 @@ Cuando se publique una versión nueva del servidor:
    sudo bash install-pi.sh
    ```
 
-   Normalmente no te pide contraseña: verás «Se mantiene la contraseña ya configurada.». Si la que tenías es de
-   menos de 12 caracteres, verás «La contraseña que tenías es demasiado corta para esta versión. Elige otra y ponla
-   después en Snotes.»: elige una nueva como en el paso 6 y escríbela luego en «Contraseña» en Snotes, en todos tus
-   dispositivos. Al final verás, con el número
-   de la versión nueva entre paréntesis:
+   Normalmente no te pide contraseña: verás «Se mantiene la contraseña ya configurada.». Al final verás, con el
+   número de la versión nueva entre paréntesis:
 
    ```text
-   Snotes Server actualizado y en marcha (1.2.1). Tu configuración y tus datos siguen igual.
+   Snotes Server actualizado y en marcha (1.2.2). Tu configuración y tus datos siguen igual.
    ```
 
-   No tienes que repetir nada: se conservan la contraseña, el usuario, el puerto, el nombre y cualquier línea que
-   hubieras añadido a `/etc/snotes/server.env` (por ejemplo `SNOTES_BIND`, de la guía para usarlo fuera de casa).
-   Tus datos no se tocan y el servidor se reinicia solo con la versión nueva. En Snotes no hace falta cambiar nada.
+   Si la que tenías es de menos de 12 caracteres, verás «La contraseña que tenías es demasiado corta para esta
+   versión. Elige otra y ponla después en Snotes.»: elige una nueva como en el paso 6 y escríbela luego en cada
+   dispositivo, en «Ajustes › Sincronización › Conexiones › Servidor › Editar › Contraseña». En ese caso, al final
+   verás:
+
+   ```text
+   Snotes Server actualizado y en marcha (1.2.2). Tus datos siguen igual; la contraseña es la nueva.
+   ```
+
+   Si no te pidió contraseña, no tienes que repetir nada: se conservan la contraseña, el usuario, el puerto, el nombre
+   y cualquier línea que hubieras añadido a `/etc/snotes/server.env` (por ejemplo `SNOTES_BIND`, de la guía para
+   usarlo fuera de casa). Tus datos no se tocan y el servidor se reinicia solo con la versión nueva.
 
 Aprovecha para actualizar también el sistema de vez en cuando, con `sudo apt update` y después
 `sudo apt full-upgrade -y`, como en el paso 5.

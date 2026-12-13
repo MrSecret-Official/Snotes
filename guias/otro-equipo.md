@@ -82,7 +82,7 @@ En Linux con systemd se usa el mismo instalador que en la Raspberry Pi, y hace e
    python3 snotes_server.py --version
    ```
 
-   Deberías ver `Snotes Server` y su versión, por ejemplo `Snotes Server 1.2.1`.
+   Deberías ver `Snotes Server` y su versión, por ejemplo `Snotes Server 1.2.2`.
 
 8. Ejecuta el instalador:
 
@@ -92,7 +92,7 @@ En Linux con systemd se usa el mismo instalador que en la Raspberry Pi, y hace e
 
 9. Escribe dos veces la contraseña del servidor cuando te la pida: al menos 12 caracteres, sin comillas ni barras
    invertidas. Lo más cómodo son letras, números y guiones.
-10. Al terminar verás `Snotes Server está en marcha (1.2.1).` (con la versión que toque) y, debajo, la dirección,
+10. Al terminar verás `Snotes Server está en marcha (1.2.2).` (con la versión que toque) y, debajo, la dirección,
     por ejemplo `http://192.168.1.50:8787/dav/`. Apúntala.
 11. Comprueba que está activo:
 
@@ -179,7 +179,7 @@ En la configuración de energía de tu escritorio, desactiva la suspensión auto
    py snotes_server.py --version
    ```
 
-   Deberías ver `Snotes Server` y su versión, por ejemplo `Snotes Server 1.2.1`.
+   Deberías ver `Snotes Server` y su versión, por ejemplo `Snotes Server 1.2.2`.
 
 ### Probarlo a mano
 
@@ -200,7 +200,7 @@ En la configuración de energía de tu escritorio, desactiva la suspensión auto
 3. Deberías ver líneas como estas:
 
    ```text
-   2026-12-13 10:00:00,000 INFO Snotes Server 1.2.1 listo: http://192.168.1.50:8787/dav/ (edición en directo en /collab/)
+   2026-12-13 10:00:00,000 INFO Snotes Server 1.2.2 listo: http://192.168.1.50:8787/dav/ (edición en directo en /collab/)
    2026-12-13 10:00:00,001 INFO Datos en C:\Users\tu-usuario\SnotesServer\datos
    ```
 
@@ -365,7 +365,7 @@ anterior) y ejecuta la tarea otra vez. Tus datos, en `SnotesServer\datos`, no se
    python3 snotes_server.py --version
    ```
 
-   Deberías ver `Snotes Server 1.2.1` o la versión que toque.
+   Deberías ver `Snotes Server 1.2.2` o la versión que toque.
 
 5. Arranca el servidor para probarlo (cambia la contraseña por la tuya, de al menos 12 caracteres: desde la versión
    1.2.2, con menos el servidor no arranca). El espacio al principio de la línea hace que la contraseña no quede

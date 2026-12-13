@@ -24,7 +24,7 @@ Guía paso a paso, desde una Raspberry recién comprada:
 [guías de Snotes › Raspberry Pi](https://github.com/MrSecret-Official/Snotes/blob/main/guias/raspberry-pi.md). En resumen, en la Raspberry:
 
 ```bash
-mkdir -p ~/snotes-server && cd ~/snotes-server
+mkdir -p ~/snotes-servidor && cd ~/snotes-servidor
 curl -fsSLO https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/install-pi.sh
 sudo bash install-pi.sh
 ```
@@ -34,10 +34,19 @@ sistema `snotes`, instala el servidor en `/opt/snotes`, guarda los datos en `/va
 contraseña (se guarda en `/etc/snotes/server.env`, legible solo por root) y deja el servicio activo al arrancar. Al
 terminar muestra la dirección, por ejemplo `http://192.168.1.40:8787/dav/`.
 
-**Para actualizar**, vuelve a ejecutar `sudo bash install-pi.sh` con el script nuevo. Se conservan la contraseña,
-el usuario, el puerto, el nombre, la carpeta de datos y cualquier otra línea de `/etc/snotes/server.env`; el
-servicio se reinicia con la versión nueva. Para cambiar un valor al actualizar, pásalo delante, por ejemplo
-`sudo SNOTES_NAME=salon bash install-pi.sh`.
+**Para actualizar**, vuelve a descargar los cuatro archivos en la misma carpeta y ejecuta el instalador. No basta
+con bajar solo el script: usaría el `snotes_server.py` viejo que ya tienes en la carpeta.
+
+```bash
+mkdir -p ~/snotes-servidor && cd ~/snotes-servidor
+curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}
+sudo bash install-pi.sh
+```
+
+Se conservan la contraseña, el usuario, el puerto, el nombre, la carpeta de datos y cualquier otra línea de
+`/etc/snotes/server.env`; el servicio se reinicia con la versión nueva. Si la contraseña guardada tiene menos de 12
+caracteres, el instalador pide una nueva: escríbela después en Snotes, en cada dispositivo. Para cambiar un valor al
+actualizar, pásalo delante, por ejemplo `sudo SNOTES_NAME=salon bash install-pi.sh`.
 
 Comandos útiles:
 

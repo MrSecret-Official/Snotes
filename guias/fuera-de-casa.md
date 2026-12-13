@@ -275,7 +275,7 @@ pasar por el túnel o por el proxy.
    Entre las líneas deberías ver estas dos (cada una lleva delante la fecha y otros datos):
 
    ```text
-   Snotes Server 1.2.1 listo: http://127.0.0.1:8787/dav/ …
+   Snotes Server 1.2.2 listo: http://127.0.0.1:8787/dav/ …
    Búsqueda en red local desactivada: solo escucha en este equipo.
    ```
 

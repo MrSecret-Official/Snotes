@@ -272,10 +272,11 @@ quitaste el acceso de Snotes desde tu cuenta.
 
 1. Entra en «Ajustes › Sincronización». Si pulsas «Hay que volver a conectar» en la barra lateral, Snotes te lleva
    ahí directamente.
-2. En el grupo «Conexiones», en la fila «Google Drive», pulsa «Editar».
+2. Baja hasta el grupo «Google Drive», que ya está abierto. Si no lo ves, en «Conexiones», fila «Google Drive», pulsa
+   «Editar».
 3. En el grupo «Google Drive» verás «Hay que volver a iniciar sesión» y tu correo. Pulsa «Iniciar sesión con Google».
-4. Elige la misma cuenta de antes. Si Google te enseña casillas con lo que pide Snotes, márcalas todas y pulsa
-   «Continuar».
+4. Elige la misma cuenta de antes. Si Google te enseña casillas con lo que pide Snotes, márcalas todas y pulsa el
+   botón para seguir («Continuar» o «Permitir»).
 5. Verás «Conectado como» seguido de tu correo, y Snotes vuelve a sincronizar solo.
 
 ### «Google no le dio a Snotes todos los permisos…»
@@ -286,9 +287,10 @@ las casillas.».
 Al iniciar sesión, Google te enseñó casillas con lo que pide Snotes y alguna se quedó sin marcar. Sin ellas, Snotes no
 puede guardar tus notas en Drive.
 
-1. En «Ajustes › Sincronización › Conexiones», en la fila «Google Drive», pulsa «Configurar» (o «Editar»).
+1. En «Ajustes › Sincronización», baja hasta el grupo «Google Drive». Si no está abierto, pulsa «Configurar» en la
+   fila «Google Drive» de «Conexiones».
 2. Pulsa otra vez «Iniciar sesión con Google».
-3. Cuando Google te enseñe las casillas, márcalas todas y pulsa «Continuar».
+3. Cuando Google te enseñe las casillas, márcalas todas y pulsa el botón para seguir («Continuar» o «Permitir»).
 
 Snotes solo puede ver y cambiar lo que crea él mismo en tu Drive, no el resto de tus archivos.
 
@@ -339,8 +341,7 @@ El servidor ya tiene notas cifradas y este dispositivo todavía no tiene la fras
 
 1. En «Ajustes › Sincronización», baja hasta «Cifrado de extremo a extremo».
 2. Escribe la frase en el campo de «Frase de cifrado», exactamente igual que en tus otros dispositivos.
-3. Pulsa «Guardar».
-4. Pulsa «Sincronizar ahora».
+3. Pulsa «Guardar». Verás «Frase guardada. Sincronizando…» y la sincronización sigue sola.
 
 ### «La frase de cifrado no es correcta.» o «La frase de cifrado no coincide.»
 

@@ -86,7 +86,8 @@ UPDATING=no
 PORT="${SNOTES_PORT:-$(current SNOTES_PORT)}";       PORT="${PORT:-8787}"
 DAV_USER="${SNOTES_USER:-$(current SNOTES_USER)}";   DAV_USER="${DAV_USER:-snotes}"
 NAME="${SNOTES_NAME:-$(current SNOTES_NAME)}";       NAME="${NAME:-$(hostname)}"
-PASSWORD="${SNOTES_PASSWORD:-$(current SNOTES_PASSWORD)}"
+OLD_PASSWORD="$(current SNOTES_PASSWORD)"
+PASSWORD="${SNOTES_PASSWORD:-$OLD_PASSWORD}"
 
 if ! [[ "$PORT" =~ ^[1-9][0-9]{0,4}$ ]] || (( PORT > 65535 )); then
   echo "El puerto «$PORT» no es válido (1-65535)." >&2
@@ -119,6 +120,9 @@ while [[ -z "$PASSWORD" ]]; do
   if [[ "$P1" =~ ^[[:space:]] || "$P1" =~ [[:space:]]$ ]]; then echo "Sin espacios al principio ni al final."; continue; fi
   PASSWORD="$P1"
 done
+# Al actualizar con otra contraseña (la antigua era corta o llega en SNOTES_PASSWORD), hay que escribirla en Snotes.
+PASSWORD_CHANGED=no
+if [[ $UPDATING == yes && "$PASSWORD" != "$OLD_PASSWORD" ]]; then PASSWORD_CHANGED=yes; fi
 # systemd interpreta comillas y barras invertidas en EnvironmentFile y quita los espacios de los extremos.
 for value in "$PASSWORD" "$DAV_USER" "$NAME"; do
   if [[ "$value" == *[\"\'\\]* || "$value" =~ [[:cntrl:]] ]]; then
@@ -180,7 +184,9 @@ BIND="$(current SNOTES_BIND)"
 LOCAL_ONLY=no
 case "$BIND" in 127.*|localhost|::1) LOCAL_ONLY=yes ;; esac
 echo
-if [[ $UPDATING == yes ]]; then
+if [[ $PASSWORD_CHANGED == yes ]]; then
+  echo "Snotes Server actualizado y en marcha ($VERSION). Tus datos siguen igual; la contraseña es la nueva."
+elif [[ $UPDATING == yes ]]; then
   echo "Snotes Server actualizado y en marcha ($VERSION). Tu configuración y tus datos siguen igual."
 else
   echo "Snotes Server está en marcha ($VERSION)."
@@ -194,7 +200,11 @@ echo "  Usuario:    $DAV_USER"
 echo "  Nombre:     $NAME"
 echo "  Datos:      $(current SNOTES_DATA)"
 echo
-if [[ $LOCAL_ONLY == no ]]; then
+if [[ $PASSWORD_CHANGED == yes ]]; then
+  echo "En Snotes, en cada dispositivo: Ajustes › Sincronización › Conexiones › Servidor › Editar, y escribe la contraseña nueva en «Contraseña»."
+elif [[ $UPDATING == no && $LOCAL_ONLY == no ]]; then
   echo "En Snotes: Ajustes › Sincronización › Conexiones › Servidor › Configurar › Buscar."
+fi
+if [[ $LOCAL_ONLY == no ]]; then
   echo "Sin HTTPS, la contraseña del servidor y el tráfico viajan sin cifrar por tu red: activa el cifrado de extremo a extremo en Snotes."
 fi
