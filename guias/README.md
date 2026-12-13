@@ -97,8 +97,8 @@ tu cuenta solo guarda el correo, para mostrar cuál está conectada.
 1. En Snotes, entra en «Ajustes › Sincronización».
 2. En el grupo «Conexiones», en la fila «Google Drive», pulsa «Configurar».
 3. Pulsa «Iniciar sesión con Google». En el ordenador se abre tu navegador; en Android, la lista de cuentas de Google
-   del teléfono.
-4. Elige tu cuenta de Google y acepta los permisos que pide Snotes.
+   del teléfono. En Android hace falta una cuenta de Google añadida al teléfono.
+4. Elige tu cuenta de Google. Si Google te enseña casillas con lo que pide Snotes, márcalas todas y pulsa «Continuar».
 5. Si estás en el ordenador, vuelve a Snotes. En los dos casos verás el aviso «Conectado como» seguido de tu correo.
 6. En «Cifrado de extremo a extremo», escribe una frase en «Frase de cifrado» y pulsa «Guardar». Apúntala en un lugar
    seguro.
@@ -110,7 +110,7 @@ cliente de Google Cloud»), que exige crear un proyecto en Google Cloud. Si usas
 otra opción de esta página.
 
 Puedes quitarle el acceso a Snotes cuando quieras: con «Desconectar» en el grupo «Google Drive» o desde tu cuenta de
-Google.
+Google. Si Drive deja de sincronizar, mira [Google Drive](problemas.md#google-drive) en «Problemas frecuentes».
 
 Privacidad: sin cifrado, Google puede leer tus notas. Activa el cifrado de extremo a extremo.
 

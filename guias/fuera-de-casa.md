@@ -179,8 +179,8 @@ Antes de elegirlo, ten en cuenta:
 - **Necesitas un dominio propio** gestionado en Cloudflare.
 - **Límite de tamaño:** en el plan gratuito, cada archivo que se sube no puede pasar de unos 100 MB. Un adjunto más
   grande (un vídeo, un PDF enorme) no se podrá sincronizar.
-- Tu servidor queda accesible desde todo internet: cualquiera puede intentar adivinar la contraseña, y el servidor
-  Snotes no limita los intentos. Usa una contraseña muy larga.
+- Tu servidor queda accesible desde todo internet: cualquiera puede intentar adivinar la contraseña. El servidor
+  Snotes frena los intentos fallidos desde la versión 1.2.2, pero no basta: usa una contraseña muy larga.
 
 Pasos, a grandes rasgos:
 
@@ -197,8 +197,8 @@ Pasos, a grandes rasgos:
 
 Caddy es un servidor web que se pone delante del servidor Snotes y le añade HTTPS con un certificado válido, que pide y
 renueva solo. Es la opción más expuesta: tu Raspberry queda directamente en internet. Cualquiera puede intentar
-adivinar la contraseña, y el servidor Snotes no limita los intentos: usa una contraseña muy larga. Tu dominio queda
-apuntado en registros públicos de certificados.
+adivinar la contraseña; el servidor Snotes frena los intentos fallidos desde la versión 1.2.2, pero no basta: usa una
+contraseña muy larga. Tu dominio queda apuntado en registros públicos de certificados.
 
 Necesitas:
 
@@ -299,8 +299,8 @@ No lo hagas:
   el cifrado de Snotes, también tus notas.
 - **Hay programas que recorren internet sin parar** buscando puertos abiertos. Tu servidor recibiría intentos de
   entrada a los pocos minutos.
-- **El servidor Snotes no limita los intentos de contraseña.** Está pensado para tu red de casa, no para estar solo
-  ante internet.
+- **El servidor Snotes solo frena los intentos de contraseña** (desde la versión 1.2.2). Está pensado para tu red de
+  casa, no para estar solo ante internet.
 - **Snotes no lo aceptaría:** con una dirección de internet, exige `https://`.
 
 Si quieres usar el servidor fuera, usa Tailscale. Es más sencillo y mucho más seguro.

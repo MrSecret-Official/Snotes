@@ -18,24 +18,29 @@ retrasa que los cambios lleguen a los demás.
 - [Sin conexión con el servidor](#sin-conexión-con-el-servidor)
 - [El móvil está en datos y no en el wifi](#el-móvil-está-en-datos-y-no-en-el-wifi)
 - [Contraseña incorrecta o acceso denegado](#contraseña-incorrecta-o-acceso-denegado)
+- [«Demasiados intentos»](#demasiados-intentos)
 - [«…no existe.»](#no-existe)
 - [Certificado no válido](#certificado-no-válido)
 - [«Fuera de tu red, la dirección debe empezar por https://»](#fuera-de-tu-red-la-dirección-debe-empezar-por-https)
 - [«El servidor redirige a otra dirección»](#el-servidor-redirige-a-otra-dirección)
 - [El firewall de Windows](#el-firewall-de-windows)
 - [El iPhone no encuentra el servidor](#el-iphone-no-encuentra-el-servidor)
+- [Google Drive](#google-drive)
 - [La frase de cifrado](#la-frase-de-cifrado)
 - [«Hay datos sin cifrar en un espacio cifrado»](#hay-datos-sin-cifrar-en-un-espacio-cifrado)
 - [Otros avisos del cifrado](#otros-avisos-del-cifrado)
 - [El disco está lleno](#el-disco-está-lleno)
+- [El servidor no se descarga](#el-servidor-no-se-descarga)
 - [El servidor no arranca](#el-servidor-no-arranca)
 - [Los respaldos no se hacen](#los-respaldos-no-se-hacen)
 - [Cómo ver el registro del servidor](#cómo-ver-el-registro-del-servidor)
 
 ## «Sincronizado con avisos»
 
-Lo que ves: en la barra lateral, «Sincronizado con avisos» y la fecha. En «Ajustes › Sincronización», el grupo
-«Estado» dice «Última sincronización:» con la fecha y la hora y, debajo, en ámbar, un aviso como este:
+Lo que ves: al pie de la barra lateral, «Sincronizado con avisos» y la fecha. En el móvil, esa barra es el panel
+«Colecciones»: ábrelo con «Colecciones», el primer botón de la barra de abajo, o con el botón de las tres rayas de
+arriba a la izquierda, y mira al final del panel. En «Ajustes › Sincronización», el grupo «Estado» dice «Última
+sincronización:» con la fecha y la hora y, debajo, en ámbar, un aviso como este:
 
 ```text
 Servidor: Sin conexión con el servidor. Los demás sitios están al día; se volverá a intentar en la próxima sincronización.
@@ -146,6 +151,21 @@ Lo que ves: un mensaje que termina en «acceso denegado. Revisa el usuario, la c
    [Usuario y contraseña del servidor](raspberry-pi.md#usuario-y-contraseña-del-servidor).
 4. **Con Nextcloud y doble verificación**, tu contraseña normal no sirve: crea una contraseña de aplicación (lo explica
    [la guía de Nextcloud](nextcloud.md#2-crear-una-contraseña-de-aplicación)).
+5. **Con Google Drive** no hay usuario ni contraseña que escribir en Snotes: si el mensaje habla de Google Drive, mira
+   [Google Drive](#google-drive).
+
+## «Demasiados intentos»
+
+Lo que ves: un mensaje que termina en «el servidor está ocupado o falló (429). Se reintentará.». En el registro del
+servidor aparece `429` y, si lo pruebas desde el navegador o con `curl`, «Demasiados intentos. Espera un minuto.».
+
+Desde la versión 1.2.2, el servidor Snotes deja de atender un rato cuando recibe varias contraseñas incorrectas
+seguidas, para que nadie pueda probar contraseñas sin parar.
+
+1. Espera un minuto antes de volver a probar.
+2. Corrige la contraseña, como en [Contraseña incorrecta o acceso denegado](#contraseña-incorrecta-o-acceso-denegado).
+3. Si has cambiado la contraseña del servidor, escríbela también en tus otros dispositivos: uno que siga con la
+   antigua provoca este aviso cada vez que intenta sincronizar.
 
 ## «…no existe.»
 
@@ -235,6 +255,82 @@ iPhone y iPad piden permiso antes de dejar a una app hablar con los aparatos de 
 
 Si «Buscar» sigue sin encontrar nada en el iPhone, escribe la dirección a mano: la sincronización funciona igual.
 
+## Google Drive
+
+Con Google Drive no hay servidor ni contraseña en Snotes: Snotes entra en tu Drive con el permiso que le diste al
+iniciar sesión con Google. Casi todo se arregla volviendo a iniciar sesión. Tus notas siguen en tu dispositivo y en
+Drive mientras tanto.
+
+### «Hay que volver a conectar» o «Vuelve a iniciar sesión con Google para seguir usando Drive.»
+
+Lo que ves: al pie de la barra lateral, «Hay que volver a conectar». En «Ajustes › Sincronización», el grupo «Estado»
+dice «Sincronización en pausa.» y debajo el motivo, por ejemplo «Vuelve a iniciar sesión con Google para seguir usando
+Drive.» o «Google ha cerrado la sesión de Snotes. Vuelve a conectar tu cuenta.».
+
+Google ha dejado de aceptar el permiso de Snotes: por ejemplo, porque cambiaste la contraseña de tu cuenta de Google o
+quitaste el acceso de Snotes desde tu cuenta.
+
+1. Entra en «Ajustes › Sincronización». Si pulsas «Hay que volver a conectar» en la barra lateral, Snotes te lleva
+   ahí directamente.
+2. En el grupo «Conexiones», en la fila «Google Drive», pulsa «Editar».
+3. En el grupo «Google Drive» verás «Hay que volver a iniciar sesión» y tu correo. Pulsa «Iniciar sesión con Google».
+4. Elige la misma cuenta de antes. Si Google te enseña casillas con lo que pide Snotes, márcalas todas y pulsa
+   «Continuar».
+5. Verás «Conectado como» seguido de tu correo, y Snotes vuelve a sincronizar solo.
+
+### «Google no le dio a Snotes todos los permisos…»
+
+Lo que ves: «Google no le dio a Snotes todos los permisos. Pulsa otra vez «Iniciar sesión con Google» y marca todas
+las casillas.».
+
+Al iniciar sesión, Google te enseñó casillas con lo que pide Snotes y alguna se quedó sin marcar. Sin ellas, Snotes no
+puede guardar tus notas en Drive.
+
+1. En «Ajustes › Sincronización › Conexiones», en la fila «Google Drive», pulsa «Configurar» (o «Editar»).
+2. Pulsa otra vez «Iniciar sesión con Google».
+3. Cuando Google te enseñe las casillas, márcalas todas y pulsa «Continuar».
+
+Snotes solo puede ver y cambiar lo que crea él mismo en tu Drive, no el resto de tus archivos.
+
+### «Google Drive no deja entrar a Snotes. Vuelve a iniciar sesión con Google.»
+
+Google ha rechazado el permiso de Snotes. Vuelve a iniciar sesión como en
+[el primer apartado](#hay-que-volver-a-conectar-o-vuelve-a-iniciar-sesión-con-google-para-seguir-usando-drive),
+marcando todas las casillas. Si sigue pasando:
+
+- **Con una cuenta del trabajo o del centro de estudios**, puede que quien la administra no deje usar apps como
+  Snotes. Prueba con una cuenta personal.
+- **Con tu propio cliente de Google Cloud** («Usar mi propio cliente de Google Cloud»), comprueba que la API de Drive
+  está activada en tu proyecto.
+
+### Sin espacio en Google Drive
+
+Lo que ves: un mensaje que termina en «no queda espacio en el almacenamiento remoto.», por ejemplo «Subir a Google
+Drive: no queda espacio en el almacenamiento remoto.».
+
+Tu almacenamiento de Google está lleno. Ese espacio lo comparten Drive, Gmail y Google Fotos, y la carpeta oculta de
+Snotes también cuenta, aunque no la veas.
+
+1. Libera espacio: borra en Drive archivos que no necesites y vacía la papelera de Drive, que también ocupa.
+2. Si guardas los respaldos en Drive, en Snotes entra en «Ajustes › Respaldos» y baja el número de «Conservar». Al
+   hacer el siguiente respaldo, se borran los más antiguos.
+3. Si no te basta, amplía tu almacenamiento de Google.
+4. Pulsa «Sincronizar ahora».
+
+### «Google no concedió acceso permanente…»
+
+Lo que ves, al pulsar «Iniciar sesión con Google» (o «Conectar con Google», con tu propio cliente): «No se pudo
+conectar con Google. Google no concedió acceso permanente. Quita el permiso de Snotes en tu cuenta de Google y vuelve a
+conectar.».
+
+Google recuerda un permiso antiguo de Snotes y no le ha dado uno nuevo. Hay que quitar el antiguo:
+
+1. En el navegador, entra en `https://myaccount.google.com/permissions` con la misma cuenta de Google.
+2. Busca Snotes en la lista y pulsa sobre él.
+3. Quítale el acceso.
+4. En Snotes, en «Ajustes › Sincronización › Conexiones», en la fila «Google Drive», pulsa «Configurar» (o «Editar»)
+   y después otra vez «Iniciar sesión con Google». Marca todas las casillas que te enseñe Google.
+
 ## La frase de cifrado
 
 ### «Este espacio está cifrado. Escribe la frase de cifrado para continuar.» o «Falta la frase de cifrado.»
@@ -282,9 +378,13 @@ todas tus notas al día, puedes empezar de cero con una frase nueva:
    ```
 
    Esto borra también los respaldos que guardabas en el servidor (que, sin la frase, tampoco podías abrir).
-4. En el dispositivo con todas las notas, vuelve a conectar el servidor y escribe una **frase nueva**, como la primera
-   vez ([Conectar Snotes](raspberry-pi.md#9-conectar-snotes)). Sincroniza.
-5. Después, conecta los demás dispositivos con la frase nueva.
+4. Si también sincronizabas con Google Drive, borra su carpeta oculta: en un ordenador, en drive.google.com, rueda
+   dentada › Configuración › Gestionar aplicaciones › Snotes › Opciones › la opción de eliminar los datos ocultos de la
+   aplicación. La carpeta «Snotes · Respaldos» no se borra así: si sus respaldos estaban cifrados con la frase
+   perdida, tampoco se pueden abrir y puedes borrarlos a mano.
+5. En el dispositivo con todas las notas, vuelve a conectar el servidor (y Google Drive, si lo usabas) y escribe una
+   **frase nueva**, como la primera vez ([Conectar Snotes](raspberry-pi.md#9-conectar-snotes)). Sincroniza.
+6. Después, conecta los demás dispositivos con la frase nueva.
 
 Esta vez, apunta la frase en papel o en un gestor de contraseñas. Usa una frase larga: una corta se puede adivinar.
 
@@ -368,10 +468,45 @@ No borres archivos a mano dentro de `/var/lib/snotes/Snotes`: Snotes podría int
 Lo que ves: «…no queda espacio en el almacenamiento remoto.». Tu cuota está llena. Libera espacio, vacía la papelera
 del servicio (Nextcloud la cuenta en tu cuota) o amplía tu plan.
 
+### En Google Drive
+
+Mira [Sin espacio en Google Drive](#sin-espacio-en-google-drive).
+
 ### En tu dispositivo
 
 Lo que ves: «No queda espacio en el disco.». El que está lleno es tu móvil u ordenador, no el servidor. Libera espacio
 en el dispositivo y vuelve a sincronizar.
+
+## El servidor no se descarga
+
+Lo que ves: al pegar la orden que descarga el servidor, una línea que empieza por `curl:`, por ejemplo `curl: (22)`, y
+al volver a pegarla sale otra vez.
+
+1. **Comprueba que el equipo tiene internet.** En la Raspberry (o en el equipo donde descargas), escribe:
+
+   ```bash
+   ping -c 3 github.com
+   ```
+
+   En Windows, la orden es `ping -n 3 github.com`. Si hay internet, verás tres líneas con `bytes from` y un tiempo en
+   `ms`. Si ves `Temporary failure in name resolution`, `unknown host` o `100% packet loss`, el equipo no tiene
+   internet: revisa el cable o el wifi, reinicia el router y vuelve a probar. Para reiniciar la Raspberry, escribe
+   `sudo reboot` y vuelve a entrar por SSH al cabo de un par de minutos.
+
+2. **Comprueba la fecha y la hora del equipo.** Escribe:
+
+   ```bash
+   date
+   ```
+
+   Debe salir la fecha y la hora de hoy. Si están mal, las conexiones seguras fallan. La Raspberry pone la hora sola
+   en cuanto tiene internet: espera unos minutos o reiníciala con `sudo reboot` y vuelve a mirar.
+
+3. **Vuelve a probar más tarde.** A veces GitHub, la web donde se publica el servidor, falla un rato. Espera media hora
+   y vuelve a pegar la orden.
+
+4. **Si sigue sin descargarse**, escribe a `mrsecret_official@protonmail.com` y copia en el correo la línea que empieza
+   por `curl:`. No pongas en el correo ninguna contraseña.
 
 ## El servidor no arranca
 
@@ -380,6 +515,11 @@ Mira el registro (siguiente apartado) y busca uno de estos mensajes:
 - **«Error: falta la contraseña. Define SNOTES_PASSWORD o usa --password.»** El servidor no tiene contraseña. En la
   Raspberry, revisa que `/etc/snotes/server.env` tiene la línea `SNOTES_PASSWORD=…`. Si arrancas el servidor a mano,
   define la contraseña antes, como explica [otro equipo](otro-equipo.md).
+- **«Error: la contraseña es demasiado corta. Usa al menos 12 caracteres…».** Desde la versión 1.2.2, el servidor
+  no arranca con una contraseña de menos de 12 caracteres. Pon una más larga donde la tengas guardada y escríbela también en Snotes en
+  todos tus dispositivos. En la Raspberry o en Linux, en `/etc/snotes/server.env`, como explica
+  [Usuario y contraseña del servidor](raspberry-pi.md#usuario-y-contraseña-del-servidor); con Docker, en
+  `snotes.env`; en Windows, en `arrancar.cmd`; en macOS, en el archivo de arranque `.plist`.
 - **«Address already in use»** (en Windows, un mensaje que dice que solo se permite un uso de cada dirección de
   socket). Otro programa ya usa el puerto `8787`, o el servidor ya estaba arrancado en otra
   ventana. Cierra la otra copia, o cambia `SNOTES_PORT` en `/etc/snotes/server.env` (y usa ese puerto en la dirección
@@ -449,7 +589,7 @@ docker logs --tail 50 snotes
 
 Qué buscar: cada vez que un dispositivo se conecta aparece una línea con su IP y lo que pide, y un número de tres
 cifras. `401` es contraseña incorrecta; `404`, una dirección que no existe (suele faltar `/dav/`); `403`, una ruta no
-permitida; `507`, el disco está lleno; `200`, `201`, `204` y `207` son respuestas correctas. Si al sincronizar no aparece ninguna línea nueva, la petición no está
+permitida; `429`, [demasiados intentos](#demasiados-intentos); `507`, el disco está lleno; `200`, `201`, `204` y `207` son respuestas correctas. Si al sincronizar no aparece ninguna línea nueva, la petición no está
 llegando al servidor: el problema está en la red (dirección, wifi, cortafuegos).
 
 El registro nunca guarda títulos, contenido de notas ni contraseñas.

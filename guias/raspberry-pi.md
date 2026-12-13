@@ -191,7 +191,8 @@ instalador desde ella.
    ```
 
    Si todo va bien, no verás ningún mensaje: vuelve a aparecer la línea de siempre. Si ves una línea que empieza por
-   `curl: (22)`, algún archivo no se ha descargado: comprueba la conexión y vuelve a pegar la orden.
+   `curl:`, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira
+   [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
 
    Para pegar en PowerShell: clic derecho o Ctrl y V. En el Terminal del Mac: Comando y V.
 
@@ -355,7 +356,8 @@ conectado a la misma red que la Raspberry: el mismo wifi de casa, no los datos m
    Escríbela entera: con `http://` al principio, `:8787` y `/dav/` al final. Si no pones `http://`, Snotes supone
    `https://` y no podrá conectar. Si quieres saber por qué no la encontró, mira
    [«Buscar» no encuentra el servidor](problemas.md#buscar-no-encuentra-el-servidor).
-8. En «Usuario», escribe `snotes`.
+8. En «Usuario» tiene que poner `snotes`. Se rellena solo al elegir el servidor de la lista; si escribiste la
+   dirección a mano, escríbelo tú.
 9. En «Contraseña», escribe la contraseña del servidor que elegiste al instalar. Se guarda solo en este dispositivo.
 
 ### Paso B: cifrado de extremo a extremo
@@ -439,6 +441,7 @@ El usuario es `snotes`, salvo que lo cambies. Para cambiar el usuario, la contra
 
 4. Muévete con las flechas y cambia lo que quieras: `SNOTES_USER` (usuario), `SNOTES_PASSWORD` (contraseña) o
    `SNOTES_NAME` (nombre que se ve al buscar). No pongas espacios alrededor del `=`, ni comillas ni barras invertidas.
+   La contraseña, de al menos 12 caracteres: desde la versión 1.2.2, con menos el servidor no arranca.
 5. Guarda: pulsa Ctrl y O, y después Intro.
 6. Sal del editor: pulsa Ctrl y X.
 7. Reinicia el servidor para que lea los cambios:
@@ -494,8 +497,9 @@ Cuando se publique una versión nueva del servidor:
    curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}
    ```
 
-   Para pegar en PowerShell: clic derecho o Ctrl y V. Si ves una línea que empieza por `curl: (22)`, algún archivo no
-   se ha descargado: comprueba la conexión y vuelve a pegar la orden.
+   Para pegar en PowerShell: clic derecho o Ctrl y V. Si ves una línea que empieza por `curl:`, algún archivo no
+   se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira
+   [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
 
 4. Vuelve a ejecutar el instalador:
 
@@ -503,7 +507,10 @@ Cuando se publique una versión nueva del servidor:
    sudo bash install-pi.sh
    ```
 
-   Esta vez no te pide contraseña: verás «Se mantiene la contraseña ya configurada.». Al final verás, con el número
+   Normalmente no te pide contraseña: verás «Se mantiene la contraseña ya configurada.». Si la que tenías es de
+   menos de 12 caracteres, verás «La contraseña que tenías es demasiado corta para esta versión. Elige otra y ponla
+   después en Snotes.»: elige una nueva como en el paso 6 y escríbela luego en «Contraseña» en Snotes, en todos tus
+   dispositivos. Al final verás, con el número
    de la versión nueva entre paréntesis:
 
    ```text
@@ -646,8 +653,9 @@ arranque.
 - **Por tu red de casa**, sin HTTPS, la contraseña del servidor viaja sin proteger: cualquiera conectado a tu wifi
   podría verla. Con el cifrado de extremo a extremo, el contenido de tus notas sigue protegido aunque alguien vea ese
   tráfico. Si tienes invitados en tu wifi, dales la red de invitados del router.
-- **El servidor no limita los intentos de contraseña.** Usa una contraseña larga y no abras el servidor a internet
-  sin protección. Para usarlo fuera de casa, sigue [la guía para usarlo fuera de casa](fuera-de-casa.md).
+- **Los intentos de contraseña.** Desde la versión 1.2.2, el servidor frena los intentos fallidos seguidos
+  («Demasiados intentos»), pero eso no basta para estar solo ante internet. Usa una contraseña larga y no abras el
+  servidor a internet sin protección. Para usarlo fuera de casa, sigue [la guía para usarlo fuera de casa](fuera-de-casa.md).
 - **El servidor no se conecta a nada por su cuenta.** Solo responde a tus dispositivos.
 
 ## Compartir notas en directo

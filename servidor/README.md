@@ -7,7 +7,11 @@ WebDAV. Tus notas se quedan en tu casa, en una carpeta que controlas.
 ## Qué hace
 
 - Guarda los archivos que envía Snotes (notas, adjuntos, manifiesto de sincronización y respaldos) en una carpeta.
-- Pide usuario y contraseña en cada petición (HTTP Basic). Sin contraseña no arranca.
+- Pide usuario y contraseña en cada petición (HTTP Basic). Sin contraseña, o con una de menos de 12 caracteres, no
+  arranca.
+- Frena a quien prueba contraseñas: tras 10 fallos en un minuto, cada fallo tarda más en responder (hasta 5
+  segundos), y con 30 responde «Demasiados intentos» hasta que pase el minuto. Cuenta los fallos de todo el servidor,
+  no por dirección, porque detrás de un proxy todas las peticiones llegan de la misma.
 - Responde a la búsqueda automática de Snotes en la red local (UDP 47820), para que no tengas que escribir la IP.
 - Escribe cada archivo de forma atómica: un corte de luz a mitad de una subida no deja archivos a medias.
 - Admite HTTPS si le das un certificado (`--cert` y `--key`).
@@ -144,7 +148,9 @@ sin ella no se puede recuperar.
 
 - **Sin HTTPS**, alguien en tu misma red podría ver el tráfico y la contraseña. Usa HTTPS o, como mínimo, el
   cifrado de extremo a extremo de Snotes (protege el contenido, no la contraseña del servidor).
-- **No limita intentos de acceso.** Usa una contraseña larga y no lo expongas a Internet sin un proxy delante.
+- **Frena los intentos de acceso, pero no los impide del todo**: unos 30 por minuto como mucho. Usa una contraseña
+  larga y no lo expongas a Internet sin un proxy delante. Mientras alguien prueba contraseñas, también tus
+  dispositivos pueden recibir «Demasiados intentos» durante un minuto; Snotes lo reintenta después.
 - **No cifra el disco.** Sin el cifrado de extremo a extremo de Snotes, quien tenga acceso a la tarjeta SD puede
   leer las notas.
 - **No guarda versiones.** Si borras algo en Snotes y se sincroniza, se borra también aquí. Para eso están los

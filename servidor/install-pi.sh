@@ -98,7 +98,13 @@ if [[ -n "${SNOTES_PASSWORD:-}" && ${#SNOTES_PASSWORD} -lt 12 ]]; then
   exit 1
 fi
 if [[ -n "$PASSWORD" && -z "${SNOTES_PASSWORD:-}" ]]; then
-  echo "Se mantiene la contraseña ya configurada."
+  if [[ ${#PASSWORD} -lt 12 ]]; then
+    # Desde la versión 1.2.2 el servidor no arranca con menos de 12 caracteres: se pide una nueva.
+    echo "La contraseña que tenías es demasiado corta para esta versión. Elige otra y ponla después en Snotes."
+    PASSWORD=""
+  else
+    echo "Se mantiene la contraseña ya configurada."
+  fi
 fi
 while [[ -z "$PASSWORD" ]]; do
   # Se lee del terminal: así funciona también con curl … | sudo bash.

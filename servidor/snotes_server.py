@@ -19,6 +19,7 @@ import html
 import ipaddress
 import json
 import logging
+import math
 import os
 import re
 import secrets
@@ -36,11 +37,19 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 DAV_PREFIX = "/dav/"
 DISCOVERY_PORT = 47820
 DISCOVERY_QUERY = b"SNOTES?"
 CHUNK = 1 << 20
+MIN_PASSWORD = 12                  # caracteres como mínimo de la contraseña del servidor
+
+# Intentos fallidos de contraseña, contados para todo el servidor: detrás de un proxy todas las
+# peticiones llegan de 127.0.0.1, así que contar por IP no serviría de nada.
+AUTH_WINDOW = 60.0                 # segundos que cuenta un fallo
+AUTH_FREE = 10                     # fallos en la ventana que se responden sin esperar
+AUTH_MAX_DELAY = 5.0               # a partir de ahí, cada fallo espera 1 s, 2 s… hasta este máximo
+AUTH_BLOCK = 30                    # con tantos fallos en la ventana, 429 sin comprobar la contraseña
 
 # Edición en directo: protocolo.
 COLLAB_PREFIX = "/collab"
@@ -119,6 +128,55 @@ def resolve_dav_path(root: Path, url_path: str) -> Path:
 def _disk_full(e: BaseException) -> bool:
     """Sin espacio en el disco (o la cuota del usuario agotada)."""
     return isinstance(e, OSError) and e.errno in (errno.ENOSPC, getattr(errno, "EDQUOT", errno.ENOSPC))
+
+
+class AuthLimiter:
+    """Frena a quien prueba contraseñas. Seguro entre hilos; el reloj y la espera se pueden cambiar en las pruebas."""
+
+    def __init__(self, window: float = AUTH_WINDOW, free: int = AUTH_FREE, block: int = AUTH_BLOCK,
+                 max_delay: float = AUTH_MAX_DELAY):
+        self.window = window
+        self.free = free
+        self.block = block
+        self.max_delay = max_delay
+        self.clock = time.monotonic
+        self.sleep = time.sleep
+        self.lock = threading.Lock()
+        self.failures: collections.deque = collections.deque()  # instantes de los fallos, en orden
+
+    def _prune(self, now: float) -> None:
+        while self.failures and self.failures[0] <= now - self.window:
+            self.failures.popleft()
+
+    def reserve(self) -> Tuple[Optional[float], int]:
+        """Antes de comprobar una contraseña. El intento cuenta ya como fallo, para que muchas peticiones a la
+        vez no pasen el tope mientras se comprueban. Devuelve (marca, 0) o, si hay demasiados fallos,
+        (None, segundos hasta que deje de haberlos)."""
+        with self.lock:
+            now = self.clock()
+            self._prune(now)
+            if len(self.failures) >= self.block:
+                wait = self.failures[len(self.failures) - self.block] + self.window - now
+                return None, max(1, math.ceil(wait))
+            self.failures.append(now)
+            return now, 0
+
+    def succeeded(self, mark: float) -> None:
+        """La contraseña era buena: se quita solo este intento; los fallos de otros siguen contando."""
+        with self.lock:
+            try:
+                self.failures.remove(mark)
+            except ValueError:
+                pass  # ya había caducado
+
+    def failed(self) -> None:
+        """La contraseña era mala: espera antes de responder, más cuantos más fallos recientes haya.
+        La espera ocurre fuera del cerrojo y solo en el hilo de esta petición."""
+        with self.lock:
+            self._prune(self.clock())
+            extra = len(self.failures) - self.free
+        if extra > 0:
+            self.sleep(min(self.max_delay, float(extra)))
 
 
 def _env_flag(name: str) -> bool:
@@ -653,7 +711,8 @@ class CollabStore:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "SnotesServer/" + VERSION
+    # Sin número de versión ni de Python en la cabecera Server: no se le dice a nadie qué fallos buscar.
+    server_version = "SnotesServer"
     sys_version = ""
     protocol_version = "HTTP/1.1"
     # Sin datos durante este tiempo, la conexión se cierra: una conexión muda no ocupa un hilo
@@ -661,8 +720,12 @@ class Handler(BaseHTTPRequestHandler):
     timeout = 60
     cfg: Config  # se asigna al crear el servidor
     collab: CollabStore  # ídem
+    auth_limiter: AuthLimiter  # ídem
 
     # ── utilidades ──────────────────────────────────────────────
+
+    def version_string(self) -> str:
+        return self.server_version  # la de la biblioteca añadiría un espacio y sys_version
 
     def log_message(self, fmt: str, *args) -> None:  # sin credenciales ni cuerpos
         log.info("%s %s", self.address_string(), _COLLAB_ID.sub(r"\1…", fmt % args).translate(_CONTROL))
@@ -696,23 +759,26 @@ class Handler(BaseHTTPRequestHandler):
     def _error(self, status: int, msg: str = "") -> None:
         self._send(status, (msg or HTTPStatus(status).phrase).encode("utf-8"))
 
+    def _discard(self, remaining: int, limit: int) -> None:
+        """Lee y tira `remaining` bytes del cuerpo, para que el cliente reciba la respuesta y no un reinicio
+        de la conexión. Si pasan de `limit`, o el cuerpo se corta, la conexión se cierra al responder."""
+        if remaining > limit:
+            self.close_connection = True
+            return
+        while remaining > 0:
+            chunk = self.rfile.read(min(CHUNK, remaining))
+            if not chunk:
+                self.close_connection = True
+                return
+            remaining -= len(chunk)
+
     def _drain(self) -> None:
         """Descarta el cuerpo de una petición rechazada para mantener viva la conexión."""
         length = self.headers.get("Content-Length")
         if length and _DIGITS.fullmatch(length):
-            remaining = int(length)
-            if remaining > 64 * CHUNK:
-                self.close_connection = True
-                return
-            while remaining > 0:
-                chunk = self.rfile.read(min(CHUNK, remaining))
-                if not chunk:
-                    break
-                remaining -= len(chunk)
+            self._discard(int(length), 64 * CHUNK)
 
-    def _authorized(self) -> bool:
-        if self.cfg.password is None:
-            return True
+    def _credentials_ok(self) -> bool:
         header = self.headers.get("Authorization", "")
         if not header.startswith("Basic "):
             return False
@@ -727,6 +793,25 @@ class Handler(BaseHTTPRequestHandler):
         ok_pass = hmac.compare_digest(password.encode("utf-8"), self.cfg.password.encode("utf-8"))
         return ok_user and ok_pass
 
+    def _auth_refusal(self) -> Optional[Tuple[int, bytes, dict]]:
+        """None si la petición puede pasar; si no, (estado, cuerpo, cabeceras) de la respuesta.
+        Sin cabecera Authorization no hay intento que contar: muchos clientes WebDAV preguntan primero así.
+        Con demasiados fallos recientes, 429 sin mirar la contraseña; un fallo espera antes de su 401."""
+        if self.cfg.password is None:
+            return None
+        challenge = {"WWW-Authenticate": 'Basic realm="Snotes", charset="UTF-8"'}
+        if self.headers.get("Authorization") is None:
+            return 401, "Se necesita autenticarse.".encode("utf-8"), challenge
+        mark, retry_after = self.auth_limiter.reserve()
+        if mark is None:
+            return (429, "Demasiados intentos. Espera un minuto.".encode("utf-8"),
+                    {"Retry-After": str(retry_after)})
+        if self._credentials_ok():
+            self.auth_limiter.succeeded(mark)
+            return None
+        self.auth_limiter.failed()
+        return 401, "Se necesita autenticarse.".encode("utf-8"), challenge
+
     def _guard(self) -> Optional[Path]:
         """Autenticación y resolución de ruta comunes. Devuelve None si ya respondió."""
         raw = urllib.parse.urlsplit(self.path).path
@@ -734,10 +819,11 @@ class Handler(BaseHTTPRequestHandler):
             self._drain()
             self._error(404, "No encontrado.")
             return None
-        if not self._authorized():
+        refusal = self._auth_refusal()
+        if refusal is not None:
             self._drain()
-            self._send(401, b"Se necesita autenticarse.",
-                       headers={"WWW-Authenticate": 'Basic realm="Snotes", charset="UTF-8"'})
+            status, body, headers = refusal
+            self._send(status, body, headers=headers)
             return None
         try:
             return resolve_dav_path(self.cfg.data, self.path)
@@ -862,9 +948,10 @@ class Handler(BaseHTTPRequestHandler):
         times.append(now)
 
     def _collab_create(self) -> None:
-        if not self._authorized():
-            raise CollabError(401, "Se necesita autenticarse.",
-                              headers={"WWW-Authenticate": 'Basic realm="Snotes", charset="UTF-8"'})
+        refusal = self._auth_refusal()
+        if refusal is not None:
+            status, body, headers = refusal
+            raise CollabError(status, body.decode("utf-8"), headers=headers)
         body = self._read_json(MAX_SNAPSHOT_BODY)
         invite, length, snapshot = body.get("invite"), body.get("length"), body.get("snapshot")
         if type(invite) is not str or not _SHA256_HEX.fullmatch(invite):
@@ -1156,6 +1243,11 @@ class Handler(BaseHTTPRequestHandler):
         if self._is_collab():
             self._collab()
             return
+        # Como el resto de métodos: 404 fuera de /dav/ y contraseña dentro. La app no usa OPTIONS, y los
+        # clientes WebDAV que lo mandan sin credenciales repiten con ellas tras el 401.
+        if self._guard() is None:
+            return
+        self._drain()
         self._send(200, headers={
             "DAV": "1",
             "Allow": "OPTIONS, GET, HEAD, PUT, DELETE, PROPFIND, MKCOL, MOVE",
@@ -1229,19 +1321,22 @@ class Handler(BaseHTTPRequestHandler):
         try:
             fd, tmp_name = tempfile.mkstemp(prefix=".upload-", suffix=".part", dir=str(target.parent))
         except OSError as e:
-            self._drain()
-            self._error(507 if _disk_full(e) else 500,
-                        "El disco del servidor está lleno." if _disk_full(e) else "No se pudo guardar el archivo.")
+            if _disk_full(e):
+                self._discard(size, self.cfg.max_upload)
+                self._error(507, "El disco del servidor está lleno.")
+            else:
+                self._drain()
+                self._error(500, "No se pudo guardar el archivo.")
             return
+        remaining = size
         try:
             with os.fdopen(fd, "wb") as out:
-                remaining = size
                 while remaining > 0:
                     chunk = self.rfile.read(min(CHUNK, remaining))
                     if not chunk:
                         raise ConnectionError("cuerpo incompleto")
+                    remaining -= len(chunk)  # antes de escribir: si el disco se llena, este trozo ya se leyó
                     out.write(chunk)
-                    remaining -= len(chunk)
                 out.flush()
                 os.fsync(out.fileno())
             os.replace(tmp_name, target)
@@ -1250,10 +1345,13 @@ class Handler(BaseHTTPRequestHandler):
                 os.unlink(tmp_name)
             except OSError:
                 pass
-            self.close_connection = True
             if _disk_full(e):
+                # Lo que falta del cuerpo se lee y se tira: si se cerrase sin leerlo, el cliente vería un
+                # reinicio de la conexión en vez del 507. `size` ya cabe en max_upload; el tope es por si acaso.
+                self._discard(remaining, self.cfg.max_upload)
                 self._error(507, "El disco del servidor está lleno.")
             else:
+                self.close_connection = True
                 self._error(400, "No se pudo recibir el archivo completo.")
             return
         st = target.stat()
@@ -1443,9 +1541,11 @@ class DiscoveryResponder(threading.Thread):
 def build_server(cfg: Config, bind: str, port: int,
                  tls_context: Optional[ssl.SSLContext] = None) -> ThreadingHTTPServer:
     collab = CollabStore(cfg.data)
-    handler = type("SnotesHandler", (Handler,), {"cfg": cfg, "collab": collab})
+    auth_limiter = AuthLimiter()
+    handler = type("SnotesHandler", (Handler,), {"cfg": cfg, "collab": collab, "auth_limiter": auth_limiter})
     httpd = ThreadingHTTPServer((bind, port), handler)
     httpd.collab = collab  # type: ignore[attr-defined]
+    httpd.auth_limiter = auth_limiter  # type: ignore[attr-defined]
     httpd.daemon_threads = True
     if tls_context is not None:
         # El saludo TLS no se hace al aceptar (eso bloquearía el bucle principal ante un cliente
@@ -1511,6 +1611,12 @@ def main(argv=None) -> int:
             return 2
         password = None
         log.warning("Arrancando SIN contraseña: cualquiera en la red puede leer y escribir.")
+    elif len(password) < MIN_PASSWORD:
+        # Igual si viene de --password o de SNOTES_PASSWORD (también la del archivo de entorno del servicio).
+        print("Error: la contraseña es demasiado corta. Usa al menos %d caracteres, por ejemplo una frase de "
+              "varias palabras.\nCámbiala en SNOTES_PASSWORD (o en --password) y vuelve a arrancar el servidor."
+              % MIN_PASSWORD, file=sys.stderr)
+        return 2
 
     if bool(args.cert) != bool(args.key):
         print("Error: --cert y --key van juntos.", file=sys.stderr)

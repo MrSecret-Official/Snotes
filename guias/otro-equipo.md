@@ -72,8 +72,9 @@ En Linux con systemd se usa el mismo instalador que en la Raspberry Pi, y hace e
    curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}
    ```
 
-   Si todo va bien, no verás ningún mensaje. Si ves una línea que empieza por `curl: (22)`, algún archivo no se ha
-   descargado: comprueba la conexión y vuelve a pegar la orden.
+   Si todo va bien, no verás ningún mensaje. Si ves una línea que empieza por `curl:`, algún archivo no se ha
+   descargado. Vuelve a pegar la orden; si sale otra vez, mira
+   [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
 
 7. Comprueba que el programa está completo:
 
@@ -169,6 +170,9 @@ En la configuración de energía de tu escritorio, desactiva la suspensión auto
    curl.exe -fsSLO https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/snotes_server.py
    ```
 
+   Si ves una línea que empieza por `curl:`, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale
+   otra vez, mira [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
+
 4. Comprueba que está completo:
 
    ```powershell
@@ -179,8 +183,9 @@ En la configuración de energía de tu escritorio, desactiva la suspensión auto
 
 ### Probarlo a mano
 
-1. Escribe la contraseña del servidor en una variable (cámbiala por la tuya; al menos 12 caracteres). Usa solo
-   letras sin tildes, números y guiones: te evitará problemas al dejarlo arrancando solo.
+1. Escribe la contraseña del servidor en una variable (cámbiala por la tuya; al menos 12 caracteres: desde la versión
+   1.2.2, con menos el servidor no arranca). Usa solo letras sin tildes, números y guiones: te evitará problemas al
+   dejarlo arrancando solo.
 
    ```powershell
    $env:SNOTES_PASSWORD = 'limon-tortuga-faro-27-nube'
@@ -351,6 +356,9 @@ anterior) y ejecuta la tarea otra vez. Tus datos, en `SnotesServer\datos`, no se
    curl -fsSLO https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/snotes_server.py
    ```
 
+   Si ves una línea que empieza por `curl:`, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale
+   otra vez, mira [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
+
 4. Comprueba que está completo:
 
    ```bash
@@ -359,8 +367,9 @@ anterior) y ejecuta la tarea otra vez. Tus datos, en `SnotesServer\datos`, no se
 
    Deberías ver `Snotes Server 1.2.1` o la versión que toque.
 
-5. Arranca el servidor para probarlo (cambia la contraseña por la tuya). El espacio al principio de la línea hace que
-   la contraseña no quede guardada en el historial de Terminal:
+5. Arranca el servidor para probarlo (cambia la contraseña por la tuya, de al menos 12 caracteres: desde la versión
+   1.2.2, con menos el servidor no arranca). El espacio al principio de la línea hace que la contraseña no quede
+   guardada en el historial de Terminal:
 
    ```bash
     SNOTES_PASSWORD='limon-tortuga-faro-27-nube' python3 snotes_server.py --data ~/SnotesServer/datos
@@ -479,6 +488,9 @@ cualquiera de las opciones anteriores.
      https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/Dockerfile
    ```
 
+   Si ves una línea que empieza por `curl:`, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale
+   otra vez, mira [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
+
 3. Construye la imagen:
 
    ```bash
@@ -493,7 +505,8 @@ cualquiera de las opciones anteriores.
    nano snotes.env
    ```
 
-5. Escribe estas dos líneas (con tu contraseña y el nombre que quieras ver al pulsar «Buscar»), sin comillas:
+5. Escribe estas dos líneas (con tu contraseña y el nombre que quieras ver al pulsar «Buscar»), sin comillas. La
+   contraseña, de al menos 12 caracteres: desde la versión 1.2.2, con menos el servidor no arranca.
 
    ```text
    SNOTES_PASSWORD=limon-tortuga-faro-27-nube
@@ -563,7 +576,8 @@ Es igual en todos los casos. Con el dispositivo en el mismo wifi que el equipo d
 2. En «Conexiones», fila «Servidor», pulsa «Configurar» (o «Editar»).
 3. Pulsa «Buscar» y elige tu servidor. Si no aparece, escribe la dirección en «Dirección», por ejemplo
    `http://192.168.1.50:8787/dav/`, con `http://` al principio y `/dav/` al final.
-4. En «Usuario», escribe `snotes`.
+4. En «Usuario» tiene que poner `snotes`. Se rellena solo al elegir el servidor de la lista; si escribiste la
+   dirección a mano, escríbelo tú.
 5. En «Contraseña», la del servidor.
 6. En «Cifrado de extremo a extremo», escribe tu frase en «Frase de cifrado» y pulsa «Guardar».
 7. En «Dónde se sincroniza», activa el interruptor de «Servidor». Puedes tener otras conexiones activadas a la vez,
