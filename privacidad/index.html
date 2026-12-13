@@ -40,7 +40,7 @@
     <dl class="meta">
       <div><dt>Versión</dt><dd>1.0</dd></div>
       <div><dt>Vigente desde</dt><dd>13 de diciembre de 2026</dd></div>
-      <div><dt>Se aplica a</dt><dd>Snotes 1.0.2 y siguientes</dd></div>
+      <div><dt>Se aplica a</dt><dd>Snotes 1.0.2 y siguientes, en Windows y Android</dd></div>
     </dl>
 
     <section class="tarjeta" aria-labelledby="esencial">
@@ -58,7 +58,7 @@
           quieras (<a href="#conexiones">apartado 5</a>).</li>
         <li><strong>Con Google Drive, solo lo que crea Snotes.</strong> Snotes solo puede ver y cambiar lo que él mismo
           crea en tu Drive. Tus datos van de tu dispositivo a Google, nunca a nosotros; no se usan para publicidad, no se
-          venden y no se usan para entrenar modelos de aprendizaje automático (<a href="#google">apartado 6</a>).</li>
+          venden y no se usan para entrenar modelos que sirvan a otras personas (<a href="#google">apartado 6</a>).</li>
         <li><strong>Cifrado, si lo quieres.</strong> Con el cifrado de extremo a extremo, ni Google ni tu servidor pueden
           leer tus notas; sí ven cuántos elementos hay, su tamaño y cuándo cambian (<a href="#cifrado">apartado
           7</a>).</li>
@@ -110,7 +110,10 @@
       <p>Snotes está hecho para no saber nada de ti. En concreto:</p>
       <ul>
         <li><strong>Sin telemetría.</strong> No envía estadísticas de uso, ni datos técnicos, ni informes de errores.
-          La única excepción posible es ML Kit en Android, y Snotes la quita (<a href="#c-texto">apartado 5</a>).</li>
+          Las excepciones posibles están en componentes de Google en Android: ML Kit, cuyo envío Snotes quita
+          (pendiente de comprobar, <a href="#c-texto">apartado 5</a>), y Google Play Services, que al iniciar sesión con
+          Google o elegir una foto puede enviar a Google, por su cuenta, datos técnicos de esas llamadas
+          (<a href="#terceros">apartado 9</a>).</li>
         <li><strong>Sin cuentas de Snotes.</strong> No hay registro ni inicio de sesión en Snotes. «Iniciar sesión con
           Google» es solo para usar tu Google Drive, si lo eliges.</li>
         <li><strong>Sin servidores de Secret Studios.</strong> Secret Studios no tiene servidores que reciban nada de la
@@ -164,7 +167,8 @@
               <th scope="row">Google Cloud <span class="sub">El proyecto «Snotes» de Secret Studios, que identifica a la
                 app ante Google</span></th>
               <td data-etiqueta="Qué vemos">Solo recuentos agregados de uso. Nunca cuentas, correos, tokens, archivos
-                ni notas: no tenemos forma de saber quién usa Snotes con Google Drive ni qué guarda. La base es nuestro
+                ni notas: no tenemos forma de saber quién usa Snotes con Google Drive ni qué guarda. Mientras el
+                proyecto estuvo en modo de prueba, solo podían entrar las cuentas que añadimos a mano. La base es nuestro
                 interés legítimo en que el inicio de sesión funcione.</td>
               <td data-etiqueta="Cuánto tiempo">Lo que decida Google; nosotros no los copiamos fuera de Google
                 Cloud.</td>
@@ -196,13 +200,13 @@
           usuario, BitLocker, el cifrado de Android). Protégelos con el bloqueo de Snotes y el de tu sistema. El cifrado
           de Snotes (<a href="#cifrado">apartado 7</a>) protege lo que sale del dispositivo.</li>
         <li><strong>Secretos.</strong> La contraseña de tu servidor, el secreto de tu propio cliente de Google Cloud (si
-          usas uno), el token de renovación de Google en Windows, tu frase de cifrado y las invitaciones de las notas
-          compartidas en directo se guardan en la base de datos local. Nunca van en respaldos, exportaciones ni
-          sincronización.</li>
+          usas uno), el token de renovación de Google (<a href="#google-datos">apartado 6</a>), tu frase de cifrado y
+          las invitaciones de las notas compartidas en directo se guardan sin cifrar en la base de datos local, como tus
+          notas: los protege tu sistema. Nunca van en respaldos, exportaciones ni sincronización.</li>
         <li><strong>PIN de Snotes.</strong> Solo se guarda su hash (Argon2id), no el PIN. El PIN impide abrir Snotes,
           pero no cifra la base de datos: con 4 cifras, quien copie la base podría probar todas las combinaciones fuera
           de la app.</li>
-        <li><strong>Lo que aprende de tus cambios.</strong> Si «Aprender de mis cambios» está activo (Ajustes › General ›
+        <li id="aprender"><strong>Lo que aprende de tus cambios.</strong> Si «Aprender de mis cambios» está activo (Ajustes › General ›
           Secretario; activo de serie), al mover una nota, cambiar su tipo o sus etiquetas, o aceptar o descartar una
           sugerencia, Snotes guarda las palabras clave de la nota (como mucho 40), el tipo de sus adjuntos y la app de
           la que vino, para sugerir mejor. No sale del dispositivo, no se sincroniza ni va en los respaldos. «Lo que ha
@@ -474,7 +478,8 @@
                 correo</span></th>
               <td data-etiqueta="Qué permite">Saber qué cuenta de Google ha iniciado sesión y su dirección de
                 correo.</td>
-              <td data-etiqueta="Para qué">Mostrarte en Ajustes qué cuenta está conectada.</td>
+              <td data-etiqueta="Para qué">Mostrarte en Ajustes qué cuenta está conectada y, en Android, pedir el
+                acceso siempre para esa cuenta.</td>
             </tr>
           </tbody>
         </table>
@@ -485,17 +490,24 @@
 
       <h3 id="google-datos">Qué hace Snotes con tus datos de Google</h3>
       <ul>
-        <li><strong>Tu correo</strong> se guarda en los ajustes de Snotes en tu dispositivo, solo para mostrarte qué
-          cuenta está conectada.</li>
+        <li><strong>Tu correo</strong> se guarda en los ajustes de Snotes en tu dispositivo para mostrarte qué cuenta
+          está conectada, distinguir un Drive de otro y, en Android, pedir el acceso siempre para esa misma cuenta. Al
+          desconectar se borra; si ese Drive iba cifrado, queda una huella (SHA-256) que lo incluye, para seguir
+          exigiendo la frase si vuelves a conectarlo, y la copia antes de actualizar
+          (<a href="#dispositivo">apartado 4</a>) puede conservarlo hasta 30 días.</li>
         <li><strong>El acceso a tu cuenta (los tokens) se guarda solo en tu dispositivo.</strong> En Windows, el token de
-          renovación va en la base de datos local de Snotes, que protege tu cuenta de Windows. En Android, Snotes no
-          guarda ningún token: cuando lo necesita, Google Play Services le da un token de acceso de una hora, que Snotes
-          tiene en memoria 50 minutos. Los tokens nunca van en respaldos, exportaciones ni sincronización.</li>
+          renovación va sin cifrar en la base de datos local de Snotes, protegido solo por tu cuenta de Windows (y
+          BitLocker, si lo tienes): quien pueda leer tus archivos podría usarlo hasta que quites el acceso. En Android,
+          con el cliente de Snotes, Snotes no guarda ningún token: cuando lo necesita, Google Play Services le da un
+          token de acceso de una hora, que Snotes tiene en memoria 50 minutos. Con tu propio cliente de Google Cloud se
+          guarda un token de renovación también en Android, como en Windows. Los tokens nunca van en respaldos,
+          exportaciones ni sincronización.</li>
         <li><strong>Lo que Snotes guarda en tu Drive</strong> son tus notas, carpetas y archivos (en la carpeta oculta) y
           tus respaldos (en «Snotes · Respaldos»), cifrados si activas el cifrado. Snotes los lee de tu Drive solo para
           sincronizar tus dispositivos o restaurar un respaldo.</li>
         <li><strong>Para nada más.</strong> Snotes usa tus datos de Google solo para sincronizar y respaldar tus notas y
-          mostrarte qué cuenta está conectada.</li>
+          para lo que se explica arriba sobre tu correo. En tu dispositivo, las notas que llegan de Drive son notas como
+          las demás.</li>
       </ul>
 
       <h3 id="google-quien">Quién ve tus datos</h3>
@@ -518,7 +530,11 @@
         <li>No se venden, ni se alquilan, ni se transfieren a nadie: Snotes solo los intercambia entre tu dispositivo y
           tu propio Drive.</li>
         <li>Nadie de Secret Studios los lee: no nos llegan.</li>
-        <li>No se usan para entrenar modelos de aprendizaje automático de ningún tipo.</li>
+        <li>No se usan para desarrollar, mejorar ni entrenar modelos generales de aprendizaje automático. Lo único
+          parecido es «Aprender de mis cambios» (<a href="#aprender">apartado 4</a>): con las palabras de las notas que
+          mueves, etiquetas o cambias de tipo, también las que llegaron por Drive, ajusta un modelo pequeño que vive solo
+          en tu dispositivo, solo sirve para tus sugerencias, no sale de él y se apaga en Ajustes › General ›
+          Secretario.</li>
       </ul>
       <div class="tarjeta destacada" id="uso-limitado">
         <p>El uso que hace Snotes de la información recibida de las API de Google, y su transferencia a cualquier otra
@@ -539,14 +555,16 @@
           <a href="https://myaccount.google.com/permissions" hreflang="es">myaccount.google.com/permissions</a>, elige
           Snotes y quita su acceso.</li>
         <li>«Olvidar datos de conexión», en Snotes, borra los secretos de este dispositivo, pero no revoca el acceso en
-          Google: para eso, usa una de las dos formas de arriba.</li>
+          Google: para eso, usa una de las dos formas de arriba. Borrar el perfil o desinstalar Snotes no quita el
+          acceso en Google.</li>
       </ul>
 
       <h3 id="google-borrar">Cómo borrar tus datos de Drive</h3>
       <ul>
         <li><strong>Los respaldos:</strong> borra la carpeta «Snotes · Respaldos» en Google Drive.</li>
-        <li><strong>La carpeta oculta de la sincronización:</strong> en Google Drive, Configuración › Administrar
-          aplicaciones › Snotes › Opciones › Eliminar datos ocultos de la app.</li>
+        <li><strong>La carpeta oculta de la sincronización:</strong> en un ordenador, en drive.google.com: rueda dentada ›
+          Configuración › Gestionar aplicaciones › Snotes › Opciones › la opción de eliminar los datos ocultos de la
+          aplicación.</li>
         <li>Quitar el acceso no borra lo que hay en tu Drive, y borrar los datos no quita el acceso: si no quieres que
           quede nada, haz las dos cosas. Drive puede conservar un tiempo la papelera o versiones anteriores. Tus notas
           siguen en tu dispositivo.</li>
@@ -647,8 +665,8 @@
         <li><strong>Tu proveedor de WebDAV o Nextcloud,</strong> o quien gestione el servidor con el que sincronizas, y
           quien gestione el servidor de una nota compartida en directo a la que te unes.</li>
         <li><strong>El sistema y sus apps.</strong> En Android, el inicio de sesión con Google lo hace Google Play
-          Services, y el selector de fotos puede hacer que Google Play Services descargue su módulo sin que lo pidas: eso
-          lo gestiona el sistema. En Windows, el panel de widgets (de Microsoft) recibe lo que muestra el widget, si lo
+          Services, y el selector de fotos puede hacer que Google Play Services descargue su módulo sin que lo pidas y
+          puede enviar a Google datos técnicos de esas llamadas: eso lo gestiona el sistema. En Windows, el panel de widgets (de Microsoft) recibe lo que muestra el widget, si lo
           pones. Las apps con las que compartes reciben lo que les mandas.</li>
         <li><strong>Proton AG,</strong> que guarda nuestro correo por encargo nuestro (encargado del tratamiento; <a
           href="https://proton.me/legal/privacy" hreflang="en">su política</a>): solo si nos escribes.</li>
@@ -770,6 +788,7 @@
     <div class="contenedor">
       <p class="credito"><img src="../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
       <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes en GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret en GitHub</a></p>
       <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
     </div>
   </footer>

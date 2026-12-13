@@ -40,7 +40,7 @@
     <dl class="meta">
       <div><dt>Version</dt><dd>1.0</dd></div>
       <div><dt>Effective from</dt><dd>13 December 2026</dd></div>
-      <div><dt>Applies to</dt><dd>Snotes 1.0.2 and later</dd></div>
+      <div><dt>Applies to</dt><dd>Snotes 1.0.2 and later, on Windows and Android</dd></div>
     </dl>
     <p class="nota">The app’s interface is in Spanish. Where this policy names a button or setting, it gives the Spanish
       name first and an English translation in parentheses.</p>
@@ -59,7 +59,7 @@
           whenever you want (<a href="#connections">section 5</a>).</li>
         <li><strong>With Google Drive, only what Snotes creates.</strong> Snotes can only see and change what it creates
           in your Drive. Your data goes from your device to Google, never to us; it isn’t used for advertising, isn’t
-          sold and isn’t used to train machine learning models (<a href="#google">section 6</a>).</li>
+          sold and isn’t used to train models that serve anyone else (<a href="#google">section 6</a>).</li>
         <li><strong>Encryption, if you want it.</strong> With end-to-end encryption, neither Google nor your server can
           read your notes; they do see how many items there are, their size and when they change
           (<a href="#encryption">section 7</a>).</li>
@@ -108,8 +108,11 @@
       <h2 id="not-collected"><span class="num">2.</span> What Snotes doesn’t collect</h2>
       <p>Snotes is made to know nothing about you. Specifically:</p>
       <ul>
-        <li><strong>No telemetry.</strong> It doesn’t send usage statistics, technical data or error reports. The only
-          possible exception is ML Kit on Android, and Snotes removes it (<a href="#c-text">section 5</a>).</li>
+        <li><strong>No telemetry.</strong> It doesn’t send usage statistics, technical data or error reports. The
+          possible exceptions are in Google components on Android: ML Kit, whose sender Snotes removes (pending
+          verification, <a href="#c-text">section 5</a>), and Google Play Services, which, when you sign in with Google
+          or pick a photo, may send Google technical data about those calls on its own
+          (<a href="#third-parties">section 9</a>).</li>
         <li><strong>No Snotes accounts.</strong> There’s no sign-up or sign-in for Snotes. “Iniciar sesión con Google”
           (Sign in with Google) is only for using your Google Drive, if you choose to.</li>
         <li><strong>No Secret Studios servers.</strong> Secret Studios has no servers that receive anything from the app.
@@ -162,8 +165,9 @@
               <th scope="row">Google Cloud <span class="sub">Secret Studios’ “Snotes” project, which identifies the app to
                 Google</span></th>
               <td data-etiqueta="What we see">Only aggregate usage counts. Never accounts, email addresses, tokens,
-                files or notes: we have no way of knowing who uses Snotes with Google Drive or what they store. The legal
-                basis is our legitimate interest in making sign-in work.</td>
+                files or notes: we have no way of knowing who uses Snotes with Google Drive or what they store. While the
+                project was in testing mode, only the accounts we added by hand could sign in. The legal basis is our
+                legitimate interest in making sign-in work.</td>
               <td data-etiqueta="How long">Whatever Google decides; we don’t copy them outside Google Cloud.</td>
             </tr>
             <tr>
@@ -193,12 +197,13 @@
           BitLocker, Android encryption). Protect them with the Snotes lock and your system’s lock. Snotes encryption
           (<a href="#encryption">section 7</a>) protects what leaves the device.</li>
         <li><strong>Secrets.</strong> Your server password, the secret of your own Google Cloud client (if you use one),
-          the Google refresh token on Windows, your encryption passphrase and the invitations of notes shared live are
-          stored in the local database. They never go into backups, exports or sync.</li>
+          the Google refresh token (<a href="#google-data">section 6</a>), your encryption passphrase and the
+          invitations of notes shared live are stored unencrypted in the local database, like your notes: your system
+          protects them. They never go into backups, exports or sync.</li>
         <li><strong>Snotes PIN.</strong> Only its hash (Argon2id) is stored, not the PIN. The PIN prevents opening Snotes
           but doesn’t encrypt the database: with 4 digits, someone who copies the database could try every combination
           outside the app.</li>
-        <li><strong>What it learns from your changes.</strong> If “Aprender de mis cambios” (Learn from my changes) is on
+        <li id="learning"><strong>What it learns from your changes.</strong> If “Aprender de mis cambios” (Learn from my changes) is on
           (Settings › General › Secretario; on by default), when you move a note, change its type or tags, or accept or
           dismiss a suggestion, Snotes stores the note’s keywords (40 at most), the type of its attachments and the app
           it came from, to make better suggestions. It doesn’t leave the device, isn’t synced and isn’t included in
@@ -470,7 +475,8 @@
               <th scope="row"><code>openid</code> and <code>email</code> <span class="sub">Your identity and email
                 address</span></th>
               <td data-etiqueta="What it allows">Knowing which Google Account signed in and its email address.</td>
-              <td data-etiqueta="What for">Showing you in Settings which account is connected.</td>
+              <td data-etiqueta="What for">Showing you in Settings which account is connected and, on Android, always
+                requesting access for that account.</td>
             </tr>
           </tbody>
         </table>
@@ -481,17 +487,23 @@
 
       <h3 id="google-data">What Snotes does with your Google data</h3>
       <ul>
-        <li><strong>Your email address</strong> is stored in Snotes’ settings on your device, only to show you which
-          account is connected.</li>
+        <li><strong>Your email address</strong> is stored in Snotes’ settings on your device to show you which account
+          is connected, to tell one Drive from another and, on Android, to always request access for that same account.
+          It’s deleted when you disconnect; if that Drive was encrypted, a fingerprint (SHA-256) that includes it is
+          kept, so the passphrase is still required if you connect it again, and the copy before updating
+          (<a href="#device">section 4</a>) may keep it for up to 30 days.</li>
         <li><strong>Access to your account (the tokens) is stored only on your device.</strong> On Windows, the refresh
-          token is kept in Snotes’ local database, protected by your Windows account. On Android, Snotes stores no token:
-          when it needs one, Google Play Services gives it a one-hour access token, which Snotes keeps in memory for 50
-          minutes. Tokens never go into backups, exports or sync.</li>
+          token is kept unencrypted in Snotes’ local database, protected only by your Windows account (and BitLocker, if
+          you have it): anyone who can read your files could use it until you remove access. On Android, with Snotes’
+          client, Snotes stores no token: when it needs one, Google Play Services gives it a one-hour access token, which
+          Snotes keeps in memory for 50 minutes. With your own Google Cloud client, a refresh token is stored on Android
+          too, as on Windows. Tokens never go into backups, exports or sync.</li>
         <li><strong>What Snotes stores in your Drive</strong> is your notes, folders and files (in the hidden folder) and
           your backups (in “Snotes · Respaldos”), encrypted if you turn on encryption. Snotes reads them from your Drive
           only to sync your devices or restore a backup.</li>
-        <li><strong>Nothing else.</strong> Snotes uses your Google data only to sync and back up your notes and to show
-          you which account is connected.</li>
+        <li><strong>Nothing else.</strong> Snotes uses your Google data only to sync and back up your notes and for what
+          is explained above about your email address. On your device, notes that come from Drive are notes like any
+          other.</li>
       </ul>
 
       <h3 id="google-who">Who sees your data</h3>
@@ -514,7 +526,11 @@
         <li>It isn’t sold, rented or transferred to anyone: Snotes only exchanges it between your device and your own
           Drive.</li>
         <li>Nobody at Secret Studios reads it: it never reaches us.</li>
-        <li>It isn’t used to train machine learning models of any kind.</li>
+        <li>It isn’t used to develop, improve or train generalized machine learning models. The only similar thing is
+          “Aprender de mis cambios” (Learn from my changes, <a href="#learning">section 4</a>): with the words of the
+          notes you move, tag or change the type of, including those that came from Drive, it fine-tunes a small model
+          that lives only on your device, only serves your own suggestions, never leaves it and can be turned off in
+          Settings › General › Secretario (Secretary).</li>
       </ul>
       <div class="tarjeta destacada" id="limited-use">
         <p>Snotes' use and transfer to any other app of information received from Google APIs will adhere to the
@@ -531,14 +547,15 @@
           <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, choose Snotes and
           remove its access.</li>
         <li>“Olvidar datos de conexión” (Forget connection data), in Snotes, deletes the secrets on this device but
-          doesn’t revoke access in Google: for that, use one of the two ways above.</li>
+          doesn’t revoke access in Google: for that, use one of the two ways above. Deleting the profile or uninstalling
+          Snotes doesn’t remove access in Google.</li>
       </ul>
 
       <h3 id="google-delete">How to delete your data from Drive</h3>
       <ul>
         <li><strong>Backups:</strong> delete the “Snotes · Respaldos” folder in Google Drive.</li>
-        <li><strong>The hidden sync folder:</strong> in Google Drive, Settings › Manage apps › Snotes › Options › Delete
-          hidden app data.</li>
+        <li><strong>The hidden sync folder:</strong> on a computer, at drive.google.com: gear icon › Settings › Manage
+          apps › Snotes › Options › the option to delete hidden app data.</li>
         <li>Removing access doesn’t delete what’s in your Drive, and deleting the data doesn’t remove access: if you want
           nothing left, do both. Drive may keep the trash or earlier versions for a while. Your notes stay on your
           device.</li>
@@ -640,8 +657,8 @@
         <li><strong>Your WebDAV or Nextcloud provider,</strong> or whoever runs the server you sync with, and whoever runs
           the server of a live-shared note you join.</li>
         <li><strong>The system and its apps.</strong> On Android, Google sign-in is handled by Google Play Services, and
-          the photo picker may cause Google Play Services to download its module without you asking: the system manages
-          that. On Windows, the widgets board (by Microsoft) receives what the widget shows, if you add it. The apps you
+          the photo picker may cause Google Play Services to download its module without you asking, and it may send
+          Google technical data about those calls: the system manages that. On Windows, the widgets board (by Microsoft) receives what the widget shows, if you add it. The apps you
           share with receive what you send them.</li>
         <li><strong>Proton AG,</strong> which stores our email on our behalf (processor;
           <a href="https://proton.me/legal/privacy">its policy</a>): only if you write to us.</li>
@@ -761,6 +778,7 @@
     <div class="contenedor">
       <p class="credito"><img src="../../mrsecret.png" alt="" width="40" height="40"><span>Developed by MrSecret</span></p>
       <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes on GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret on GitHub</a></p>
       <p>This website uses no cookies, no analytics and no third-party resources.</p>
     </div>
   </footer>

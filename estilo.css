@@ -1,7 +1,8 @@
 /* Snotes · web pública: portada, política de privacidad y aviso legal. Lenguaje visual de docs/DISENO.md: blanco y
    negro puro, sin color de acento, Inter. Los colores, radios y espacios están solo en los tokens de abajo (los mismos
    valores que lib/ui/tokens.dart); el resto usa var(--*). Sin nada de terceros: Inter se sirve desde esta misma web
-   (fuentes/, SIL Open Font License 1.1). Claro u oscuro según el sistema. Nada se mueve. */
+   (fuentes/, SIL Open Font License 1.1). Claro u oscuro según el sistema. Lo único que se mueve es el botón principal,
+   que se hunde al pulsarlo (motion.press, como en la app); con «reducir movimiento», nada. */
 
 @font-face {
   font-family: "Inter";
@@ -46,6 +47,51 @@
   --font: "Inter", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --ancho: 720px;            /* ancho de lectura máximo de la app: unos 70 caracteres por línea a 17 px */
+
+  /* Tipografía con nombre: la escala de docs/DISENO.md §3 (TypeStyles en lib/ui/tokens.dart), un punto más grande
+     para leer documentos largos en la web. Cada estilo tiene tamaño, interlineado, peso y espaciado; --type-<estilo>
+     junta los tres primeros para usarlo con `font`. Tamaños en rem: respetan el tamaño de letra del sistema. */
+  --type-display-size: 1.875rem;       /* 30 px · type.display (28/34, 600, −0,4 px): título de la página */
+  --type-display-line: 1.25;
+  --type-display-weight: 600;
+  --type-display-tracking: -0.4px;
+  --type-title-size: 1.3125rem;        /* 21 px · type.title (20/26, 600, −0,2 px): apartados */
+  --type-title-line: 1.25;
+  --type-title-weight: 600;
+  --type-title-tracking: -0.2px;
+  --type-headline-size: 1.0625rem;     /* 17 px · type.headline (16/22, 600): subapartados, marca */
+  --type-headline-line: 1.25;
+  --type-headline-weight: 600;
+  --type-headline-tracking: 0;
+  --type-lead-size: 1.1875rem;         /* 19 px · entradilla de la página (sin equivalente en la app) */
+  --type-lead-line: 1.55;
+  --type-lead-weight: 400;
+  --type-lead-tracking: 0;
+  --type-body-size: 1.0625rem;         /* 17 px · type.reading (16/26, 400): el texto que se lee */
+  --type-body-line: 1.65;
+  --type-body-weight: 400;
+  --type-body-tracking: 0;
+  --type-small-size: 0.9375rem;        /* 15 px · type.body (15/24, 400): notas, tablas, navegación, pie */
+  --type-small-line: 1.6;
+  --type-small-weight: 400;
+  --type-small-tracking: 0;
+  --type-caption-size: 0.8125rem;      /* 13 px · type.label (13/18, 500): cabeceras de columna */
+  --type-caption-line: 1.385;
+  --type-caption-weight: 500;
+  --type-caption-tracking: 0;
+  --type-overline-size: 0.6875rem;     /* 11 px · type.overline (11/16, 600, +0,6 px, mayúsculas): etiquetas */
+  --type-overline-line: 1.455;
+  --type-overline-weight: 600;
+  --type-overline-tracking: 0.6px;
+
+  --type-display: var(--type-display-weight) var(--type-display-size) / var(--type-display-line) var(--font);
+  --type-title: var(--type-title-weight) var(--type-title-size) / var(--type-title-line) var(--font);
+  --type-headline: var(--type-headline-weight) var(--type-headline-size) / var(--type-headline-line) var(--font);
+  --type-lead: var(--type-lead-weight) var(--type-lead-size) / var(--type-lead-line) var(--font);
+  --type-body: var(--type-body-weight) var(--type-body-size) / var(--type-body-line) var(--font);
+  --type-small: var(--type-small-weight) var(--type-small-size) / var(--type-small-line) var(--font);
+  --type-caption: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--font);
+  --type-overline: var(--type-overline-weight) var(--type-overline-size) / var(--type-overline-line) var(--font);
 }
 
 @media (prefers-color-scheme: light) {
@@ -83,10 +129,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font);
-  font-size: 1.0625rem;      /* 17 px con el tamaño de serie; respeta el del sistema */
-  font-weight: 400;
-  line-height: 1.65;
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
   overflow-wrap: break-word;
 }
 
@@ -136,7 +180,7 @@ code {
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-10);
-  font-size: 0.9375rem;
+  font: var(--type-small);
 }
 
 .saltar:focus {
@@ -164,9 +208,8 @@ code {
   display: inline-flex;
   align-items: center;
   gap: var(--s-12);
-  font-weight: 600;
-  font-size: 1.0625rem;
-  letter-spacing: -0.2px;
+  font: var(--type-headline);
+  letter-spacing: var(--type-title-tracking);   /* la marca, ceñida como los títulos */
   text-decoration: none;
 }
 
@@ -177,11 +220,23 @@ code {
   height: 28px;
 }
 
+/* Enlaces de 44 px de alto al tacto (size.hit) y 40 con ratón (size.button). El margen negativo del ul recoge lo que
+   pasan de los 40 px de la cabecera, para que no crezca, y alinea el texto de los enlaces con la columna. */
+.navegacion {
+  --alto-enlace: 44px;
+}
+
+@media (pointer: fine) {
+  .navegacion {
+    --alto-enlace: 40px;
+  }
+}
+
 .navegacion ul {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-4);
-  margin: 0 calc(-1 * var(--s-8));     /* el texto de los enlaces, alineado con la columna */
+  margin: calc((40px - var(--alto-enlace)) / 2) calc(-1 * var(--s-8));
   padding: 0;
   list-style: none;
 }
@@ -191,13 +246,13 @@ code {
 }
 
 .navegacion a {
-  display: inline-block;
-  min-height: 32px;
-  padding: var(--s-4) var(--s-8);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alto-enlace);
+  padding: 0 var(--s-8);
   border-radius: var(--r-10);
   color: var(--sub);
-  font-size: 0.9375rem;
-  line-height: 24px;
+  font: var(--type-small);
   text-decoration: none;
 }
 
@@ -222,33 +277,33 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 600;
-  line-height: 1.25;
   text-wrap: balance;
 }
 
 h1 {
   margin: 0 0 var(--s-16);
-  font-size: 1.875rem;       /* 30 px */
-  letter-spacing: -0.4px;
+  font: var(--type-display);
+  letter-spacing: var(--type-display-tracking);
 }
 
 h2 {
   margin: var(--s-48) 0 var(--s-16);
-  font-size: 1.3125rem;      /* 21 px */
-  letter-spacing: -0.2px;
+  font: var(--type-title);
+  letter-spacing: var(--type-title-tracking);
   scroll-margin-top: var(--s-24);
 }
 
 h3 {
   margin: var(--s-32) 0 var(--s-8);
-  font-size: 1.0625rem;
+  font: var(--type-headline);
+  letter-spacing: var(--type-headline-tracking);
   scroll-margin-top: var(--s-24);
 }
 
 h4 {
   margin: var(--s-24) 0 var(--s-8);
-  font-size: 1.0625rem;
+  font: var(--type-headline);
+  letter-spacing: var(--type-headline-tracking);
   scroll-margin-top: var(--s-24);
 }
 
@@ -271,29 +326,28 @@ li + li {
 .entradilla {
   margin-bottom: var(--s-24);
   color: var(--sub);
-  font-size: 1.1875rem;      /* 19 px */
-  line-height: 1.55;
+  font: var(--type-lead);
+  letter-spacing: var(--type-lead-tracking);
 }
 
 .vigencia {
   margin-bottom: var(--s-32);
   color: var(--sub);
-  font-size: 0.9375rem;
+  font: var(--type-small);
 }
 
-/* Etiqueta de sección: único uso de mayúsculas (DISENO §3). */
+/* Etiqueta de sección: sobrelínea, único uso de mayúsculas (DISENO §3). */
 .etiqueta {
   margin: 0 0 var(--s-12);
   color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.8px;
+  font: var(--type-overline);
+  letter-spacing: var(--type-overline-tracking);
   text-transform: uppercase;
 }
 
 .nota {
   color: var(--sub);
-  font-size: 0.9375rem;
+  font: var(--type-small);
 }
 
 /* Tarjeta: superficie, borde de línea, radio 14 (sub-tarjeta de las páginas, DISENO §5). */
@@ -348,7 +402,7 @@ li + li {
 .indice ol {
   margin: 0;
   padding-left: 1.6em;
-  font-size: 0.9375rem;
+  font: var(--type-small);
 }
 
 .indice li + li {
@@ -382,8 +436,8 @@ li + li {
 
 .ficha dt {
   color: var(--sub);
-  font-size: 0.9375rem;
-  line-height: 1.75;          /* alinea con el cuerpo de 17 px */
+  font: var(--type-small);
+  line-height: calc(var(--type-body-size) * var(--type-body-line));   /* la misma línea que el cuerpo, alineados */
 }
 
 .ficha dd {
@@ -398,7 +452,7 @@ li + li {
   margin: 0 0 var(--s-32);
   padding: 0;
   color: var(--sub);
-  font-size: 0.9375rem;
+  font: var(--type-small);
 }
 
 .meta div {
@@ -436,8 +490,7 @@ li + li {
 .tabla table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
-  line-height: 1.55;
+  font: var(--type-small);
 }
 
 .tabla caption {
@@ -455,8 +508,7 @@ li + li {
 
 .tabla thead th {
   color: var(--sub);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font: var(--type-caption);
 }
 
 .tabla caption + thead th,
@@ -537,7 +589,7 @@ li + li {
 .documentos .detalle {
   display: block;
   color: var(--sub);
-  font-size: 0.9375rem;
+  font: var(--type-small);
 }
 
 /* Única acción principal de la portada: bloque sólido invertido (color.accent), radio 10, 44 px de alto. */
@@ -551,6 +603,7 @@ li + li {
   border-radius: var(--r-10);
   font-weight: 600;
   text-decoration: none;
+  transition: transform 90ms cubic-bezier(0.33, 1, 0.68, 1);   /* motion.press */
 }
 
 .accion:hover {
@@ -558,10 +611,25 @@ li + li {
   text-decoration-thickness: 1px;
 }
 
+/* Al pulsar, se hunde a 0,97 (DISENO §6). */
+.accion:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accion {
+    transition: none;
+  }
+
+  .accion:active {
+    transform: none;
+  }
+}
+
 .accion-nota {
   margin-top: var(--s-12);
   color: var(--sub);
-  font-size: 0.9375rem;
+  font: var(--type-small);
 }
 
 /* Lo que guarda y entiende: lista en dos columnas con sitio. */
@@ -612,7 +680,7 @@ li + li {
 .pie {
   border-top: 1px solid var(--line);
   color: var(--sub);
-  font-size: 0.9375rem;
+  font: var(--type-small);
 }
 
 .pie .contenedor {
@@ -627,12 +695,12 @@ li + li {
 /* ── Pantallas estrechas ────────────────────────────────────────────────────────────────────────────────────── */
 
 @media (max-width: 560px) {
-  main {
-    padding-top: var(--s-32);
+  :root {
+    --type-display-size: 1.625rem;   /* 26 px */
   }
 
-  h1 {
-    font-size: 1.625rem;     /* 26 px */
+  main {
+    padding-top: var(--s-32);
   }
 
   h2 {
@@ -695,8 +763,7 @@ li + li {
     content: attr(data-etiqueta);
     display: block;
     color: var(--sub);
-    font-size: 0.8125rem;
-    font-weight: 500;
+    font: var(--type-caption);
   }
 
   .meta {
