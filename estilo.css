@@ -220,16 +220,24 @@ code {
   height: 28px;
 }
 
-/* Enlaces de 44 px de alto al tacto (size.hit) y 40 con ratón (size.button). El margen negativo del ul recoge lo que
-   pasan de los 40 px de la cabecera, para que no crezca, y alinea el texto de los enlaces con la columna. */
-.navegacion {
+/* Enlaces de 44 px de alto al tacto (size.hit) y 40 con ratón (size.button): los de la cabecera y los del pie. El
+   margen negativo del ul de la cabecera recoge lo que pasan de sus 40 px, para que no crezca, y alinea el texto de los
+   enlaces con la columna. */
+:root {
   --alto-enlace: 44px;
 }
 
 @media (pointer: fine) {
-  .navegacion {
+  :root {
     --alto-enlace: 40px;
   }
+}
+
+.pie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alto-enlace);
+  vertical-align: middle;
 }
 
 .navegacion ul {
