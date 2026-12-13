@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Snotes</title>
+  <meta name="description" content="Snotes is a private notes app for Windows and Android: everything lives on your device, with no accounts, no telemetry and no connections until you decide.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/en/">
+  <link rel="alternate" hreflang="es" href="https://mrsecret-official.github.io/Snotes/">
+  <link rel="alternate" hreflang="en" href="https://mrsecret-official.github.io/Snotes/en/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icono-512.png">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#content">Skip to content</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="./"><picture><source srcset="../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Main">
+        <ul>
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="privacy/">Privacy</a></li>
+          <li><a href="legal/">Legal notice</a></li>
+          <li><a href="../" lang="es" hreflang="es">Español</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="contenedor">
+    <h1>Snotes</h1>
+    <p class="entradilla">Snotes is a private notes app for Windows and Android. It stores and understands recipes,
+      instructions, receipts, voice notes and any file. Everything lives on your device: there are no accounts, no
+      Secret Studios servers, no telemetry and no ads, and Snotes doesn’t connect to anything until you turn it on.</p>
+
+    <p><a class="accion" href="https://github.com/MrSecret-Official/Snotes/releases/latest">Download</a></p>
+    <p class="accion-nota">Free, from the GitHub releases page: a ZIP for Windows (x64) and an APK for Android. Snotes
+      isn’t in any app store. The iPhone and iPad version hasn’t been released yet. The app is in Spanish.</p>
+
+    <h2>What it stores and understands</h2>
+    <ul class="lista-doble">
+      <li>Recipes, instructions and receipts</li>
+      <li>Voice notes, recorded and kept on your device</li>
+      <li>PDF, DOCX, ODT, XLSX, ODS and PPTX documents</li>
+      <li>Markdown notes</li>
+      <li>Images and audio</li>
+      <li>Any other file</li>
+    </ul>
+    <p>Snotes reads documents on your device, with no external services, recognizes the steps and ingredients of a
+      recipe or the details of a receipt, and keeps the links, email addresses and phone numbers in each note at hand.
+      You can bring in your notes from Google Keep, ColorNote, Evernote, Simplenote, Windows Sticky Notes or a folder of
+      Markdown files, also offline.</p>
+
+    <h2>Search</h2>
+    <p>Search everything you keep, including inside documents, with an index that lives on your device. Nothing you
+      search for leaves it.</p>
+
+    <h2>Text in images, read right here</h2>
+    <p>Snotes can read the text in photos and scanned PDFs so you can find them when you search. On Windows it uses
+      Windows text recognition, offline. On Android it uses Google’s ML Kit with the model bundled in the app: images and
+      their text never leave the phone. ML Kit comes with a built-in sender of technical data to Google, which Snotes
+      removes; until that’s verified on real phones, text reading starts turned off on Android. The
+      <a href="privacy/#c-text">privacy policy</a> explains it.</p>
+
+    <h2>Sync and backups, if you want them</h2>
+    <p>To have your notes on several devices or keep a copy elsewhere, you choose where: Google Drive, your own server
+      (WebDAV, Nextcloud or the Snotes server, which you can set up on a Raspberry Pi or another computer) or a folder.
+      You can use several at once. Until you connect one, nothing leaves your device.</p>
+
+    <h2>End-to-end encryption, if you turn it on</h2>
+    <p>With encryption on, your notes, folders and files are encrypted on your device (AES-256-GCM, with a key derived
+      from your passphrase using Argon2id) before they’re sent. Neither Google nor your server can read them. What they
+      can still see: how many items there are, their size and when they change.</p>
+
+    <h2>Google Drive</h2>
+    <p>If you choose Google Drive, Snotes asks you to “Sign in with Google” and requests only these permissions:</p>
+    <ul>
+      <li><strong>App data folder</strong> (<code>drive.appdata</code>): a hidden folder, only for Snotes, where your
+        notes are stored to sync them between your devices. It doesn’t show up among your files, although it uses
+        storage.</li>
+      <li><strong>Files Snotes creates</strong> (<code>drive.file</code>): to create the visible “Snotes · Respaldos”
+        (Snotes · Backups) folder and save your backups in it, so you can see and download them yourself. Snotes can’t
+        see any other file in your Drive.</li>
+      <li><strong>Your email address</strong> (<code>openid</code> and <code>email</code>): to show you which account is
+        connected.</li>
+    </ul>
+    <p>Your data goes directly from your device to Google. Secret Studios doesn’t receive it or see it, and it isn’t used
+      for advertising or sold. You can remove access whenever you want with “Desconectar” (Disconnect) in Snotes or from
+      your Google Account. Full details are in <a href="privacy/#google">section 6 of the privacy policy</a>.</p>
+
+    <ul class="documentos">
+      <li>
+        <a href="privacy/">
+          <span class="titulo">Privacy policy</span>
+          <span class="detalle">What stays on your device, what Snotes may connect to, what it does with your Google data and how you turn it off.</span>
+        </a>
+      </li>
+      <li>
+        <a href="legal/">
+          <span class="titulo">Legal notice and terms of use</span>
+          <span class="detalle">Who publishes it, the terms of use and the third-party components.</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../mrsecret.png" alt="" width="40" height="40"><span>Developed by MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p>This website uses no cookies, no analytics and no third-party resources.</p>
+    </div>
+  </footer>
+</body>
+</html>

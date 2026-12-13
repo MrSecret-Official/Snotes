@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Política de privacidad · Snotes</title>
+  <meta name="description" content="Política de privacidad de Snotes: todo vive en tu dispositivo, sin cuentas, sin telemetría y sin servidores de Secret Studios; qué hace con tus datos de Google y cómo quitarle el acceso.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/privacidad/">
+  <link rel="alternate" hreflang="es" href="https://mrsecret-official.github.io/Snotes/privacidad/">
+  <link rel="alternate" hreflang="en" href="https://mrsecret-official.github.io/Snotes/en/privacy/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icono-512.png">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../"><picture><source srcset="../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="../">Inicio</a></li>
+          <li><a href="./" aria-current="page">Privacidad</a></li>
+          <li><a href="../legal/">Aviso legal</a></li>
+          <li><a href="../en/privacy/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <h1>Política de privacidad</h1>
+    <p class="entradilla">Snotes es una app de notas que no recoge datos de quien la usa. Aquí tienes, primero en
+      treinta segundos y después en detalle, qué se guarda en tu dispositivo, con quién puede conectarse Snotes cuando tú
+      lo activas, qué hace con tus datos de Google, qué ve cada uno y qué puedes decidir tú.</p>
+    <dl class="meta">
+      <div><dt>Versión</dt><dd>1.0</dd></div>
+      <div><dt>Vigente desde</dt><dd>13 de diciembre de 2026</dd></div>
+      <div><dt>Se aplica a</dt><dd>Snotes 1.0.2 y siguientes</dd></div>
+    </dl>
+
+    <section class="tarjeta" aria-labelledby="esencial">
+      <h2 class="etiqueta" id="esencial">Lo esencial en 30 segundos</h2>
+      <ul class="resumen">
+        <li><strong>Snotes no recoge tus datos.</strong> No hay cuentas de Snotes, ni servidores de Secret Studios, ni
+          telemetría, ni publicidad, ni analítica: la app no nos envía nada sobre ti, sobre tus notas ni sobre cómo la
+          usas. Solo vemos los contadores de descargas de GitHub, recuentos agregados de Google Cloud y lo que tú nos
+          escribas (<a href="#datos">apartado 3</a>).</li>
+        <li><strong>Todo vive en tu dispositivo.</strong> Tus notas y tus archivos se guardan en él y funcionan sin
+          conexión. Sin configurar nada, Snotes no abre ninguna conexión de red (<a href="#dispositivo">apartado
+          4</a>).</li>
+        <li><strong>Cada conexión la activas tú.</strong> Sincronizar o respaldar (Google Drive, tu servidor o una
+          carpeta), compartir una nota en directo o buscar versiones nuevas solo ocurre si lo activas, y se apaga cuando
+          quieras (<a href="#conexiones">apartado 5</a>).</li>
+        <li><strong>Con Google Drive, solo lo que crea Snotes.</strong> Snotes solo puede ver y cambiar lo que él mismo
+          crea en tu Drive. Tus datos van de tu dispositivo a Google, nunca a nosotros; no se usan para publicidad, no se
+          venden y no se usan para entrenar modelos de aprendizaje automático (<a href="#google">apartado 6</a>).</li>
+        <li><strong>Cifrado, si lo quieres.</strong> Con el cifrado de extremo a extremo, ni Google ni tu servidor pueden
+          leer tus notas; sí ven cuántos elementos hay, su tamaño y cuándo cambian (<a href="#cifrado">apartado
+          7</a>).</li>
+        <li><strong>Tus derechos se ejercen donde están los datos.</strong> Como no tenemos datos tuyos, los que existan
+          están en tu dispositivo o en los servicios que elijas usar; si nos escribes, tu correo sí lo tenemos, y puedes
+          pedirnos verlo o borrarlo (<a href="#derechos">apartado 13</a>).</li>
+      </ul>
+    </section>
+
+    <nav class="tarjeta indice" aria-labelledby="indice">
+      <h2 class="etiqueta" id="indice">Índice</h2>
+      <ol>
+        <li><a href="#responsable">Quién es responsable</a></li>
+        <li><a href="#no-recoge">Lo que Snotes no recoge</a></li>
+        <li><a href="#datos">Los únicos datos que nos llegan</a></li>
+        <li><a href="#dispositivo">Lo que se queda en tu dispositivo</a></li>
+        <li><a href="#conexiones">Conexiones que puedes activar</a></li>
+        <li><a href="#google">Google: inicio de sesión y Google Drive</a></li>
+        <li><a href="#cifrado">Cifrado de extremo a extremo</a></li>
+        <li><a href="#solo-si-lo-pides">Lo que solo ocurre si tú lo pides</a></li>
+        <li><a href="#terceros">Terceros que intervienen</a></li>
+        <li><a href="#permisos">Permisos del sistema</a></li>
+        <li><a href="#seguridad">Seguridad</a></li>
+        <li><a href="#menores">Menores</a></li>
+        <li><a href="#derechos">Tus derechos</a></li>
+        <li><a href="#esta-web">Esta web</a></li>
+        <li><a href="#cambios">Cambios en esta política</a></li>
+        <li><a href="#historial">Historial de versiones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ol>
+    </nav>
+
+    <section aria-labelledby="responsable">
+      <h2 id="responsable"><span class="num">1.</span> Quién es responsable</h2>
+      <p>Snotes lo desarrolla y lo publica <strong>Secret Studios</strong>, un estudio independiente de software
+        centrado en la privacidad, fundado en 2026, cuya cara pública es <strong>MrSecret</strong>. Secret Studios es un
+        nombre comercial, no una sociedad registrada: el responsable de los datos de esta política es MrSecret, que
+        trabaja con ese nombre.</p>
+      <p>Secret Studios es responsable únicamente de los pocos datos que le llegan (<a href="#datos">apartado 3</a>).
+        Lo que hacen con tus datos los servicios con los que tú decides conectar Snotes (Google, tu proveedor de WebDAV o
+        Nextcloud, las apps con las que compartes) es responsabilidad de cada uno de ellos (<a href="#terceros">apartado
+        9</a>).</p>
+      <p>Para cualquier cuestión sobre esta política:
+        <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a>.</p>
+    </section>
+
+    <section aria-labelledby="no-recoge">
+      <h2 id="no-recoge"><span class="num">2.</span> Lo que Snotes no recoge</h2>
+      <p>Snotes está hecho para no saber nada de ti. En concreto:</p>
+      <ul>
+        <li><strong>Sin telemetría.</strong> No envía estadísticas de uso, ni datos técnicos, ni informes de errores.
+          La única excepción posible es ML Kit en Android, y Snotes la quita (<a href="#c-texto">apartado 5</a>).</li>
+        <li><strong>Sin cuentas de Snotes.</strong> No hay registro ni inicio de sesión en Snotes. «Iniciar sesión con
+          Google» es solo para usar tu Google Drive, si lo eliges.</li>
+        <li><strong>Sin servidores de Secret Studios.</strong> Secret Studios no tiene servidores que reciban nada de la
+          app. Cuando sincronizas, compartes o buscas versiones nuevas, la conexión va directamente de tu dispositivo al
+          sitio que tú has elegido.</li>
+        <li><strong>Sin publicidad ni venta de datos.</strong> No hay anuncios ni contenido patrocinado, y no vendemos,
+          alquilamos ni compartimos datos con nadie: no los tenemos.</li>
+        <li><strong>Nada se descarga para mostrar la app ni tus notas.</strong> Las fuentes y los iconos van dentro de
+          la app. Los enlaces de tus notas se guardan como texto: Snotes no los visita ni los comprueba, y nada se carga
+          de internet para mostrar una nota.</li>
+      </ul>
+      <h3 id="sin-conexion">Lo que funciona sin conectarse</h3>
+      <ul>
+        <li><strong>Leer documentos.</strong> PDF, DOCX, ODT, XLSX, ODS y PPTX se leen en tu dispositivo, sin servicios
+          externos.</li>
+        <li><strong>Buscar.</strong> El índice de búsqueda está en tu dispositivo.</li>
+        <li><strong>Importar de otras apps.</strong> Las exportaciones de Google Keep (Takeout), ColorNote, Evernote,
+          Simplenote, las Notas rápidas de Windows y las carpetas o ZIP de Markdown se leen en tu dispositivo, sin
+          conexión. Los enlaces e imágenes remotas de esas notas se guardan como texto.</li>
+        <li><strong>Sugerencias para ordenar.</strong> La carpeta, las etiquetas, las notas repetidas o relacionadas y
+          los datos útiles que te sugiere Snotes salen de reglas fijas sobre tus notas, en tu dispositivo, sin descargas
+          y sin ninguna conexión. Nada se mueve ni se cambia sin que lo aceptes.</li>
+        <li><strong>Notas de voz y fotos.</strong> Las grabaciones se guardan en tu dispositivo. «Foto» abre la cámara
+          del sistema.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="datos">
+      <h2 id="datos"><span class="num">3.</span> Los únicos datos que nos llegan</h2>
+      <p><strong>De la app, ninguno.</strong> Lo que nos llega sale del sitio donde se publica Snotes, del proyecto de
+        Google Cloud que hace posible «Iniciar sesión con Google» o de lo que tú decidas enviarnos. Nada de eso incluye
+        tus notas, tus archivos ni tu correo de Google.</p>
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr><th scope="col">Origen</th><th scope="col">Qué vemos</th><th scope="col">Cuánto tiempo</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">GitHub <span class="sub">Donde se publican las versiones de Snotes y esta web</span></th>
+              <td data-etiqueta="Qué vemos">Cuántas veces se ha descargado cada archivo de las versiones publicadas, y
+                las visitas y clonaciones del repositorio público en conjunto (vistas, visitantes únicos y webs de
+                procedencia), sin saber quién ni desde qué lugar. Si abres una incidencia, marcas el repositorio con una
+                estrella o haces una copia (fork), se ve tu nombre de usuario de GitHub, como en cualquier repositorio.
+                La consulta de «Buscar versiones nuevas» la recibe GitHub, no nosotros. GitHub Pages, donde está esta
+                web, no nos da estadísticas de visitas. La base es nuestro interés legítimo en conocer el uso de
+                Snotes.</td>
+              <td data-etiqueta="Cuánto tiempo">Lo que decida GitHub (las visitas al repositorio, unos 14 días).</td>
+            </tr>
+            <tr>
+              <th scope="row">Google Cloud <span class="sub">El proyecto «Snotes» de Secret Studios, que identifica a la
+                app ante Google</span></th>
+              <td data-etiqueta="Qué vemos">Solo recuentos agregados de uso. Nunca cuentas, correos, tokens, archivos
+                ni notas: no tenemos forma de saber quién usa Snotes con Google Drive ni qué guarda. La base es nuestro
+                interés legítimo en que el inicio de sesión funcione.</td>
+              <td data-etiqueta="Cuánto tiempo">Lo que decida Google; nosotros no los copiamos fuera de Google
+                Cloud.</td>
+            </tr>
+            <tr>
+              <th scope="row">Tu correo, si nos escribes</th>
+              <td data-etiqueta="Qué vemos">Tu dirección, tu nombre si lo incluyes y lo que nos cuentes. Lo usamos solo
+                para responderte y no lo compartimos con nadie. La base es tu propia petición y nuestro interés legítimo
+                en contestarte.</td>
+              <td data-etiqueta="Cuánto tiempo">Mientras haga falta para atender lo que nos pidas y, como mucho, doce
+                meses desde el último mensaje, salvo que nos pidas borrarlo antes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>El correo lo presta Proton AG (Suiza), que guarda los mensajes por nosotros.</p>
+      <p>Cuando Snotes se conecta con un servicio que tú has elegido, la conexión va directamente de tu dispositivo a ese
+        servicio: nosotros no intervenimos ni vemos su contenido.</p>
+    </section>
+
+    <section aria-labelledby="dispositivo">
+      <h2 id="dispositivo"><span class="num">4.</span> Lo que se queda en tu dispositivo</h2>
+      <p>Snotes guarda en tu dispositivo, en su carpeta de datos (en Windows, <code>%APPDATA%\Secret Studios\Snotes</code>),
+        lo que necesita para funcionar. Nada de eso se envía a Secret Studios ni a nadie más, salvo lo que tú decidas
+        sincronizar, respaldar o compartir.</p>
+      <ul>
+        <li><strong>Tus notas, carpetas y archivos,</strong> con su índice de búsqueda, en una base de datos y una carpeta
+          de archivos. <strong>Se guardan sin cifrar en el dispositivo:</strong> los protege tu sistema (tu cuenta de
+          usuario, BitLocker, el cifrado de Android). Protégelos con el bloqueo de Snotes y el de tu sistema. El cifrado
+          de Snotes (<a href="#cifrado">apartado 7</a>) protege lo que sale del dispositivo.</li>
+        <li><strong>Secretos.</strong> La contraseña de tu servidor, el secreto de tu propio cliente de Google Cloud (si
+          usas uno), el token de renovación de Google en Windows, tu frase de cifrado y las invitaciones de las notas
+          compartidas en directo se guardan en la base de datos local. Nunca van en respaldos, exportaciones ni
+          sincronización.</li>
+        <li><strong>PIN de Snotes.</strong> Solo se guarda su hash (Argon2id), no el PIN. El PIN impide abrir Snotes,
+          pero no cifra la base de datos: con 4 cifras, quien copie la base podría probar todas las combinaciones fuera
+          de la app.</li>
+        <li><strong>Lo que aprende de tus cambios.</strong> Si «Aprender de mis cambios» está activo (Ajustes › General ›
+          Secretario; activo de serie), al mover una nota, cambiar su tipo o sus etiquetas, o aceptar o descartar una
+          sugerencia, Snotes guarda las palabras clave de la nota (como mucho 40), el tipo de sus adjuntos y la app de
+          la que vino, para sugerir mejor. No sale del dispositivo, no se sincroniza ni va en los respaldos. «Lo que ha
+          aprendido» te lo enseña y te deja olvidarlo.</li>
+        <li><strong>Copia antes de actualizar.</strong> Cuando una versión nueva cambia la base de datos, antes guarda
+          una copia junto a ella, sin tus secretos ni tu PIN, que se borra pasados 30 días. Hasta entonces conserva
+          también lo que borres para siempre y los ajustes de entonces (por ejemplo, el correo de Google conectado).</li>
+        <li><strong>Borrado.</strong> Lo que borras se sobrescribe con ceros en la base de datos. Lo que ya haya copiado
+          el sistema (sus propias copias de seguridad) no lo controla Snotes.</li>
+        <li><strong>Widgets.</strong> Si pones un widget de Snotes (pantalla de inicio de Android o panel de widgets de
+          Windows 11) y no tienes el bloqueo, Snotes copia el título y una línea de hasta 12 notas para mostrarlas: las
+          ve quien vea esa pantalla, y las recibe el lanzador de Android o el panel de Windows para pintarlas. Con el
+          bloqueo activado no copia nada.</li>
+        <li><strong>Archivos temporales.</strong> Las copias para «Abrir con otra app» o «Enviar como texto», las
+          grabaciones en curso y las páginas de los PDF escaneados van a una carpeta temporal que Snotes vacía al
+          arrancar.</li>
+        <li><strong>Copia de seguridad del sistema.</strong> En Android, Snotes queda fuera de la copia automática de
+          Google: tus notas solo van a los respaldos que configuras tú.</li>
+        <li><strong>Perfiles.</strong> Cada perfil es una carpeta de datos aparte. La lista de perfiles (solo sus nombres)
+          se ve desde cualquier perfil. Borrar un perfil borra su carpeta de este dispositivo y no toca lo sincronizado
+          o respaldado fuera.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="conexiones">
+      <h2 id="conexiones"><span class="num">5.</span> Conexiones que puedes activar</h2>
+      <p><strong>De serie, ninguna.</strong> Sin configurar nada, Snotes no abre ninguna conexión de red. Estas son
+        todas las que puede hacer, y cada una solo ocurre si la activas. Tener una conexión guardada no conecta con ella:
+        solo hay conexión cuando se usa para sincronizar, respaldar o compartir. Ajustes › Privacidad te enseña cuáles
+        tienes activas.</p>
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr><th scope="col">Qué</th><th scope="col">Con quién</th><th scope="col">Qué recibe</th><th scope="col">Al
+              empezar</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="#google">Google Drive</a> <span class="sub">Sincronizar y respaldar</span></th>
+              <td data-etiqueta="Con quién">Google</td>
+              <td data-etiqueta="Qué recibe">Tus notas, carpetas y archivos (cifrados si activas el cifrado), tu IP y
+                tu correo de Google.</td>
+              <td data-etiqueta="Al empezar">Apagado</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#c-servidor">Tu servidor</a> <span class="sub">WebDAV, Nextcloud o servidor
+                Snotes</span></th>
+              <td data-etiqueta="Con quién">El servidor cuya dirección escribes</td>
+              <td data-etiqueta="Qué recibe">Lo mismo que Google Drive, con tu usuario y tu contraseña.</td>
+              <td data-etiqueta="Al empezar">Apagado</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#c-carpeta">Carpeta</a></th>
+              <td data-etiqueta="Con quién">Nadie: es una carpeta de tu disco</td>
+              <td data-etiqueta="Qué recibe">—</td>
+              <td data-etiqueta="Al empezar">Apagado</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#c-red-local">Buscar en la red local</a></th>
+              <td data-etiqueta="Con quién">Los equipos de tu red</td>
+              <td data-etiqueta="Qué recibe">Solo la pregunta «¿hay un servidor Snotes?».</td>
+              <td data-etiqueta="Al empezar">Solo al pulsar «Buscar»</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#c-versiones">Buscar versiones nuevas</a></th>
+              <td data-etiqueta="Con quién">GitHub</td>
+              <td data-etiqueta="Qué recibe">Una petición sin cuenta ni cookies: tu IP y la hora.</td>
+              <td data-etiqueta="Al empezar">Apagado</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#c-directo">Compartir en directo</a></th>
+              <td data-etiqueta="Con quién">Tu servidor Snotes, o el de quien te invita</td>
+              <td data-etiqueta="Qué recibe">El texto de esa nota, cifrado de extremo a extremo; tu IP.</td>
+              <td data-etiqueta="Al empezar">Solo al pulsar «Compartir en directo» o «Unirse»</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#c-agentes">Conexión con agentes</a> <span class="sub">Solo en
+                Windows</span></th>
+              <td data-etiqueta="Con quién">Programas de tu propio equipo a los que das un token; nada sale a la
+                red</td>
+              <td data-etiqueta="Qué recibe">Lo que permitas leer o escribir de tus notas.</td>
+              <td data-etiqueta="Al empezar">Apagado</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="#c-texto">Leer el texto de imágenes</a> <span class="sub">En Android, con ML
+                Kit</span></th>
+              <td data-etiqueta="Con quién">Nadie: se lee en el teléfono</td>
+              <td data-etiqueta="Qué recibe">Las imágenes y su texto no salen. ML Kit trae un envío de datos técnicos a
+                Google que Snotes quita (pendiente de comprobar).</td>
+              <td data-etiqueta="Al empezar">Apagado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Puedes tener varias conexiones guardadas a la vez (Google Drive, un servidor y, en Windows, una
+        carpeta) y sincronizar con varias: «Dónde se sincroniza» tiene un interruptor para cada una. Tu dispositivo hace
+        de puente: los destinos no hablan entre sí. Si cualquiera de ellos va cifrado, lo que se envía va cifrado a
+        todos.</p>
+
+      <h3>Cada conexión en detalle</h3>
+      <div class="tarjeta">
+        <h4 id="c-servidor">Tu servidor: WebDAV, Nextcloud o servidor Snotes</h4>
+        <dl class="ficha">
+          <dt>Con quién</dt>
+          <dd>El servidor cuya dirección escribes tú: un proveedor de WebDAV, tu Nextcloud o el servidor Snotes que
+            montas en una Raspberry Pi u otro equipo. Secret Studios no lo gestiona ni lo ve.</dd>
+          <dt>Cuándo</dt>
+          <dd>Al sincronizar o respaldar: a mano, desde Ajustes, la paleta o Ctrl+Mayús+S, y también al abrir la app y
+            cada cierto tiempo si «Sincronizar automáticamente» está activo.</dd>
+          <dt>Qué recibe</dt>
+          <dd>Tus notas, carpetas y archivos (cifrados si activas el cifrado), tu usuario y tu contraseña (autenticación
+            básica) y tu IP. Snotes no sigue redirecciones. Solo admite <code>http://</code> (sin cifrar la conexión) en
+            direcciones de la red local, y entonces la contraseña y, sin el cifrado de Snotes, tus notas viajan legibles
+            por esa red. Cuenta como red local también el rango que usa Tailscale (<code>100.64.0.0/10</code>), que
+            algunos operadores móviles usan para su red interna: con Tailscale apagado, la contraseña podría viajar
+            legible por la red del operador.</dd>
+          <dt>Para qué</dt>
+          <dd>Tener tus notas iguales en tus dispositivos y guardar respaldos donde tú decidas.</dd>
+          <dt>Cómo apagarla</dt>
+          <dd>Con su interruptor en «Dónde se sincroniza», o «Olvidar este servidor», que borra de este dispositivo su
+            dirección, tu usuario y tu contraseña.</dd>
+        </dl>
+      </div>
+
+      <div class="tarjeta">
+        <h4 id="c-carpeta">Carpeta</h4>
+        <p>Sincronizar o respaldar en una carpeta de tu disco no hace ninguna conexión de red. Si esa carpeta la
+          sincroniza otro programa (por ejemplo, el de tu nube), lo que haga ese programa queda fuera de Snotes.</p>
+      </div>
+
+      <div class="tarjeta">
+        <h4 id="c-red-local">Buscar un servidor en la red local</h4>
+        <dl class="ficha">
+          <dt>Con quién</dt>
+          <dd>Los equipos de tu red local: Snotes manda una pregunta por difusión (UDP, puerto 47820).</dd>
+          <dt>Cuándo</dt>
+          <dd>Solo al pulsar «Buscar».</dd>
+          <dt>Qué recibe</dt>
+          <dd>Nada más que la pregunta; un servidor Snotes responde con su nombre y su dirección. Cualquier equipo de la
+            red puede responder, y con datos móviles la pregunta puede llegar a la red del operador.</dd>
+          <dt>Para qué</dt>
+          <dd>Encontrar tu servidor Snotes sin escribir su dirección.</dd>
+          <dt>Cómo evitarla</dt>
+          <dd>No pulsar «Buscar» y escribir la dirección a mano.</dd>
+        </dl>
+      </div>
+
+      <div class="tarjeta">
+        <h4 id="c-versiones">Buscar versiones nuevas (apagada de serie)</h4>
+        <dl class="ficha">
+          <dt>Con quién</dt>
+          <dd>GitHub (<code>api.github.com</code>), que es donde se publican las versiones de Snotes.</dd>
+          <dt>Cuándo</dt>
+          <dd>Si activas «Buscar versiones nuevas» en Ajustes › Acerca de: como mucho una vez al día, 30 segundos
+            después de abrir la app o de cambiar de perfil. Es un ajuste de cada perfil. Y siempre que pulsas «Buscar
+            ahora», aunque esté apagado.</dd>
+          <dt>Qué recibe</dt>
+          <dd>Una petición sin cuenta, token ni cookies, que dice «Snotes» como programa. No envía la versión que tienes
+            ni nada de tus notas. GitHub ve tu IP y la hora. Snotes no descarga ni instala nada: «Descargar» y «Ver
+            novedades» abren GitHub en tu navegador, que se conecta con sus propias cookies y ajustes.</dd>
+          <dt>Para qué</dt>
+          <dd>Avisarte de que hay una versión nueva.</dd>
+          <dt>Cómo apagarla</dt>
+          <dd>Con su interruptor en Ajustes › Acerca de.</dd>
+        </dl>
+      </div>
+
+      <div class="tarjeta">
+        <h4 id="c-directo">Compartir en directo</h4>
+        <dl class="ficha">
+          <dt>Con quién</dt>
+          <dd>Tu servidor Snotes (el guardado en Sincronización › Conexiones), si creas tú la invitación; el servidor de
+            quien te invita, si te unes.</dd>
+          <dt>Cuándo</dt>
+          <dd>Solo al pulsar «Compartir en directo», «Cambiar la invitación» o «Unirse», y después solo mientras esa nota
+            está abierta y a la vista. Con la app bloqueada, en segundo plano o al salir de la nota, se cierra la
+            conexión.</dd>
+          <dt>Qué recibe</dt>
+          <dd>Solo el texto de la nota, ni el título ni los adjuntos, cifrado de extremo a extremo (AES-256-GCM, con una
+            clave que va en la invitación y nunca llega al servidor), y los nombres de quienes participan, también
+            cifrados. El servidor ve en claro la longitud y la posición de cada cambio, los cursores, la hora, cuántas
+            personas hay, un identificador aleatorio por sesión y la IP de cada una: quien se une deja la suya en el
+            servidor de quien invita. El cifrado impide leer, no impide que el servidor borre o reordene cambios.</dd>
+          <dt>Para qué</dt>
+          <dd>Escribir en la misma nota con otras personas a la vez.</dd>
+          <dt>Cómo apagarla</dt>
+          <dd>«Dejar de compartir» en la nota. Quien tenga la invitación puede leer la nota y escribir en ella: mándala
+            solo a quien quieras.</dd>
+        </dl>
+      </div>
+
+      <div class="tarjeta">
+        <h4 id="c-agentes">Conexión con agentes (solo en Windows, apagada de serie)</h4>
+        <dl class="ficha">
+          <dt>Con quién</dt>
+          <dd>Programas de tu propio equipo. Snotes no se conecta a nada: escucha solo en <code>127.0.0.1</code> (puerto
+            7432 o el siguiente libre, hasta el 7441), así que otros equipos no pueden llegar.</dd>
+          <dt>Cuándo</dt>
+          <dd>Solo con «Permitir conexiones de agentes» activo en Ajustes › Conexión con agentes y la app abierta. Con
+            Snotes bloqueado no sirve nada.</dd>
+          <dt>Qué recibe</dt>
+          <dd>Solo un programa con un token que creas tú, y solo lo que permitas: de serie, leer (títulos, texto y datos
+            de las notas) dentro del alcance que elijas. Nunca las notas archivadas, de la papelera ni las marcadas
+            «Ocultar a los agentes». Con «Ocultar datos sensibles» (activo de serie), contraseñas, IBAN, tarjetas y
+            claves salen tapadas. Lo que ese programa lee sale de Snotes hacia él: si puede navegar o enviar correos, lo
+            que lea puede salir de tu equipo.</dd>
+          <dt>Para qué</dt>
+          <dd>Que programas que tú eliges puedan consultar tus notas o escribir en ellas, con tu permiso.</dd>
+          <dt>Cómo apagarla</dt>
+          <dd>Con su interruptor, «Desconectar todo ahora» o revocando el token. El registro de lo que hacen se queda en
+            memoria, salvo que actives «Guardar el registro 7 días».</dd>
+        </dl>
+      </div>
+
+      <div class="tarjeta">
+        <h4 id="c-texto">Leer el texto de fotos y PDF escaneados</h4>
+        <dl class="ficha">
+          <dt>En Windows</dt>
+          <dd>Con el reconocimiento de texto de Windows, sin ninguna conexión.</dd>
+          <dt>En Android</dt>
+          <dd>Con ML Kit de Google y su modelo incluido en la app, sin descargas: las imágenes y el texto reconocido no
+            se envían. La librería trae de serie un envío a Google de datos técnicos de su funcionamiento (rendimiento,
+            uso, modelo del dispositivo, versión de la app). Snotes lo quita de la app, pero aún falta comprobarlo en
+            teléfonos reales; hasta entonces, la lectura empieza desactivada.</dd>
+          <dt>Cómo activarla o apagarla</dt>
+          <dd>Con «Leer el texto de fotos y PDF escaneados» en Ajustes › General. Si la activas en Android, Ajustes › Privacidad
+            la muestra entre tus conexiones.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section aria-labelledby="google">
+      <h2 id="google"><span class="num">6.</span> Google: inicio de sesión y Google Drive</h2>
+      <p>Si eliges Google Drive para sincronizar o respaldar, Snotes te pide «Iniciar sesión con Google». Este apartado
+        explica qué datos de Google trata Snotes, para qué, dónde se guardan, quién los ve y cómo quitarle el acceso y
+        borrarlos.</p>
+
+      <h3 id="google-cliente">Quién pide el acceso</h3>
+      <p>«Iniciar sesión con Google» usa el cliente OAuth de Secret Studios, del proyecto «Snotes» en Google Cloud, que
+        va dentro de la app. En la pantalla de Google verás que el acceso lo pide Snotes. En Windows, el inicio de sesión
+        se abre en tu navegador; en Android, lo hace Google Play Services del teléfono.</p>
+      <p>Si lo prefieres, puedes usar tu propio cliente de Google Cloud («Usar mi propio cliente de Google Cloud»):
+        entonces el acceso es para tu propio proyecto y el de Secret Studios no interviene.</p>
+
+      <h3 id="google-permisos">Qué permisos pide y para qué</h3>
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr><th scope="col">Permiso</th><th scope="col">Qué permite</th><th scope="col">Para qué lo usa
+              Snotes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>drive.appdata</code> <span class="sub">Carpeta de datos de la app</span></th>
+              <td data-etiqueta="Qué permite">Ver, crear y cambiar los archivos de una carpeta oculta de tu Drive que es
+                solo de Snotes. No aparece entre tus archivos y otras apps no pueden leerla.</td>
+              <td data-etiqueta="Para qué">Sincronizar: guardar ahí tus notas, carpetas y archivos para tenerlos iguales
+                en tus dispositivos. Ocupa espacio de tu Drive.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>drive.file</code> <span class="sub">Archivos que crea Snotes</span></th>
+              <td data-etiqueta="Qué permite">Ver y cambiar solo los archivos que crea Snotes en tu Drive. No da acceso a
+                ningún otro archivo tuyo.</td>
+              <td data-etiqueta="Para qué">Respaldos: crear la carpeta visible «Snotes · Respaldos» y guardar en ella
+                tus respaldos, que puedes ver y descargar tú.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>openid</code> y <code>email</code> <span class="sub">Tu identidad y tu
+                correo</span></th>
+              <td data-etiqueta="Qué permite">Saber qué cuenta de Google ha iniciado sesión y su dirección de
+                correo.</td>
+              <td data-etiqueta="Para qué">Mostrarte en Ajustes qué cuenta está conectada.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Snotes no pide acceso a tus demás archivos de Drive, ni a Gmail, ni a tus contactos, ni a nada más de tu cuenta.
+        En Android, Google Play Services entrega además tu nombre, tu foto de perfil y un token de identidad: Snotes no
+        los guarda ni los envía a nadie.</p>
+
+      <h3 id="google-datos">Qué hace Snotes con tus datos de Google</h3>
+      <ul>
+        <li><strong>Tu correo</strong> se guarda en los ajustes de Snotes en tu dispositivo, solo para mostrarte qué
+          cuenta está conectada.</li>
+        <li><strong>El acceso a tu cuenta (los tokens) se guarda solo en tu dispositivo.</strong> En Windows, el token de
+          renovación va en la base de datos local de Snotes, que protege tu cuenta de Windows. En Android, Snotes no
+          guarda ningún token: cuando lo necesita, Google Play Services le da un token de acceso de una hora, que Snotes
+          tiene en memoria 50 minutos. Los tokens nunca van en respaldos, exportaciones ni sincronización.</li>
+        <li><strong>Lo que Snotes guarda en tu Drive</strong> son tus notas, carpetas y archivos (en la carpeta oculta) y
+          tus respaldos (en «Snotes · Respaldos»), cifrados si activas el cifrado. Snotes los lee de tu Drive solo para
+          sincronizar tus dispositivos o restaurar un respaldo.</li>
+        <li><strong>Para nada más.</strong> Snotes usa tus datos de Google solo para sincronizar y respaldar tus notas y
+          mostrarte qué cuenta está conectada.</li>
+      </ul>
+
+      <h3 id="google-quien">Quién ve tus datos</h3>
+      <ul>
+        <li><strong>Secret Studios, no.</strong> Las conexiones van directamente de tu dispositivo a Google
+          (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code> y <code>www.googleapis.com</code>; en
+          Android, a través de Google Play Services). Secret Studios no tiene servidores, no recibe tus datos de Google y
+          no puede verlos.</li>
+        <li><strong>El proyecto «Snotes» de Google Cloud</strong> solo nos muestra recuentos agregados de uso; nunca
+          cuentas, correos, tokens ni archivos.</li>
+        <li><strong>Google</strong> guarda en tu Drive lo que Snotes sube. Sin el cifrado de Snotes, Google puede leerlo;
+          con él, solo ve lo que cuenta el <a href="#cifrado">apartado 7</a>. Google registra además que tu cuenta usa
+          Snotes (aparece en las apps de terceros con acceso a tu cuenta). Lo que hace Google con esos datos lo explica la
+          <a href="https://policies.google.com/privacy" hreflang="es">política de privacidad de Google</a>.</li>
+      </ul>
+
+      <h3 id="google-no">Lo que nunca se hace con tus datos de Google</h3>
+      <ul>
+        <li>No se usan para publicidad, ni para crear perfiles de nadie.</li>
+        <li>No se venden, ni se alquilan, ni se transfieren a nadie: Snotes solo los intercambia entre tu dispositivo y
+          tu propio Drive.</li>
+        <li>Nadie de Secret Studios los lee: no nos llegan.</li>
+        <li>No se usan para entrenar modelos de aprendizaje automático de ningún tipo.</li>
+      </ul>
+      <div class="tarjeta destacada" id="uso-limitado">
+        <p>El uso que hace Snotes de la información recibida de las API de Google, y su transferencia a cualquier otra
+          app, se ajustará a la <a href="https://developers.google.com/terms/api-services-user-data-policy"
+          hreflang="en">Política de datos de usuario de los servicios de las API de Google</a>, incluidos los requisitos
+          de Uso Limitado.</p>
+        <p lang="en">Snotes' use and transfer to any other app of information received from Google APIs will adhere to
+          the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data
+          Policy</a>, including the Limited Use requirements.</p>
+      </div>
+
+      <h3 id="google-quitar">Cómo quitar el acceso</h3>
+      <ul>
+        <li><strong>Desde Snotes:</strong> «Desconectar» en Ajustes › Sincronización › Conexiones › Google Drive. Borra
+          el acceso de este dispositivo y pide a Google que lo revoque. Si no hay conexión o Google no lo confirma, la
+          app te avisa y lo quitas desde tu cuenta.</li>
+        <li><strong>Desde tu cuenta de Google:</strong> en
+          <a href="https://myaccount.google.com/permissions" hreflang="es">myaccount.google.com/permissions</a>, elige
+          Snotes y quita su acceso.</li>
+        <li>«Olvidar datos de conexión», en Snotes, borra los secretos de este dispositivo, pero no revoca el acceso en
+          Google: para eso, usa una de las dos formas de arriba.</li>
+      </ul>
+
+      <h3 id="google-borrar">Cómo borrar tus datos de Drive</h3>
+      <ul>
+        <li><strong>Los respaldos:</strong> borra la carpeta «Snotes · Respaldos» en Google Drive.</li>
+        <li><strong>La carpeta oculta de la sincronización:</strong> en Google Drive, Configuración › Administrar
+          aplicaciones › Snotes › Opciones › Eliminar datos ocultos de la app.</li>
+        <li>Quitar el acceso no borra lo que hay en tu Drive, y borrar los datos no quita el acceso: si no quieres que
+          quede nada, haz las dos cosas. Drive puede conservar un tiempo la papelera o versiones anteriores. Tus notas
+          siguen en tu dispositivo.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cifrado">
+      <h2 id="cifrado"><span class="num">7.</span> Cifrado de extremo a extremo</h2>
+      <p>El cifrado es opcional («Cifrar antes de enviar»). Con él, tus notas, carpetas y archivos, y el índice de lo que
+        hay, se cifran en tu dispositivo antes de salir hacia Google Drive, tu servidor o tu carpeta, con AES-256-GCM y una
+        clave que sale de tu frase mediante Argon2id. Los nombres de los archivos adjuntos van enmascarados.</p>
+      <ul>
+        <li><strong>Lo que sigue a la vista</strong> de quien gestiona el destino: los identificadores aleatorios de las
+          notas, cuántos elementos hay, su tamaño, cuándo cambian y un archivo de configuración con los parámetros para
+          derivar la clave y una comprobación cifrada.</li>
+        <li><strong>Sin cifrado,</strong> todo es legible para quien gestiona el destino (Google, tu proveedor de WebDAV,
+          quien tenga la carpeta). Los adjuntos se nombran por su huella SHA-256, que basta para reconocer un archivo ya
+          conocido.</li>
+        <li><strong>Tu frase</strong> se guarda en tu dispositivo, como los demás secretos, y nunca va en respaldos ni en
+          la sincronización. Secret Studios no la tiene: si la pierdes, nadie puede descifrar lo que hay en el
+          destino.</li>
+        <li><strong>Al activarlo sobre lo que ya estaba sincronizado,</strong> Snotes lo reescribe todo cifrado y borra
+          los adjuntos en claro, pero Drive y Nextcloud pueden conservar un tiempo versiones anteriores o la
+          papelera.</li>
+        <li><strong>Lo que no impide.</strong> El cifrado impide leer y falsificar, no borrar: el destino puede borrar o
+          devolver versiones anteriores, cifradas, de lo que guarda. Y protege lo que sale del dispositivo, no lo que hay
+          en él.</li>
+        <li><strong>Los respaldos</strong> se pueden cifrar con una frase (Argon2id y AES-256-GCM, cada uno con su propia
+          sal). <strong>Compartir en directo</strong> va siempre cifrado de extremo a extremo, y un archivo
+          <code>.snote</code> va cifrado si le pones frase; sin ella va en claro, y la app te lo avisa.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="solo-si-lo-pides">
+      <h2 id="solo-si-lo-pides"><span class="num">8.</span> Lo que solo ocurre si tú lo pides</h2>
+      <p>Estas acciones no tienen interruptor porque solo ocurren cuando haces algo. Ninguna hace una conexión de red
+        propia de Snotes: pasan lo que eliges a otra app de tu dispositivo.</p>
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr><th scope="col">Cuando tú…</th><th scope="col">Quién lo recibe y qué recibe</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Pulsas «Abrir con otra app» en un adjunto</th>
+              <td data-etiqueta="Quién lo recibe">La app que elija el sistema: una copia del archivo. Lo que haga esa app
+                queda fuera de Snotes.</td>
+            </tr>
+            <tr>
+              <th scope="row">Pulsas «Enviar como texto…» o «Enviar como archivo…»</th>
+              <td data-etiqueta="Quién lo recibe">La app que elijas en la hoja de compartir: el texto de la nota (y, como
+                archivo, un <code>.md</code> con sus adjuntos).</td>
+            </tr>
+            <tr>
+              <th scope="row">Compartes una nota como archivo</th>
+              <td data-etiqueta="Quién lo recibe">La app o la carpeta que elijas: un <code>.snote</code> con el título y
+                el texto, cifrado si le pones frase.</td>
+            </tr>
+            <tr>
+              <th scope="row">Mandas o copias una invitación de «Compartir en directo»</th>
+              <td data-etiqueta="Quién lo recibe">La app que elijas o el portapapeles: el enlace con la clave de la nota.
+                Quien lo vea puede leerla y escribir en ella. En Windows, el historial del portapapeles, si está activo,
+                guarda una copia.</td>
+            </tr>
+            <tr>
+              <th scope="row">Tocas un enlace, un correo o un teléfono en «Datos útiles»</th>
+              <td data-etiqueta="Quién lo recibe">Tu navegador, tu app de correo o la de teléfono, que se encargan del
+                resto.</td>
+            </tr>
+            <tr>
+              <th scope="row">Pulsas «Descargar» o «Ver novedades» de una versión nueva</th>
+              <td data-etiqueta="Quién lo recibe">Tu navegador abre GitHub, como cualquier visita.</td>
+            </tr>
+            <tr>
+              <th scope="row">Mandas algo a Snotes desde otra app</th>
+              <td data-etiqueta="Quién lo recibe">Nadie: llega al revés («Compartir › Snotes» en Android; «Abrir con» o
+                «Enviar a» en Windows). En Android no se guarda nada hasta que pulsas «Guardar».</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="terceros">
+      <h2 id="terceros"><span class="num">9.</span> Terceros que intervienen</h2>
+      <p>Estos son los terceros que pueden recibir algo de ti por usar Snotes, siempre porque tú lo activas o lo pides.
+        Salvo Proton (abajo), cada uno trata esos datos como responsable independiente, con su propia política de
+        privacidad, y ante él ejerces tus derechos sobre ellos. Nosotros no les pasamos datos tuyos: las conexiones van
+        directamente de tu dispositivo a ellos.</p>
+      <ul>
+        <li><strong>Google,</strong> si usas Google Drive (<a href="#google">apartado 6</a>) o, en Android, la lectura de
+          texto con ML Kit (<a href="#c-texto">apartado 5</a>). Su
+          <a href="https://policies.google.com/privacy" hreflang="es">política de privacidad</a> lo explica.</li>
+        <li><strong>GitHub,</strong> donde se publican las versiones y esta web, y que recibe la consulta de «Buscar
+          versiones nuevas». Según explica GitHub, registra la IP de quienes visitan GitHub Pages por motivos de
+          seguridad. Su <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+          hreflang="en">declaración de privacidad</a> lo explica.</li>
+        <li><strong>Tu proveedor de WebDAV o Nextcloud,</strong> o quien gestione el servidor con el que sincronizas, y
+          quien gestione el servidor de una nota compartida en directo a la que te unes.</li>
+        <li><strong>El sistema y sus apps.</strong> En Android, el inicio de sesión con Google lo hace Google Play
+          Services, y el selector de fotos puede hacer que Google Play Services descargue su módulo sin que lo pidas: eso
+          lo gestiona el sistema. En Windows, el panel de widgets (de Microsoft) recibe lo que muestra el widget, si lo
+          pones. Las apps con las que compartes reciben lo que les mandas.</li>
+        <li><strong>Proton AG,</strong> que guarda nuestro correo por encargo nuestro (encargado del tratamiento; <a
+          href="https://proton.me/legal/privacy" hreflang="en">su política</a>): solo si nos escribes.</li>
+      </ul>
+      <p class="nota">Algunos de estos terceros están fuera del Espacio Económico Europeo (sobre todo, en Estados
+        Unidos). Como la conexión la hace tu dispositivo directamente con ellos, cada uno responde de sus propias
+        garantías para esas transferencias. Proton está en Suiza, que la Unión Europea reconoce con un nivel de protección
+        adecuado.</p>
+    </section>
+
+    <section aria-labelledby="permisos">
+      <h2 id="permisos"><span class="num">10.</span> Permisos del sistema</h2>
+      <dl class="definiciones">
+        <dt>Android</dt>
+        <dd>Internet (solo para las conexiones que activas), micrófono (notas de voz, pedido la primera vez que grabas) y
+          huella o desbloqueo biométrico (el bloqueo de Snotes). Una librería añade además el permiso de ver el estado de
+          la red, que no se usa. Snotes no declara el permiso de cámara («Foto» abre la cámara del sistema) ni pide
+          acceso a tu almacenamiento: lee solo lo que otra app le presta al compartir.</dd>
+        <dt>Windows</dt>
+        <dd>Ninguno especial. «Mostrar Snotes en «Enviar a»» (apagado de serie) crea un acceso directo en tu carpeta
+          «Enviar a» y lo quita al apagarlo.</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="seguridad">
+      <h2 id="seguridad"><span class="num">11.</span> Seguridad</h2>
+      <ul>
+        <li><strong>Lo que no tenemos no se puede filtrar.</strong> Como no guardamos datos de la app, un problema de
+          seguridad por nuestra parte no puede exponer tus notas.</li>
+        <li><strong>Lo que sale, cifrado si quieres.</strong> El cifrado de extremo a extremo protege lo que sincronizas
+          y respaldas (<a href="#cifrado">apartado 7</a>).</li>
+        <li><strong>Tu parte.</strong> En tu dispositivo, las notas se guardan sin cifrar: activa el bloqueo de Snotes y
+          el de tu sistema y, si puedes, el cifrado del disco (BitLocker en Windows). Ninguna app te protege de un
+          programa malicioso que ya controle tu dispositivo.</li>
+        <li><strong>Descargas comprobables.</strong> Cada versión publica junto a sus archivos un
+          <code>SHA256SUMS.txt</code> con la huella SHA-256 de cada uno. El APK de Android va firmado; la huella SHA-256
+          de su certificado es
+          <code>5A:A9:6B:92:05:57:BC:43:58:5C:2D:A3:AA:73:C8:3B:5F:B0:29:ED:6E:7B:CE:5C:CA:9D:D0:6C:A3:5B:4C:FF</code>.
+          El ejecutable de Windows aún no lleva firma de código.</li>
+      </ul>
+      <p>Si encuentras un fallo de seguridad, escríbenos a
+        <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a> antes de hacerlo público,
+        para que podamos corregirlo. Si un incidente afectara a los datos que tenemos (tu correo), te lo diríamos y lo
+        comunicaríamos a la autoridad cuando la ley lo exija.</p>
+    </section>
+
+    <section aria-labelledby="menores">
+      <h2 id="menores"><span class="num">12.</span> Menores</h2>
+      <p>Snotes no recoge datos de nadie, tampoco de menores. No hay edad mínima para usarlo. Para escribirnos, si eres
+        menor de la edad que fija la ley para dar tu consentimiento en internet (en España, 14 años), pide a tu madre, a
+        tu padre o a quien te tutele que nos escriba por ti. Si sabemos que un menor nos ha escrito sin ese permiso,
+        borraremos su mensaje. Para usar Google Drive con Snotes se aplican además las condiciones de edad de
+        Google.</p>
+    </section>
+
+    <section aria-labelledby="derechos">
+      <h2 id="derechos"><span class="num">13.</span> Tus derechos</h2>
+      <p>La ley de protección de datos (en la Unión Europea, el Reglamento General de Protección de Datos) te da derecho
+        a <strong>acceder</strong> a tus datos, <strong>rectificarlos</strong>, <strong>suprimirlos</strong>,
+        <strong>oponerte</strong> a su tratamiento, <strong>limitarlo</strong>, llevártelos
+        (<strong>portabilidad</strong>) y no ser objeto de decisiones automatizadas (Snotes no toma ninguna). Así se
+        aplican a Snotes:</p>
+      <dl class="definiciones">
+        <dt>Con nosotros</dt>
+        <dd>La app no nos envía nada, y los contadores y recuentos del <a href="#datos">apartado 3</a> no nos permiten
+          saber de quién son ni identificarte. Si nos has escrito, puedes pedirnos una copia de tu correspondencia, que
+          la corrijamos o que la borremos, escribiendo a la misma dirección. Es gratuito y te contestamos en un mes como
+          mucho. Para saber que eres tú, te responderemos a la dirección desde la que nos escribiste.</dd>
+        <dt>En tu dispositivo</dt>
+        <dd>Lo que guarda Snotes es tuyo: puedes verlo, exportarlo, respaldarlo y borrarlo desde la propia app, o
+          borrando su perfil.</dd>
+        <dt>Con Google y los demás terceros</dt>
+        <dd>Lo que guardas en tu Drive o en tu servidor lo controlas tú: puedes borrarlo como explica el
+          <a href="#google-borrar">apartado 6</a>. Lo que reciben los servicios del <a href="#terceros">apartado 9</a> lo
+          tratan ellos, cada uno con su propia política: es ante ellos donde ejerces tus derechos sobre esos datos.</dd>
+        <dt>Reclamar</dt>
+        <dd>Si crees que no se han respetado tus derechos, puedes reclamar ante la autoridad de protección de datos de tu
+          país (en España, la Agencia Española de Protección de Datos). Te agradeceremos que nos escribas antes, por si
+          podemos resolverlo.</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="esta-web">
+      <h2 id="esta-web"><span class="num">14.</span> Esta web</h2>
+      <p>Esta web no usa cookies, ni analítica, ni programas, ni recursos de terceros: hasta la tipografía se sirve
+        desde ella. Se aloja en GitHub Pages, un servicio de GitHub que, según explica GitHub, registra la dirección IP de
+        quienes visitan las páginas por motivos de seguridad. Ese registro es de GitHub; nosotros no tenemos acceso a él.
+        Los enlaces a otras webs llevan a sitios con sus propias políticas.</p>
+    </section>
+
+    <section aria-labelledby="cambios">
+      <h2 id="cambios"><span class="num">15.</span> Cambios en esta política</h2>
+      <p>Si Snotes cambia lo que conecta o añade funciones que traten datos, actualizaremos esta política
+        <strong>antes</strong> de publicar esa versión, cambiaremos aquí la fecha y el número de versión, y explicaremos
+        qué cambia en el <a href="#historial">historial</a>.</p>
+      <p>Si el cambio afecta a lo que Snotes hace con tus datos, lo diremos también en las novedades de esa versión.
+        Nunca usaremos de otra forma, sin tu permiso, datos que ya tengamos. Si necesitas el texto completo de una
+        versión anterior, pídenoslo.</p>
+    </section>
+
+    <section aria-labelledby="historial">
+      <h2 id="historial"><span class="num">16.</span> Historial de versiones</h2>
+      <ul class="historial">
+        <li><strong>Versión 1.0 (13 de diciembre de 2026)</strong> Primera versión, para Snotes
+          1.0.2, que añade «Iniciar sesión con Google».</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="contacto">
+      <h2 id="contacto"><span class="num">17.</span> Contacto</h2>
+      <p>Para preguntas sobre esta política, para ejercer tus derechos o para avisarnos de un fallo de seguridad:</p>
+      <p>Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p class="nota">Las condiciones de uso y los avisos legales están en el <a href="../legal/">aviso legal</a>. Esta
+        política existe también en inglés; en caso de duda, prevalece la versión en español.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,788 @@
+/* Snotes · web pública: portada, política de privacidad y aviso legal. Lenguaje visual de docs/DISENO.md: blanco y
+   negro puro, sin color de acento, Inter. Los colores, radios y espacios están solo en los tokens de abajo (los mismos
+   valores que lib/ui/tokens.dart); el resto usa var(--*). Sin nada de terceros: Inter se sirve desde esta misma web
+   (fuentes/, SIL Open Font License 1.1). Claro u oscuro según el sistema. Nada se mueve. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fuentes/InterVariable.woff2") format("woff2");
+}
+
+/* ── Tokens ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: dark light;
+
+  /* Oscuro (referencia): color.bg.canvas, color.bg.surface, color.border.*, color.text.* */
+  --bg: #0a0a0b;
+  --surface: #111113;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --text: #ffffff;
+  --sub: #b4b4ba;
+  --muted: #8a8a91;
+  --focus: rgb(255 255 255 / 0.55);
+  --control: rgb(255 255 255 / 0.07);
+  --hover: rgb(255 255 255 / 0.04);
+  --accent: #ffffff;         /* color.accent: única acción principal, bloque sólido invertido */
+  --on-accent: #0a0a0b;
+  --sunken: #050506;         /* color.bg.sunken: caja del retrato */
+
+  --r-6: 6px;
+  --r-10: 10px;
+  --r-14: 14px;
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-48: 48px;
+  --s-64: 64px;
+
+  --font: "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ancho: 720px;            /* ancho de lectura máximo de la app: unos 70 caracteres por línea a 17 px */
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f7f8;
+    --line: rgb(0 0 0 / 0.08);
+    --line-strong: rgb(0 0 0 / 0.14);
+    --text: #0a0a0b;
+    --sub: #4a4a52;
+    --muted: #6b6b73;
+    --focus: rgb(10 10 11 / 0.55);
+    --control: rgb(0 0 0 / 0.05);
+    --hover: rgb(0 0 0 / 0.035);
+    --accent: #0a0a0b;
+    --on-accent: #ffffff;
+    --sunken: #efeff1;
+  }
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;      /* 17 px con el tamaño de serie; respeta el del sistema */
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.contenedor {
+  max-width: calc(var(--ancho) + 2 * var(--s-16));
+  margin: 0 auto;
+  padding-left: var(--s-16);
+  padding-right: var(--s-16);
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--r-6);
+}
+
+strong {
+  font-weight: 600;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 1px 0.2em;
+  border-radius: var(--r-6);
+  background: var(--control);
+  overflow-wrap: anywhere;
+}
+
+/* Saltar al contenido: invisible hasta que llega el foco del teclado. */
+.saltar {
+  position: absolute;
+  left: var(--s-16);
+  top: -100px;
+  padding: var(--s-8) var(--s-12);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-10);
+  font-size: 0.9375rem;
+}
+
+.saltar:focus {
+  top: var(--s-8);
+}
+
+/* ── Cabecera ───────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.cabecera {
+  border-bottom: 1px solid var(--line);
+}
+
+.cabecera .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8) var(--s-24);
+  min-height: 64px;
+  padding-top: var(--s-12);
+  padding-bottom: var(--s-12);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-12);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: -0.2px;
+  text-decoration: none;
+}
+
+.marca img,
+.marca picture {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.navegacion ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin: 0 calc(-1 * var(--s-8));     /* el texto de los enlaces, alineado con la columna */
+  padding: 0;
+  list-style: none;
+}
+
+.navegacion li + li {
+  margin-top: 0;
+}
+
+.navegacion a {
+  display: inline-block;
+  min-height: 32px;
+  padding: var(--s-4) var(--s-8);
+  border-radius: var(--r-10);
+  color: var(--sub);
+  font-size: 0.9375rem;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.navegacion a:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.navegacion a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── Contenido ──────────────────────────────────────────────────────────────────────────────────────────────── */
+
+main {
+  padding-top: var(--s-48);
+  padding-bottom: var(--s-64);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 var(--s-16);
+  font-size: 1.875rem;       /* 30 px */
+  letter-spacing: -0.4px;
+}
+
+h2 {
+  margin: var(--s-48) 0 var(--s-16);
+  font-size: 1.3125rem;      /* 21 px */
+  letter-spacing: -0.2px;
+  scroll-margin-top: var(--s-24);
+}
+
+h3 {
+  margin: var(--s-32) 0 var(--s-8);
+  font-size: 1.0625rem;
+  scroll-margin-top: var(--s-24);
+}
+
+h4 {
+  margin: var(--s-24) 0 var(--s-8);
+  font-size: 1.0625rem;
+  scroll-margin-top: var(--s-24);
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 var(--s-16);
+}
+
+ul,
+ol {
+  padding-left: 1.4em;
+}
+
+li + li {
+  margin-top: var(--s-8);
+}
+
+.entradilla {
+  margin-bottom: var(--s-24);
+  color: var(--sub);
+  font-size: 1.1875rem;      /* 19 px */
+  line-height: 1.55;
+}
+
+.vigencia {
+  margin-bottom: var(--s-32);
+  color: var(--sub);
+  font-size: 0.9375rem;
+}
+
+/* Etiqueta de sección: único uso de mayúsculas (DISENO §3). */
+.etiqueta {
+  margin: 0 0 var(--s-12);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.nota {
+  color: var(--sub);
+  font-size: 0.9375rem;
+}
+
+/* Tarjeta: superficie, borde de línea, radio 14 (sub-tarjeta de las páginas, DISENO §5). */
+.tarjeta {
+  margin: 0 0 var(--s-24);
+  padding: var(--s-16) var(--s-24);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-14);
+}
+
+.tarjeta > :last-child {
+  margin-bottom: 0;
+}
+
+.tarjeta h4:first-child,
+.tarjeta h3:first-child,
+.tarjeta h2:first-child {
+  margin-top: 0;
+}
+
+/* Resumen de la política: puntos con el título en 600. */
+.resumen {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resumen li {
+  padding: var(--s-12) 0;
+  border-top: 1px solid var(--line);
+}
+
+.resumen li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.resumen li:last-child {
+  padding-bottom: 0;
+}
+
+.resumen li + li {
+  margin-top: 0;
+}
+
+.resumen strong {
+  display: block;
+}
+
+/* Índice de la página. */
+.indice ol {
+  margin: 0;
+  padding-left: 1.6em;
+  font-size: 0.9375rem;
+}
+
+.indice li + li {
+  margin-top: var(--s-4);
+}
+
+/* Con sitio, el índice va en dos columnas. */
+@media (min-width: 640px) {
+  .indice ol {
+    columns: 2;
+    column-gap: var(--s-32);
+  }
+
+  .indice li {
+    break-inside: avoid;
+    padding-bottom: var(--s-4);
+  }
+
+  .indice li + li {
+    margin-top: 0;
+  }
+}
+
+/* Ficha de una conexión: qué recibe, cuándo y cómo se apaga. */
+.ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  gap: var(--s-8) var(--s-16);
+  margin: var(--s-12) 0 0;
+}
+
+.ficha dt {
+  color: var(--sub);
+  font-size: 0.9375rem;
+  line-height: 1.75;          /* alinea con el cuerpo de 17 px */
+}
+
+.ficha dd {
+  margin: 0;
+}
+
+/* Datos del documento (versión, vigencia, versión anterior), debajo de la entradilla. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-24);
+  margin: 0 0 var(--s-32);
+  padding: 0;
+  color: var(--sub);
+  font-size: 0.9375rem;
+}
+
+.meta div {
+  display: flex;
+  gap: var(--s-8);
+}
+
+.meta dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Número de cada apartado: el mismo peso, un tono por debajo. */
+.num {
+  margin-right: var(--s-4);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tarjeta con el borde un punto más marcado: lo que conviene no pasar por alto. */
+.tarjeta.destacada {
+  border-color: var(--line-strong);
+}
+
+/* Tablas: superficie con borde de línea, filas separadas por una línea; nada de rayas ni colores. */
+.tabla {
+  margin: 0 0 var(--s-24);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-14);
+  overflow: hidden;
+}
+
+.tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.tabla caption {
+  padding: var(--s-16) var(--s-16) var(--s-4);
+  text-align: left;
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--s-12) var(--s-16);
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+
+.tabla thead th {
+  color: var(--sub);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.tabla caption + thead th,
+.tabla thead:first-child th {
+  border-top: 0;
+}
+
+.tabla tbody th {
+  font-weight: 600;
+}
+
+.tabla .sub {
+  display: block;
+  color: var(--sub);
+  font-weight: 400;
+}
+
+/* Lista de definiciones sencilla (licencias, derechos). */
+.definiciones dt {
+  font-weight: 600;
+}
+
+.definiciones dd {
+  margin: 0 0 var(--s-12);
+}
+
+/* Historial de versiones. */
+.historial {
+  margin: 0 0 var(--s-16);
+  padding: 0;
+  list-style: none;
+}
+
+.historial li {
+  padding: var(--s-12) 0;
+  border-top: 1px solid var(--line);
+}
+
+.historial li + li {
+  margin-top: 0;
+}
+
+.historial strong {
+  display: block;
+}
+
+/* Enlaces de la portada a cada documento. */
+.documentos {
+  display: grid;
+  gap: var(--s-12);
+  margin: var(--s-32) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.documentos li + li {
+  margin-top: 0;
+}
+
+.documentos a {
+  display: block;
+  padding: var(--s-16) var(--s-24);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-14);
+  text-decoration: none;
+}
+
+.documentos a:hover {
+  border-color: var(--line-strong);
+}
+
+.documentos .titulo {
+  display: block;
+  font-weight: 600;
+}
+
+.documentos .detalle {
+  display: block;
+  color: var(--sub);
+  font-size: 0.9375rem;
+}
+
+/* Única acción principal de la portada: bloque sólido invertido (color.accent), radio 10, 44 px de alto. */
+.accion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--s-8) var(--s-24);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--r-10);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.accion:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.accion-nota {
+  margin-top: var(--s-12);
+  color: var(--sub);
+  font-size: 0.9375rem;
+}
+
+/* Lo que guarda y entiende: lista en dos columnas con sitio. */
+.lista-doble {
+  padding-left: 1.4em;
+}
+
+@media (min-width: 640px) {
+  .lista-doble {
+    columns: 2;
+    column-gap: var(--s-32);
+  }
+
+  .lista-doble li {
+    break-inside: avoid;
+    padding-bottom: var(--s-8);
+  }
+
+  .lista-doble li + li {
+    margin-top: 0;
+  }
+}
+
+/* Crédito: «Desarrollado por MrSecret» siempre junto a su retrato (40 px, radio 10, fondo hundido). */
+.credito {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  margin: 0 0 var(--s-16);
+}
+
+.credito img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-10);
+  background: var(--sunken);
+  object-fit: cover;
+}
+
+.credito span {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── Pie ────────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.pie {
+  border-top: 1px solid var(--line);
+  color: var(--sub);
+  font-size: 0.9375rem;
+}
+
+.pie .contenedor {
+  padding-top: var(--s-24);
+  padding-bottom: var(--s-48);
+}
+
+.pie p {
+  margin: 0 0 var(--s-8);
+}
+
+/* ── Pantallas estrechas ────────────────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 560px) {
+  main {
+    padding-top: var(--s-32);
+  }
+
+  h1 {
+    font-size: 1.625rem;     /* 26 px */
+  }
+
+  h2 {
+    margin-top: var(--s-32);
+  }
+
+  .tarjeta,
+  .documentos a {
+    padding: var(--s-16);
+  }
+
+  .ficha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .ficha dd {
+    margin-bottom: var(--s-8);
+  }
+
+  /* Las tablas, en fichas: cada fila es un bloque y cada celda lleva delante el nombre de su columna. */
+  .tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tabla table,
+  .tabla tbody,
+  .tabla tr,
+  .tabla th,
+  .tabla td {
+    display: block;
+  }
+
+  .tabla tbody tr {
+    padding: var(--s-12) var(--s-16);
+    border-top: 1px solid var(--line);
+  }
+
+  .tabla caption + thead + tbody tr:first-child,
+  .tabla thead:first-child + tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .tabla th,
+  .tabla td {
+    padding: 0;
+    border-top: 0;
+  }
+
+  .tabla td {
+    margin-top: var(--s-8);
+  }
+
+  .tabla td[data-etiqueta]::before {
+    content: attr(data-etiqueta);
+    display: block;
+    color: var(--sub);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .meta {
+    flex-direction: column;
+  }
+}
+
+/* ── Más contraste (ajuste del sistema): líneas y textos secundarios más marcados ─────────────────────────── */
+
+@media (prefers-contrast: more) {
+  :root {
+    --line: var(--line-strong);
+    --sub: var(--text);
+    --muted: var(--text);
+  }
+}
+
+/* ── Impresión: los textos legales se imprimen en negro sobre blanco ───────────────────────────────────────── */
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --sub: #333333;
+    --muted: #333333;
+    --line: #bbbbbb;
+    --line-strong: #888888;
+    --control: transparent;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .saltar,
+  .navegacion {
+    display: none;
+  }
+
+  .accion {
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--text);
+  }
+
+  .cabecera .contenedor,
+  .pie .contenedor {
+    padding-top: 0;
+    padding-bottom: var(--s-8);
+  }
+
+  main {
+    padding-top: var(--s-16);
+    padding-bottom: var(--s-16);
+  }
+
+  .contenedor {
+    max-width: none;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .tarjeta,
+  .tabla tr,
+  .historial li {
+    break-inside: avoid;
+  }
+
+  .tabla {
+    border-radius: 0;
+  }
+
+  code {
+    border: 1px solid var(--line);
+  }
+
+  /* En papel no hay enlaces: la dirección va detrás del texto. */
+  main a[href^="http"]::after {
+    content: " <" attr(href) ">";
+    color: var(--sub);
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+}
