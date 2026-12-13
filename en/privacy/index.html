@@ -510,7 +510,8 @@
       <ul>
         <li><strong>Not Secret Studios.</strong> Connections go directly from your device to Google
           (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code> and <code>www.googleapis.com</code>; on
-          Android, through Google Play Services). Secret Studios has no servers, doesn’t receive your Google data and
+          Android, sign-in goes through Google Play Services and Snotes checks with
+          <code>oauth2.googleapis.com</code> that the Drive permissions were granted). Secret Studios has no servers, doesn’t receive your Google data and
           can’t see it.</li>
         <li><strong>The “Snotes” Google Cloud project</strong> only shows us aggregate usage counts; never accounts,
           email addresses, tokens or files.</li>
