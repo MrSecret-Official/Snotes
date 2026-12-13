@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Servidor Snotes en una Raspberry Pi · Guías de Snotes</title>
+  <meta name="description" content="Guía paso a paso para montar el servidor Snotes en una Raspberry Pi y sincronizar tus notas con ella, cifradas: desde comprar las piezas hasta la primera sincronización.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/guias/raspberry-pi/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icono-512.png">
+  <link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../../"><picture><source srcset="../../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../../guias/" aria-current="true">Guías</a></li>
+          <li><a href="../../privacidad/">Privacidad</a></li>
+          <li><a href="../../legal/">Aviso legal</a></li>
+          <li><a href="../../en/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <p class="miga"><a href="../">Guías</a></p>
+    <h1>Servidor Snotes en una Raspberry Pi</h1>
+    <p class="entradilla">Esta guía te lleva desde una Raspberry Pi recién comprada hasta tener tus notas sincronizadas con ella, guardadas en tu casa y cifradas.</p>
+    <section class="tarjeta destacada antes" aria-labelledby="antes-de-empezar">
+    <h2 class="etiqueta" id="antes-de-empezar">Antes de empezar</h2>
+    <dl class="ficha">
+    <dt>Lo que consigues</dt><dd>Una Raspberry Pi encendida en tu casa, con el servidor Snotes arrancando solo cada vez que se enciende; Snotes sincronizando con ella en todos tus dispositivos, con tus notas cifradas; y los respaldos automáticos de Snotes guardándose también en ella.</dd>
+    <dt>Lo que necesitas</dt><dd>Una Raspberry Pi con su fuente oficial, una tarjeta microSD (o un SSD) y tu ordenador con Windows o con Mac. La lista completa está en <a href="#1-material-necesario">Material necesario</a>.</dd>
+    <dt>Tiempo</dt><dd>Entre una y dos horas la primera vez, casi todo esperando a que algo se descargue o se grabe.</dd>
+    </dl>
+    </section>
+    <p>Si alguna palabra no te suena, mira primero <a href="../">el índice de las guías</a>, donde se explica qué es sincronizar, qué es un respaldo y qué es el cifrado de extremo a extremo.</p>
+    <h2 id="que-es-cada-cosa">Qué es cada cosa</h2>
+    <ul>
+    <li><strong>Raspberry Pi</strong>: un ordenador pequeño y barato, del tamaño de una baraja de cartas. Gasta muy poca luz, así que puede estar encendido siempre.</li>
+    <li><strong>Raspberry Pi OS</strong>: el sistema operativo de la Raspberry, como Windows en un PC. Se graba en una tarjeta microSD o en un disco SSD.</li>
+    <li><strong>Raspberry Pi Imager</strong>: el programa oficial que graba Raspberry Pi OS en la tarjeta desde tu ordenador.</li>
+    <li><strong>SSH</strong>: una forma de manejar la Raspberry desde tu ordenador escribiendo órdenes, sin conectarle pantalla ni teclado. Escribes en una ventana de tu ordenador y las órdenes se ejecutan en la Raspberry.</li>
+    <li><strong>Terminal</strong>: la ventana donde escribes esas órdenes. En Windows se llama PowerShell; en Mac, Terminal.</li>
+    <li><strong>Servidor Snotes</strong>: un programa pequeño que guarda en la Raspberry lo que le envía Snotes. Habla un idioma estándar llamado WebDAV.</li>
+    <li><strong>Dirección IP</strong>: el número que identifica a la Raspberry dentro de tu casa, por ejemplo <code>192.168.1.40</code>.</li>
+    </ul>
+    <h2 id="1-material-necesario"><span class="num">1.</span> Material necesario</h2>
+    <ul>
+    <li><strong>Una Raspberry Pi.</strong> Te sirve una Raspberry Pi 4 o 5 con 2 GB de memoria o más. Una Raspberry Pi 3 B+ o una Zero 2 W también funcionan, pero van más justas.</li>
+    <li><strong>Su fuente de alimentación oficial.</strong> La Raspberry Pi 5 necesita la de 27 W; la 4, la de 15 W. Una fuente cualquiera de móvil suele dar problemas raros: cortes, tarjetas dañadas.</li>
+    <li><strong>Una tarjeta microSD de 32 GB o más</strong>, de una marca conocida y de clase A1 o A2. O mejor, un disco SSD: lo explicamos en <a href="#tarjeta-sd-frente-a-ssd">Tarjeta SD frente a SSD</a>.</li>
+    <li><strong>Un lector de tarjetas</strong> para tu ordenador, si no tiene ranura para microSD.</li>
+    <li><strong>Una caja</strong> para la Raspberry. Mejor si tiene ventilación o disipador.</li>
+    <li><strong>Un cable de red</strong> del router a la Raspberry. Es opcional (también puede ir por wifi), pero un cable es más estable y más rápido.</li>
+    <li><strong>Tu ordenador</strong>, con Windows o con Mac, para prepararlo todo.</li>
+    </ul>
+    <p>No necesitas pantalla, teclado ni ratón para la Raspberry.</p>
+    <h2 id="2-grabar-raspberry-pi-os-en-la-tarjeta"><span class="num">2.</span> Grabar Raspberry Pi OS en la tarjeta</h2>
+    <ol class="pasos">
+    <li>En tu ordenador, abre el navegador y entra en <code>https://www.raspberrypi.com/software/</code>.</li>
+    <li>Descarga Raspberry Pi Imager para tu sistema (Windows o macOS).</li>
+    <li>Instálalo como cualquier otro programa y ábrelo.</li>
+    <li>Mete la tarjeta microSD en el lector de tu ordenador.</li>
+    <li>En Raspberry Pi Imager, elige el modelo de tu Raspberry Pi.</li>
+    <li>Elige el sistema operativo. Busca el apartado con otras versiones de Raspberry Pi OS y elige <strong>Raspberry Pi OS Lite (64-bit)</strong>. «Lite» significa sin escritorio: es lo ideal para un servidor, porque gasta menos.</li>
+    <li>Elige dónde grabarlo: tu tarjeta microSD. Fíjate bien en el tamaño para no elegir otro disco.</li>
+    <li><p>Imager te ofrecerá personalizar el sistema. Acepta. Según la versión del programa, aparece como pasos del propio asistente o como una ventana de ajustes. Rellena estos datos:</p>
+    <ul>
+    <li><strong>Nombre del equipo (hostname)</strong>: escribe <code>snotes</code>. Es el nombre con el que verás la Raspberry en tu red y al pulsar «Buscar» en Snotes.</li>
+    <li><strong>Usuario y contraseña</strong>: elige un nombre de usuario (por ejemplo, tu nombre en minúsculas, sin tildes ni espacios) y una contraseña. Apúntalos: los necesitarás enseguida. En esta guía escribiremos <code>tu-usuario</code> donde tienes que poner el tuyo.</li>
+    <li><strong>Wifi</strong>: solo si no vas a usar cable. Escribe el nombre de tu wifi y su contraseña, y elige España como país.</li>
+    <li><strong>Zona horaria</strong>: <code>Europe/Madrid</code> (o la tuya) y la distribución de teclado <code>es</code>.</li>
+    <li><strong>SSH</strong>: actívalo y elige entrar con contraseña. Sin esto no podrás manejar la Raspberry desde tu ordenador.</li>
+    <li><strong>Raspberry Pi Connect</strong>: si te lo ofrece, déjalo desactivado.</li>
+    </ul></li>
+    <li>Confirma que quieres grabar. Imager avisará de que se borrará todo lo que haya en la tarjeta.</li>
+    <li>Espera a que termine de grabar y de verificar. Puede tardar entre 5 y 15 minutos.</li>
+    <li>Cuando Imager diga que ha terminado, saca la tarjeta del ordenador.</li>
+    </ol>
+    <h2 id="3-primer-arranque"><span class="num">3.</span> Primer arranque</h2>
+    <ol class="pasos">
+    <li>Mete la tarjeta microSD en la ranura de la Raspberry Pi (por debajo de la placa).</li>
+    <li>Si usas cable, conecta el cable de red entre la Raspberry y tu router.</li>
+    <li>Conecta la fuente de alimentación. La Raspberry se enciende sola: no tiene botón de encendido (salvo la 5, que lo tiene, pero arranca sola al enchufarla).</li>
+    <li>Espera unos 5 minutos. El primer arranque es más lento porque el sistema se prepara y se reinicia una vez. Verás una luz verde parpadeando mientras trabaja.</li>
+    </ol>
+    <h2 id="4-entrar-en-la-raspberry-por-ssh"><span class="num">4.</span> Entrar en la Raspberry por SSH</h2>
+    <h3 id="desde-windows-powershell">Desde Windows (PowerShell)</h3>
+    <ol class="pasos">
+    <li>Pulsa la tecla de Windows, escribe <code>PowerShell</code> y abre «Windows PowerShell».</li>
+    <li><p>Escribe esta orden, cambiando <code>tu-usuario</code> por el usuario que elegiste en Imager, y pulsa Intro:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>ssh tu-usuario@snotes.local</code></pre></li>
+    <li><p>La primera vez verás un mensaje en inglés parecido a este:</p>
+    <pre tabindex="0"><code>The authenticity of host 'snotes.local' can't be established.
+...
+Are you sure you want to continue connecting (yes/no/[fingerprint])?</code></pre>
+    <p>Es normal: tu ordenador no conocía la Raspberry. Escribe <code>yes</code> y pulsa Intro.</p></li>
+    <li>Escribe la contraseña que elegiste en Imager y pulsa Intro. Mientras la escribes no se ve nada, ni siquiera asteriscos. Es normal.</li>
+    <li><p>Si todo ha ido bien, verás una línea que termina así:</p>
+    <pre tabindex="0"><code>tu-usuario@snotes:~ $</code></pre>
+    <p>Desde ahora, todo lo que escribas en esta ventana se ejecuta en la Raspberry.</p></li>
+    </ol>
+    <p>Si aparece <code>Could not resolve hostname snotes.local</code>, tu ordenador no encuentra la Raspberry por su nombre. Entra en la página de tu router (suele estar en <code>http://192.168.1.1</code>; la dirección y la contraseña vienen en una pegatina del router), busca la lista de dispositivos conectados y apunta la dirección IP del que se llama <code>snotes</code>. Después usa esa dirección:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>ssh tu-usuario@192.168.1.40</code></pre>
+    <p>(con tu dirección en lugar de <code>192.168.1.40</code>).</p>
+    <h3 id="desde-mac">Desde Mac</h3>
+    <ol class="pasos">
+    <li>Abre Terminal: está en «Aplicaciones › Utilidades › Terminal». También puedes pulsar Comando y espacio, escribir <code>Terminal</code> y pulsar Intro.</li>
+    <li><p>Escribe esta orden, cambiando <code>tu-usuario</code> por el tuyo, y pulsa Intro:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>ssh tu-usuario@snotes.local</code></pre></li>
+    <li>La primera vez te preguntará si quieres seguir conectando. Escribe <code>yes</code> y pulsa Intro.</li>
+    <li>Escribe la contraseña (no se ve mientras escribes) y pulsa Intro.</li>
+    <li>Verás una línea que termina en <code>tu-usuario@snotes:~ $</code>. Ya estás dentro.</li>
+    </ol>
+    <h3 id="como-salir">Cómo salir</h3>
+    <p>Cuando termines, escribe <code>exit</code> y pulsa Intro. La Raspberry sigue encendida y el servidor sigue funcionando; solo se cierra tu conexión con ella.</p>
+    <h2 id="5-poner-al-dia-el-sistema"><span class="num">5.</span> Poner al día el sistema</h2>
+    <p>Antes de instalar nada, actualiza el sistema. Escribe cada orden en la ventana de SSH y pulsa Intro.</p>
+    <ol class="pasos">
+    <li><p>Descarga la lista de actualizaciones:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo apt update</code></pre>
+    <p><code>sudo</code> significa «hazlo como administrador». La primera vez puede pedirte tu contraseña. Al final verás algo como <code>All packages are up to date</code> o el número de paquetes que se pueden actualizar.</p></li>
+    <li><p>Instala las actualizaciones:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo apt full-upgrade -y</code></pre>
+    <p>Puede tardar varios minutos. Espera a que vuelva a aparecer la línea <code>tu-usuario@snotes:~ $</code>.</p></li>
+    <li><p>Comprueba que tienes Python 3, el lenguaje en el que está hecho el servidor:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>python3 --version</code></pre>
+    <p>Deberías ver <code>Python 3.</code> seguido de un número, por ejemplo <code>Python 3.11.2</code>. El servidor necesita la 3.9 o superior; Raspberry Pi OS ya la trae.</p></li>
+    </ol>
+    <h2 id="6-instalar-el-servidor-snotes"><span class="num">6.</span> Instalar el servidor Snotes</h2>
+    <p>Primero descargas los archivos a una carpeta: así puedes comprobarlos antes de instalar. Después ejecutas el instalador desde ella.</p>
+    <ol class="pasos">
+    <li><p>Crea una carpeta para los archivos del servidor:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>mkdir -p ~/snotes-servidor</code></pre></li>
+    <li><p>Entra en ella:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>cd ~/snotes-servidor</code></pre></li>
+    <li><p>Descarga los archivos del servidor desde el repositorio público de Snotes. Copia esta orden, que va en una sola línea, y pégala:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}</code></pre>
+    <p>Si todo va bien, no verás ningún mensaje: vuelve a aparecer la línea de siempre. Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p>
+    <p>Para pegar en PowerShell: clic derecho o Ctrl y V. En el Terminal del Mac: Comando y V.</p></li>
+    <li><p>Comprueba que se han descargado:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>ls</code></pre>
+    <p>Deberías ver los cuatro archivos: <code>README.md</code>, <code>install-pi.sh</code>, <code>snotes.service</code> y <code>snotes_server.py</code>.</p></li>
+    <li><p>Comprueba que el programa del servidor está completo:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>python3 snotes_server.py --version</code></pre>
+    <p>Deberías ver <code>Snotes Server</code> y su número de versión, por ejemplo <code>Snotes Server 1.2.2</code>.</p></li>
+    <li><p>Piensa la contraseña del servidor. Es la que escribirás en Snotes en cada dispositivo. Reglas:</p>
+    <ul>
+    <li>al menos 12 caracteres (mejor 20 o más);</li>
+    <li>sin comillas (<code>"</code> y <code>'</code>) ni barras invertidas (<code>\</code>), porque el instalador no las admite;</li>
+    <li>lo más cómodo: letras, números y guiones, por ejemplo <code>limon-tortuga-faro-27-nube</code>.</li>
+    </ul>
+    <p>No es la misma contraseña que la de tu usuario de la Raspberry, ni la frase de cifrado de Snotes. Son tres cosas distintas.</p></li>
+    <li><p>Ejecuta el instalador:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo bash install-pi.sh</code></pre></li>
+    <li><p>El instalador te pedirá la contraseña del servidor:</p>
+    <pre tabindex="0"><code>Contraseña para Snotes (mínimo 12 caracteres):</code></pre>
+    <p>Escríbela (no se ve mientras escribes) y pulsa Intro.</p></li>
+    <li><p>Te pedirá que la repitas:</p>
+    <pre tabindex="0"><code>Repítela:</code></pre>
+    <p>Escríbela otra vez y pulsa Intro. Si no coinciden, verás <code>No coinciden. Prueba otra vez.</code> y te la volverá a pedir. Si es corta, verás <code>Demasiado corta: usa al menos 12 caracteres.</code>.</p></li>
+    <li><p>Al terminar verás un resumen parecido a este:</p>
+    <pre tabindex="0"><code>Snotes Server está en marcha (1.2.2).
+  Dirección:  http://192.168.1.40:8787/dav/
+  Usuario:    snotes
+  Nombre:     snotes
+  Datos:      /var/lib/snotes
+
+En Snotes: Ajustes › Sincronización › Conexiones › Servidor › Configurar › Buscar.
+Sin HTTPS, la contraseña del servidor y el tráfico viajan sin cifrar por tu red: activa el cifrado de extremo a extremo en Snotes.</code></pre>
+    <p>Apunta la dirección y el usuario. El número entre paréntesis es la versión del servidor y puede ser otro. El nombre es el que pusiste en Imager. La última línea es un recordatorio: el cifrado lo activas en el <a href="#paso-b-cifrado-de-extremo-a-extremo">paso 9</a>.</p>
+    <p>Si en lugar de eso ves <code>El servidor no ha arrancado.</code>, mira <a href="../problemas/#el-servidor-no-arranca">El servidor no arranca</a>.</p></li>
+    </ol>
+    <p>Qué ha hecho el instalador, por si te lo preguntas:</p>
+    <ul>
+    <li>ha creado un usuario del sistema llamado <code>snotes</code>, que no puede iniciar sesión y solo sirve para ejecutar el servidor sin permisos de administrador;</li>
+    <li>ha copiado el servidor a <code>/opt/snotes</code>;</li>
+    <li>ha creado la carpeta de tus datos en <code>/var/lib/snotes</code>, que solo puede leer ese usuario;</li>
+    <li>ha guardado la configuración, con tu contraseña, en <code>/etc/snotes/server.env</code>, que solo puede leer el administrador;</li>
+    <li>ha dejado el servidor como servicio: arranca solo cada vez que se enciende la Raspberry y se reinicia solo si falla.</li>
+    </ul>
+    <h2 id="7-comprobar-que-funciona"><span class="num">7.</span> Comprobar que funciona</h2>
+    <ol class="pasos">
+    <li><p>Mira el estado del servicio:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl status snotes</code></pre>
+    <p>Busca la línea <code>Active:</code>. Debe decir <code>active (running)</code> en verde. Pulsa la tecla <code>q</code> para salir de esa pantalla.</p></li>
+    <li><p>Mira las últimas líneas del registro del servidor:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo journalctl -u snotes -n 20 --no-pager</code></pre>
+    <p>Entre ellas deberías ver una parecida a esta:</p>
+    <pre tabindex="0"><code>INFO Snotes Server 1.2.2 listo: http://192.168.1.40:8787/dav/ (edición en directo en /collab/)</code></pre></li>
+    <li><p>Comprueba que pide contraseña y que acepta la tuya. Escribe esta orden y, cuando te la pida, escribe la contraseña del servidor:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>curl -s -o /dev/null -w "%{http_code}\n" -u snotes -X PROPFIND -H "Depth: 0" http://localhost:8787/dav/</code></pre>
+    <p>Verás <code>Enter host password for user 'snotes':</code>. Escribe la contraseña del servidor (no se ve) y pulsa Intro.</p>
+    <p>Si ves <code>207</code>, el servidor funciona y tu contraseña es correcta. Si ves <code>401</code>, la contraseña no coincide.</p></li>
+    </ol>
+    <h2 id="8-encontrar-la-direccion-ip-y-fijarla"><span class="num">8.</span> Encontrar la dirección IP y fijarla</h2>
+    <p>La dirección IP de la Raspberry es lo que Snotes necesita para encontrarla.</p>
+    <ol class="pasos">
+    <li><p>Escribe:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>hostname -I</code></pre></li>
+    <li>Verás uno o varios números. El primero, con forma <code>192.168.x.x</code> o <code>10.x.x.x</code>, es la dirección de la Raspberry en tu casa. Por ejemplo, <code>192.168.1.40</code>.</li>
+    </ol>
+    <p>Tu router reparte estas direcciones y, a veces, las cambia (tras un corte de luz, por ejemplo). Si cambia, Snotes dejará de encontrar el servidor en la dirección guardada. Para evitarlo:</p>
+    <ol class="pasos">
+    <li>Entra en la página de tu router desde el navegador (suele ser <code>http://192.168.1.1</code>; la contraseña viene en una pegatina del router).</li>
+    <li>Busca un apartado con un nombre como «DHCP», «Reserva de direcciones», «IP estática» o «LAN».</li>
+    <li>Reserva la dirección actual para el dispositivo <code>snotes</code>.</li>
+    <li>Guarda los cambios.</li>
+    </ol>
+    <p>Cada router es distinto. Si no encuentras la opción, no pasa nada: si un día la dirección cambia, vuelve a pulsar «Buscar» en Snotes y elige el servidor otra vez.</p>
+    <h2 id="9-conectar-snotes"><span class="num">9.</span> Conectar Snotes</h2>
+    <p>Haz esto en el primer dispositivo, el que tenga las notas que quieres conservar. Ese dispositivo tiene que estar conectado a la misma red que la Raspberry: el mismo wifi de casa, no los datos móviles.</p>
+    <h3 id="paso-a-datos-del-servidor">Paso A: datos del servidor</h3>
+    <ol class="pasos">
+    <li>Abre Snotes.</li>
+    <li>Entra en «Ajustes». En el móvil está en la barra de abajo; en el ordenador, en el engranaje de la barra lateral (o con Ctrl y la tecla coma).</li>
+    <li>Entra en «Sincronización».</li>
+    <li>En el grupo «Conexiones», busca la fila «Servidor» y pulsa «Configurar» (o «Editar», si ya tenía datos).</li>
+    <li>Se abre el grupo «Servidor». En la fila «Buscar un servidor Snotes en esta red», pulsa «Buscar». Snotes pregunta solo a tu red de casa quién es un servidor Snotes; tarda unos dos segundos. En el iPhone, la primera vez te pedirá permiso para buscar dispositivos en tu red local: pulsa «Permitir».</li>
+    <li>Aparecerá tu Raspberry con su nombre (<code>snotes</code>) y su dirección debajo, por ejemplo <code>http://192.168.1.40:8787/dav/</code>. Púlsala. La dirección se copia sola en el campo «Dirección».</li>
+    <li><p>Si en lugar de eso ves «No apareció ningún servidor. Comprueba que esté encendido y en la misma red.», escribe la dirección a mano en el campo «Dirección». Tiene esta forma, con la IP de tu Raspberry:</p>
+    <pre tabindex="0"><code>http://192.168.1.40:8787/dav/</code></pre>
+    <p>Escríbela entera: con <code>http://</code> al principio, <code>:8787</code> y <code>/dav/</code> al final. Si no pones <code>http://</code>, Snotes supone <code>https://</code> y no podrá conectar. Si quieres saber por qué no la encontró, mira <a href="../problemas/#buscar-no-encuentra-el-servidor">«Buscar» no encuentra el servidor</a>.</p></li>
+    <li>En «Usuario» tiene que poner <code>snotes</code>. Se rellena solo al elegir el servidor de la lista; si escribiste la dirección a mano, escríbelo tú.</li>
+    <li>En «Contraseña», escribe la contraseña del servidor que elegiste al instalar. Se guarda solo en este dispositivo.</li>
+    </ol>
+    <h3 id="paso-b-cifrado-de-extremo-a-extremo">Paso B: cifrado de extremo a extremo</h3>
+    <p>Hazlo antes de la primera sincronización. Así nada llega al servidor sin cifrar, ni una sola vez.</p>
+    <ol class="pasos">
+    <li>Baja hasta el grupo «Cifrado de extremo a extremo».</li>
+    <li>En el campo de «Frase de cifrado», escribe una frase larga que recuerdes: varias palabras sin relación entre sí, por ejemplo <code>ventana azul de la abuela en verano</code>. Al menos 8 caracteres; cuanto más larga, mejor.</li>
+    <li>Pulsa «Guardar». Verás el aviso «Frase guardada en este dispositivo». Guardar una frase activa también el cifrado.</li>
+    <li>Apunta la frase en un lugar seguro, fuera del dispositivo (en papel, o en tu gestor de contraseñas). Si la pierdes, lo cifrado no se puede recuperar.</li>
+    </ol>
+    <h3 id="paso-c-activar-la-sincronizacion-con-el-servidor">Paso C: activar la sincronización con el servidor</h3>
+    <ol class="pasos">
+    <li>Sube hasta el grupo «Dónde se sincroniza».</li>
+    <li><p>Activa el interruptor de la fila «Servidor».</p>
+    <p>Puedes tener activadas varias conexiones a la vez, por ejemplo «Servidor» y «Google Drive»: cada cambio va a todas, y si una falla, las demás siguen al día. Lo explica <a href="../#varias-conexiones-a-la-vez">el índice de las guías</a>.</p></li>
+    <li>En «Cifrado de extremo a extremo», comprueba que «Cifrar antes de enviar» está activado.</li>
+    <li>En el grupo «Estado», pulsa «Sincronizar ahora».</li>
+    <li>Espera. La primera vez puede tardar si tienes muchas notas o archivos grandes. Cuando acabe verás «Última sincronización» seguido de la fecha y la hora.</li>
+    </ol>
+    <p>Para comprobarlo desde la Raspberry:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo ls /var/lib/snotes/Snotes</code></pre>
+    <p>Deberías ver al menos una carpeta <code>snotes</code>. Son tus notas, cifradas: aunque abras los archivos, no se pueden leer.</p>
+    <h3 id="paso-d-el-resto-de-tus-dispositivos">Paso D: el resto de tus dispositivos</h3>
+    <p>En cada uno de tus otros dispositivos, conectado al wifi de casa, repite los pasos A, B y C. Escribe exactamente la misma frase de cifrado. Al pulsar «Sincronizar ahora», el dispositivo descarga tus notas.</p>
+    <p>Si se te olvida escribir la frase antes de sincronizar, verás «Falta la frase de cifrado.». Escríbela y pulsa «Guardar»: verás «Frase guardada. Sincronizando…» y sigue sola.</p>
+    <p>En el grupo «Cuándo», «Sincronizar automáticamente» viene activado: Snotes sincroniza poco después de cada cambio, al abrir la app y cada cierto tiempo. No tienes que hacer nada más.</p>
+    <h2 id="10-guardar-los-respaldos-en-la-raspberry"><span class="num">10.</span> Guardar los respaldos en la Raspberry</h2>
+    <p>El servidor no guarda versiones anteriores: si borras una nota y se sincroniza, desaparece también de la Raspberry. Los respaldos de Snotes te protegen de eso.</p>
+    <ol class="pasos">
+    <li>En Snotes, entra en «Ajustes › Respaldos».</li>
+    <li>Activa «Hacer respaldos».</li>
+    <li>En «Destino», elige «WebDAV, Nextcloud o Raspberry Pi». Usa el servidor que configuraste en «Sincronización › Conexiones».</li>
+    <li>Activa «Cifrar los respaldos».</li>
+    <li>Pulsa «Hacer un respaldo» para hacer el primero ahora.</li>
+    </ol>
+    <p>Los respaldos quedan en la Raspberry, dentro de <code>/var/lib/snotes/Snotes/backups</code>. En «Conservar» eliges cuántos se guardan; los más antiguos se borran al hacer uno nuevo.</p>
+    <h2 id="usuario-y-contrasena-del-servidor">Usuario y contraseña del servidor</h2>
+    <p>El usuario es <code>snotes</code>, salvo que lo cambies. Para cambiar el usuario, la contraseña o el nombre que aparece al pulsar «Buscar»:</p>
+    <ol class="pasos">
+    <li>Entra en la Raspberry por SSH.</li>
+    <li><p>Abre la configuración con el editor de texto <code>nano</code>:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo nano /etc/snotes/server.env</code></pre></li>
+    <li><p>Verás algo así:</p>
+    <pre tabindex="0"><code>SNOTES_DATA=/var/lib/snotes
+SNOTES_PORT=8787
+SNOTES_USER=snotes
+SNOTES_PASSWORD=tu-contraseña-actual
+SNOTES_NAME=snotes</code></pre></li>
+    <li>Muévete con las flechas y cambia lo que quieras: <code>SNOTES_USER</code> (usuario), <code>SNOTES_PASSWORD</code> (contraseña) o <code>SNOTES_NAME</code> (nombre que se ve al buscar). No pongas espacios alrededor del <code>=</code>, ni comillas ni barras invertidas. La contraseña, de al menos 12 caracteres: desde la versión 1.2.2, con menos el servidor no arranca.</li>
+    <li>Guarda: pulsa Ctrl y O, y después Intro.</li>
+    <li>Sal del editor: pulsa Ctrl y X.</li>
+    <li><p>Reinicia el servidor para que lea los cambios:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl restart snotes</code></pre></li>
+    <li>En cada dispositivo, entra en «Ajustes › Sincronización › Conexiones › Servidor › Editar» y escribe el usuario o la contraseña nuevos.</li>
+    </ol>
+    <p>Lo que cambies aquí se conserva al <a href="#actualizar-el-servidor">actualizar el servidor</a>.</p>
+    <h2 id="donde-quedan-tus-datos">Dónde quedan tus datos</h2>
+    <p>Todo lo que guarda el servidor está en <code>/var/lib/snotes</code>:</p>
+    <ul>
+    <li><code>/var/lib/snotes/Snotes</code>: tus notas, carpetas y archivos adjuntos sincronizados.</li>
+    <li><code>/var/lib/snotes/Snotes/backups</code>: los respaldos de Snotes, si los mandas aquí.</li>
+    <li><code>/var/lib/snotes/collab</code>: las notas que compartes en directo con otras personas, si usas esa función.</li>
+    </ul>
+    <p>No cambies ni borres nada a mano dentro de estas carpetas: Snotes lo interpretaría como cambios y podría borrar notas en tus dispositivos. Si necesitas liberar espacio, mira <a href="../problemas/#el-disco-esta-lleno">El disco está lleno</a>.</p>
+    <p>Para ver cuánto ocupa:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo du -sh /var/lib/snotes</code></pre>
+    <p>Para ver cuánto espacio queda en la tarjeta o el disco:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>df -h /var/lib/snotes</code></pre>
+    <p>En la columna <code>Avail</code> verás el espacio libre.</p>
+    <h2 id="actualizar-el-servidor">Actualizar el servidor</h2>
+    <p>Cuando se publique una versión nueva del servidor:</p>
+    <ol class="pasos">
+    <li>Entra en la Raspberry por SSH.</li>
+    <li><p>Entra en la carpeta de los archivos del servidor. Si lo instalaste de otra forma, esta orden la crea:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>mkdir -p ~/snotes-servidor &amp;&amp; cd ~/snotes-servidor</code></pre></li>
+    <li><p>Descarga los archivos nuevos (sustituyen a los anteriores). La orden va en una sola línea:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}</code></pre>
+    <p>Para pegar en PowerShell: clic derecho o Ctrl y V. Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p></li>
+    <li><p>Vuelve a ejecutar el instalador:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo bash install-pi.sh</code></pre>
+    <p>Normalmente no te pide contraseña: verás «Se mantiene la contraseña ya configurada.». Al final verás, con el número de la versión nueva entre paréntesis:</p>
+    <pre tabindex="0"><code>Snotes Server actualizado y en marcha (1.2.2). Tu configuración y tus datos siguen igual.</code></pre>
+    <p>Si la que tenías es de menos de 12 caracteres, verás «La contraseña que tenías es demasiado corta para esta versión. Elige otra y ponla después en Snotes.»: elige una nueva como en el paso 6 y escríbela luego en cada dispositivo, en «Ajustes › Sincronización › Conexiones › Servidor › Editar › Contraseña». En ese caso, al final verás:</p>
+    <pre tabindex="0"><code>Snotes Server actualizado y en marcha (1.2.2). Tus datos siguen igual; la contraseña es la nueva.</code></pre>
+    <p>Si no te pidió contraseña, no tienes que repetir nada: se conservan la contraseña, el usuario, el puerto, el nombre y cualquier línea que hubieras añadido a <code>/etc/snotes/server.env</code> (por ejemplo <code>SNOTES_BIND</code>, de la guía para usarlo fuera de casa). Tus datos no se tocan y el servidor se reinicia solo con la versión nueva.</p></li>
+    </ol>
+    <p>Aprovecha para actualizar también el sistema de vez en cuando, con <code>sudo apt update</code> y después <code>sudo apt full-upgrade -y</code>, como en el paso 5.</p>
+    <h2 id="copias-del-disco">Copias del disco</h2>
+    <p>Tus notas están en cada uno de tus dispositivos, en la Raspberry y en los respaldos de Snotes. Si además quieres una copia de la carpeta del servidor:</p>
+    <ol class="pasos">
+    <li>Entra en la Raspberry por SSH.</li>
+    <li><p>Crea un archivo comprimido con toda la carpeta de datos:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo tar -czf ~/snotes-copia-$(date +%F).tar.gz -C /var/lib snotes</code></pre>
+    <p>Se crea en tu carpeta personal un archivo con la fecha de hoy, por ejemplo <code>snotes-copia-2026-12-13.tar.gz</code>.</p></li>
+    <li><p>Sal de la Raspberry:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>exit</code></pre></li>
+    <li><p>Desde tu ordenador (en PowerShell o en Terminal, sin estar dentro de la Raspberry), copia ese archivo a la carpeta en la que estás. Cambia la fecha por la de tu archivo:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>scp tu-usuario@snotes.local:snotes-copia-2026-12-13.tar.gz .</code></pre>
+    <p>El punto final significa «aquí». Te pedirá la contraseña de tu usuario de la Raspberry.</p></li>
+    <li>Guarda ese archivo en un disco externo o en otro sitio seguro.</li>
+    </ol>
+    <p>Si usas el cifrado de extremo a extremo, la copia también está cifrada: sin tu frase no sirve de nada, ni a ti ni a nadie. Sin cifrado, cualquiera que tenga el archivo puede leer tus notas.</p>
+    <p>Para devolver una copia a la Raspberry (por ejemplo, en una tarjeta nueva, tras instalar el servidor):</p>
+    <ol class="pasos">
+    <li><p>Copia el archivo a la Raspberry desde tu ordenador:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>scp snotes-copia-2026-12-13.tar.gz tu-usuario@snotes.local:</code></pre>
+    <p>Si al conectar ves <code>REMOTE HOST IDENTIFICATION HAS CHANGED</code>, es porque la tarjeta es nueva. Escribe <code>ssh-keygen -R snotes.local</code>, pulsa Intro y vuelve a escribir la orden. Pasa lo mismo al entrar por SSH, y se arregla igual.</p></li>
+    <li>Entra en la Raspberry por SSH.</li>
+    <li><p>Para el servidor:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl stop snotes</code></pre></li>
+    <li><p>Descomprime la copia en su sitio:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo tar -xzf ~/snotes-copia-2026-12-13.tar.gz -C /var/lib</code></pre></li>
+    <li><p>Devuelve la carpeta a su dueño, el usuario <code>snotes</code>:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo chown -R snotes:snotes /var/lib/snotes</code></pre></li>
+    <li><p>Arranca el servidor:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl start snotes</code></pre></li>
+    </ol>
+    <h2 id="apagar-y-reiniciar-bien">Apagar y reiniciar bien</h2>
+    <p>No desenchufes la Raspberry sin más: si se corta la luz mientras escribe en la tarjeta, la tarjeta se puede dañar. El servidor guarda cada archivo de forma que un corte no deja archivos a medias, pero el sistema entero sí puede sufrir.</p>
+    <p>Para apagarla:</p>
+    <ol class="pasos">
+    <li>Entra por SSH.</li>
+    <li><p>Escribe:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo poweroff</code></pre></li>
+    <li>Se cortará tu conexión. Espera a que la luz verde deje de parpadear (unos 20 segundos).</li>
+    <li>Ya puedes desenchufarla.</li>
+    </ol>
+    <p>Para reiniciarla:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo reboot</code></pre>
+    <p>Al volver a encenderla, el servidor arranca solo. No tienes que hacer nada.</p>
+    <p>Si en tu casa hay cortes de luz frecuentes, piensa en un SSD (más resistente que una tarjeta) y en hacer copias del disco de vez en cuando.</p>
+    <h2 id="tarjeta-sd-frente-a-ssd">Tarjeta SD frente a SSD</h2>
+    <div class="tabla">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col"></th>
+    <th scope="col">Tarjeta microSD</th>
+    <th scope="col">Disco SSD</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th scope="row">Precio</th>
+    <td data-etiqueta="Tarjeta microSD">Más barata</td>
+    <td data-etiqueta="Disco SSD">Algo más cara (disco y adaptador)</td>
+    </tr>
+    <tr>
+    <th scope="row">Velocidad</th>
+    <td data-etiqueta="Tarjeta microSD">Suficiente para notas</td>
+    <td data-etiqueta="Disco SSD">Mucho más rápida, se nota con adjuntos grandes</td>
+    </tr>
+    <tr>
+    <th scope="row">Duración</th>
+    <td data-etiqueta="Tarjeta microSD">Se desgasta con el uso; puede fallar en uno o pocos años</td>
+    <td data-etiqueta="Disco SSD">Dura muchos años</td>
+    </tr>
+    <tr>
+    <th scope="row">Cortes de luz</th>
+    <td data-etiqueta="Tarjeta microSD">Se puede dañar</td>
+    <td data-etiqueta="Disco SSD">Aguanta mucho mejor</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Para empezar, una buena tarjeta microSD está bien. Si vas a guardar muchas fotos, audios o PDF, o quieres olvidarte de la Raspberry durante años, usa un SSD:</p>
+    <ul>
+    <li><strong>Raspberry Pi 4</strong>: un SSD SATA en una caja USB 3, conectado a uno de los puertos USB azules.</li>
+    <li><strong>Raspberry Pi 5</strong>: un SSD NVMe con la placa M.2 oficial, o uno USB como en la 4.</li>
+    </ul>
+    <p>Para instalarlo, graba Raspberry Pi OS directamente en el SSD con Raspberry Pi Imager (conectando el SSD a tu ordenador por USB), igual que harías con la tarjeta. Después conéctalo a la Raspberry sin tarjeta puesta: las Raspberry Pi 4 y 5 arrancan desde él. En alguna Raspberry Pi 4 muy antigua puede hacer falta actualizar antes su cargador de arranque.</p>
+    <h2 id="privacidad-que-ve-quien-tiene-acceso-a-la-raspberry">Privacidad: qué ve quien tiene acceso a la Raspberry</h2>
+    <ul>
+    <li><strong>Sin cifrado de extremo a extremo</strong>: quien pueda entrar en la Raspberry, o quien se lleve la tarjeta, puede leer todas tus notas y tus archivos. El servidor no cifra el disco.</li>
+    <li><strong>Con cifrado</strong>: solo ve datos ilegibles. Sigue viendo cuántos elementos hay, cuánto ocupan y cuándo cambian.</li>
+    <li><strong>El registro del servidor</strong> anota la dirección IP de cada dispositivo que se conecta y qué ruta pide (números y códigos, nunca títulos, contenido ni contraseñas).</li>
+    <li><strong>Por tu red de casa</strong>, sin HTTPS, la contraseña del servidor viaja sin proteger: cualquiera conectado a tu wifi podría verla. Con el cifrado de extremo a extremo, el contenido de tus notas sigue protegido aunque alguien vea ese tráfico. Si tienes invitados en tu wifi, dales la red de invitados del router.</li>
+    <li><strong>Los intentos de contraseña.</strong> Desde la versión 1.2.2, el servidor frena los intentos fallidos seguidos («Demasiados intentos»), pero eso no basta para estar solo ante internet. Usa una contraseña larga y no abras el servidor a internet sin protección. Para usarlo fuera de casa, sigue <a href="../fuera-de-casa/">la guía para usarlo fuera de casa</a>.</li>
+    <li><strong>El servidor no se conecta a nada por su cuenta.</strong> Solo responde a tus dispositivos.</li>
+    </ul>
+    <h2 id="compartir-notas-en-directo">Compartir notas en directo</h2>
+    <p>El servidor Snotes también permite escribir en una nota a la vez con otras personas («Compartir en directo»). Las notas viajan cifradas con una clave que el servidor nunca recibe. Para compartir con alguien que no está en tu casa, esa persona tiene que poder llegar a tu servidor: lee <a href="../fuera-de-casa/">Usar tu servidor fuera de casa</a>.</p>
+    <h2 id="desinstalar-el-servidor">Desinstalar el servidor</h2>
+    <p>Si un día quieres quitarlo:</p>
+    <ol class="pasos">
+    <li>Entra por SSH.</li>
+    <li><p>Para el servidor y quita su arranque automático:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl disable --now snotes</code></pre></li>
+    <li><p>Borra el archivo del servicio:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo rm /etc/systemd/system/snotes.service</code></pre></li>
+    <li><p>Avisa al sistema del cambio:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl daemon-reload</code></pre></li>
+    <li><p>Borra el programa y la configuración:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo rm -r /opt/snotes /etc/snotes</code></pre></li>
+    <li><p>Solo si estás seguro de que tus notas están en tus dispositivos o en otro sitio, borra los datos. Esto no se puede deshacer:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo rm -r /var/lib/snotes</code></pre></li>
+    <li>En Snotes, en cada dispositivo, entra en «Ajustes › Sincronización › Conexiones › Servidor › Editar» y pulsa «Olvidar este servidor».</li>
+    </ol>
+    <h2 id="si-algo-falla">Si algo falla</h2>
+    <p>Mira <a href="../problemas/">Problemas frecuentes</a>. Ahí está qué hacer si «Buscar» no encuentra el servidor, si la contraseña no funciona, si el disco se llena y mucho más.</p>
+    <p class="nota"><a href="../">Ver todas las guías</a></p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes en GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret en GitHub</a></p>
+      <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
+    </div>
+  </footer>
+</body>
+</html>

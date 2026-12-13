@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Conectar Snotes con cualquier WebDAV · Guías de Snotes</title>
+  <meta name="description" content="Guía paso a paso para sincronizar Snotes con un NAS Synology o QNAP, rclone, Apache, nginx o cualquier servidor WebDAV.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/guias/webdav/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icono-512.png">
+  <link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../../"><picture><source srcset="../../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../../guias/" aria-current="true">Guías</a></li>
+          <li><a href="../../privacidad/">Privacidad</a></li>
+          <li><a href="../../legal/">Aviso legal</a></li>
+          <li><a href="../../en/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <p class="miga"><a href="../">Guías</a></p>
+    <h1>Conectar Snotes con cualquier WebDAV</h1>
+    <p class="entradilla">WebDAV es un idioma estándar para guardar y leer archivos en un servidor a través de la red. Lo hablan muchos aparatos y programas: los NAS de Synology y QNAP, Nextcloud, <code>rclone</code>, Apache, nginx y el propio servidor Snotes. Si ya tienes uno, Snotes puede sincronizar con él sin instalar nada más.</p>
+    <section class="tarjeta destacada antes" aria-labelledby="antes-de-empezar">
+    <h2 class="etiqueta" id="antes-de-empezar">Antes de empezar</h2>
+    <dl class="ficha">
+    <dt>Lo que consigues</dt><dd>Tus notas sincronizadas con un NAS (Synology, QNAP) o con cualquier servidor WebDAV que ya tengas, sin instalar nada más.</dd>
+    <dt>Lo que necesitas</dt><dd>La dirección de una carpeta WebDAV, con su usuario y su contraseña. Si es un NAS, poder entrar en su panel desde el navegador.</dd>
+    <dt>Tiempo</dt><dd>Unos 15 minutos si WebDAV ya está activado; algo más si tienes que activarlo en el NAS.</dd>
+    </dl>
+    </section>
+    <p>Si no sabes qué es sincronizar o el cifrado de extremo a extremo, mira primero <a href="../">el índice de las guías</a>. Para Nextcloud hay <a href="../nextcloud/">una guía propia</a>.</p>
+    <p>Lo que no tendrás con un WebDAV cualquiera: «Compartir en directo» (escribir en una nota a la vez con otras personas) solo funciona con el servidor Snotes. Sincronizar y respaldar funciona igual.</p>
+    <h2 id="que-direccion-poner-en-snotes">Qué dirección poner en Snotes</h2>
+    <p>En el campo «Dirección» de Snotes va la dirección de la <strong>carpeta</strong> del servidor WebDAV donde quieres que se guarden tus notas. Snotes crea dentro una carpeta <code>Snotes</code> y lo guarda todo ahí.</p>
+    <p>Ejemplo: si escribes <code>http://192.168.1.20:5005/notas/</code>, tus notas acabarán en la carpeta <code>notas/Snotes</code> del servidor.</p>
+    <p>Reglas:</p>
+    <ul>
+    <li>Empieza por <code>http://</code> o <code>https://</code>. Si no escribes ninguno, Snotes supone <code>https://</code>.</li>
+    <li><code>http://</code> solo se admite con direcciones de tu casa (como <code>192.168.x.x</code>, <code>10.x.x.x</code> o nombres terminados en <code>.local</code>). Fuera de casa, Snotes exige <code>https://</code>.</li>
+    <li>Con <code>https://</code>, el certificado tiene que ser válido. Snotes no acepta certificados hechos por ti mismo («autofirmados») ni los que vienen de serie en muchos NAS. Lo explicamos más abajo.</li>
+    <li>Pon la barra <code>/</code> al final.</li>
+    <li>Snotes no sigue redirecciones: si el servidor manda a otra dirección, Snotes te avisa y te dice cuál es para que la escribas tú.</li>
+    </ul>
+    <h2 id="como-se-conecta-en-snotes-sirve-para-todos">Cómo se conecta en Snotes (sirve para todos)</h2>
+    <ol class="pasos">
+    <li>En Snotes, entra en «Ajustes › Sincronización».</li>
+    <li>En el grupo «Conexiones», en la fila «Servidor», pulsa «Configurar» (o «Editar»).</li>
+    <li>En «Dirección», escribe la dirección de tu carpeta WebDAV. No uses «Buscar»: solo encuentra el servidor Snotes.</li>
+    <li>En «Usuario» y «Contraseña», escribe los de tu servidor WebDAV.</li>
+    <li>En «Cifrado de extremo a extremo», escribe una frase en el campo de «Frase de cifrado» y pulsa «Guardar». Apúntala en un lugar seguro.</li>
+    <li>En «Dónde se sincroniza», activa el interruptor de «Servidor».</li>
+    <li>Comprueba que «Cifrar antes de enviar» está activado.</li>
+    <li>En el grupo «Estado», pulsa «Sincronizar ahora». Al terminar verás «Última sincronización» con la fecha.</li>
+    </ol>
+    <p>En tus otros dispositivos, repite los mismos pasos con la misma frase.</p>
+    <h2 id="nas-synology">NAS Synology</h2>
+    <p>En Synology, WebDAV se activa con el paquete «WebDAV Server». Los nombres de los menús pueden variar un poco según la versión de DSM.</p>
+    <h3 id="activar-webdav">Activar WebDAV</h3>
+    <ol class="pasos">
+    <li>Entra en tu Synology desde el navegador (DSM).</li>
+    <li>Abre el «Centro de paquetes».</li>
+    <li>Busca «WebDAV Server» e instálalo.</li>
+    <li>Ábrelo desde el menú principal.</li>
+    <li>Activa WebDAV por HTTP. El puerto de serie es <code>5005</code>.</li>
+    <li>Si vas a usar HTTPS, actívalo también. El puerto de serie es <code>5006</code>.</li>
+    <li>Aplica los cambios.</li>
+    </ol>
+    <h3 id="preparar-una-carpeta-y-un-usuario">Preparar una carpeta y un usuario</h3>
+    <ol class="pasos">
+    <li>Abre el «Panel de control».</li>
+    <li>Entra en «Carpeta compartida» y crea una carpeta nueva, por ejemplo <code>notas</code>.</li>
+    <li>Entra en «Usuario y grupo». Puedes usar tu usuario o, mejor, crear uno solo para Snotes, por ejemplo <code>snotes</code>.</li>
+    <li>Da a ese usuario permiso de lectura y escritura en la carpeta <code>notas</code>.</li>
+    <li>En los permisos de aplicaciones de ese usuario, comprueba que tiene permitido WebDAV.</li>
+    </ol>
+    <h3 id="la-direccion-para-snotes">La dirección para Snotes</h3>
+    <p>Dentro de casa, por HTTP:</p>
+    <pre tabindex="0"><code>http://192.168.1.20:5005/notas/</code></pre>
+    <p>Cambia <code>192.168.1.20</code> por la IP de tu Synology (la ves en el «Panel de control», en el apartado de red, o en la lista de dispositivos de tu router).</p>
+    <p>Por HTTPS, la dirección sería <code>https://…:5006/notas/</code>, pero <strong>solo funcionará si tu Synology tiene un certificado válido</strong> para el nombre que escribes. El certificado de serie del Synology no lo es, y Snotes mostrará «No se pudo establecer una conexión segura (certificado no válido).». Para tener uno válido, DSM permite pedir un certificado de Let's Encrypt para un nombre de dominio (también para uno gratuito de Synology). Para usarlo fuera de casa, lo más sencillo es <a href="../fuera-de-casa/">Tailscale</a>: Synology lo tiene en el Centro de paquetes.</p>
+    <h2 id="nas-qnap">NAS QNAP</h2>
+    <p>En QNAP, WebDAV se activa desde el panel de control de QTS. Los nombres pueden variar según la versión.</p>
+    <ol class="pasos">
+    <li>Entra en tu QNAP desde el navegador.</li>
+    <li>Abre el «Panel de control».</li>
+    <li>Entra en los servicios de red y archivos y, dentro, en «WebDAV».</li>
+    <li>Activa WebDAV.</li>
+    <li>Elige cómo se dan los permisos. Lo más sencillo es usar los permisos de las carpetas compartidas.</li>
+    <li>Fíjate en los puertos que indica esa misma pantalla para HTTP y HTTPS y apúntalos.</li>
+    <li>Aplica los cambios.</li>
+    <li>Crea una carpeta compartida para Snotes (por ejemplo <code>notas</code>) y da permiso de lectura y escritura a tu usuario.</li>
+    </ol>
+    <p>La dirección para Snotes tiene esta forma, con la IP de tu QNAP y el puerto HTTP que apuntaste:</p>
+    <pre tabindex="0"><code>http://192.168.1.21:PUERTO/notas/</code></pre>
+    <p>Con HTTPS pasa lo mismo que en Synology: el certificado de serie no sirve; necesitas uno válido (QNAP permite pedir uno de Let's Encrypt) o usar <a href="../fuera-de-casa/">Tailscale</a>.</p>
+    <h2 id="rclone-serve-webdav">rclone serve webdav</h2>
+    <p><a href="https://rclone.org" rel="noopener">rclone</a> es un programa gratuito que puede servir cualquier carpeta de tu ordenador por WebDAV con una sola orden. Es útil para probar, o si ya lo usas.</p>
+    <ol class="pasos">
+    <li>Instala rclone siguiendo las instrucciones de su web.</li>
+    <li><p>Crea un archivo de contraseñas con un usuario. Necesitas el programa <code>htpasswd</code> (en Debian y Ubuntu, paquete <code>apache2-utils</code>):</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>htpasswd -c -B ~/snotes-webdav.htpasswd ana</code></pre>
+    <p>Te pedirá la contraseña dos veces.</p></li>
+    <li><p>Sirve la carpeta (cambia la ruta por la tuya):</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>rclone serve webdav ~/NotasSnotes --addr :8080 --htpasswd ~/snotes-webdav.htpasswd</code></pre>
+    <p>Verás una línea que dice que está sirviendo WebDAV en el puerto <code>8080</code>. Mientras la ventana esté abierta, funciona; Ctrl y C lo para.</p></li>
+    <li><p>En Snotes, la dirección es:</p>
+    <pre tabindex="0"><code>http://192.168.1.50:8080/</code></pre>
+    <p>con la IP del ordenador donde corre rclone. Usuario y contraseña: los del paso 2.</p></li>
+    </ol>
+    <p>rclone también puede servir por HTTPS con <code>--cert</code> y <code>--key</code>, con un certificado válido. Para dejarlo arrancando solo, la documentación de rclone explica cómo hacerlo como servicio.</p>
+    <h2 id="apache-o-nginx">Apache o nginx</h2>
+    <p>Si ya tienes un servidor web propio con un dominio y HTTPS, puedes añadirle una carpeta WebDAV. Esto es para personas que ya saben administrar su servidor; aquí solo va lo esencial.</p>
+    <h3 id="apache">Apache</h3>
+    <ol class="pasos">
+    <li><p>Activa los módulos de WebDAV y de autenticación (en Debian y Ubuntu):</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo a2enmod dav dav_fs auth_basic</code></pre></li>
+    <li><p>Crea la carpeta y dásela al usuario de Apache:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo install -d -o www-data -g www-data -m 0750 /srv/snotes-dav</code></pre></li>
+    <li><p>Crea el usuario y su contraseña:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo htpasswd -c -B /etc/apache2/snotes.htpasswd ana</code></pre></li>
+    <li><p>Añade esto a la configuración del sitio con HTTPS (dentro de su <code>&lt;VirtualHost *:443&gt;</code>):</p>
+    <pre tabindex="0"><code>Alias /snotes /srv/snotes-dav
+&lt;Directory /srv/snotes-dav&gt;
+    DAV On
+    AuthType Basic
+    AuthName "Snotes"
+    AuthUserFile /etc/apache2/snotes.htpasswd
+    Require valid-user
+    Options None
+    AllowOverride None
+&lt;/Directory&gt;</code></pre></li>
+    <li><p>Comprueba la configuración y recarga Apache:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo apachectl configtest &amp;&amp; sudo systemctl reload apache2</code></pre>
+    <p>Debe decir <code>Syntax OK</code>.</p></li>
+    <li>En Snotes, la dirección es <code>https://tu-dominio.es/snotes/</code>.</li>
+    </ol>
+    <h3 id="nginx">nginx</h3>
+    <p>El WebDAV que trae nginx de serie no responde a todas las peticiones que usa Snotes (le faltan <code>PROPFIND</code> y <code>OPTIONS</code>). Necesitas además el módulo <code>dav-ext</code> (en Debian y Ubuntu, paquete <code>libnginx-mod-http-dav-ext</code>).</p>
+    <ol class="pasos">
+    <li><p>Instala el módulo y la herramienta de contraseñas:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo apt install libnginx-mod-http-dav-ext apache2-utils</code></pre></li>
+    <li><p>Crea la carpeta y dásela al usuario de nginx:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo install -d -o www-data -g www-data -m 0750 /srv/webdav/snotes</code></pre></li>
+    <li><p>Crea el usuario y su contraseña:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo htpasswd -c -B /etc/nginx/snotes.htpasswd ana</code></pre></li>
+    <li><p>Añade esto dentro del bloque <code>server</code> con HTTPS:</p>
+    <pre tabindex="0"><code>location /snotes/ {
+    root /srv/webdav;
+    dav_methods PUT DELETE MKCOL COPY MOVE;
+    dav_ext_methods PROPFIND OPTIONS;
+    create_full_put_path on;
+    client_max_body_size 2g;
+    auth_basic "Snotes";
+    auth_basic_user_file /etc/nginx/snotes.htpasswd;
+}</code></pre>
+    <p><code>client_max_body_size</code> es el tamaño máximo de cada archivo adjunto que se puede subir.</p></li>
+    <li><p>Comprueba la configuración y recarga nginx:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo nginx -t &amp;&amp; sudo systemctl reload nginx</code></pre>
+    <p>Debe decir que la sintaxis es correcta.</p></li>
+    <li>En Snotes, la dirección es <code>https://tu-dominio.es/snotes/</code>.</li>
+    </ol>
+    <p>En los dos casos, si el servidor está en internet, usa una contraseña larga y, si puedes, limita los intentos de acceso (por ejemplo, con fail2ban).</p>
+    <h2 id="privacidad">Privacidad</h2>
+    <ul>
+    <li><strong>Sin cifrado de extremo a extremo</strong>: quien administra el servidor WebDAV o el NAS puede leer tus notas y archivos.</li>
+    <li><strong>Con el cifrado de Snotes</strong>: solo ve datos ilegibles, cuántos elementos hay, cuánto ocupan y cuándo cambian, además de la dirección IP desde la que te conectas.</li>
+    <li><strong>Con <code>http://</code> dentro de casa</strong>, la contraseña del servidor viaja sin proteger por tu red: cualquiera conectado a tu wifi podría verla. El cifrado de Snotes protege el contenido de las notas, no esa contraseña. Por eso conviene usar un usuario solo para Snotes, que no abra nada más de tu NAS.</li>
+    <li><strong>Las papeleras y versiones del NAS</strong> (por ejemplo, la papelera de reciclaje de las carpetas compartidas o las instantáneas) pueden guardar copias antiguas. Si activas el cifrado cuando ya tenías notas sin cifrar en el servidor, esas copias antiguas siguen sin cifrar hasta que las borres.</li>
+    </ul>
+    <h2 id="cuidado-con-la-carpeta-snotes">Cuidado con la carpeta Snotes</h2>
+    <p>No muevas, renombres ni edites nada dentro de la carpeta <code>Snotes</code> del servidor. Snotes lo interpretaría como cambios y podría borrar notas en tus dispositivos.</p>
+    <h2 id="si-algo-falla">Si algo falla</h2>
+    <ul>
+    <li><strong>«No se pudo establecer una conexión segura (certificado no válido).»</strong>: mira <a href="../problemas/#certificado-no-valido">Certificado no válido</a>.</li>
+    <li><strong>Un mensaje que dice que el servidor redirige a otra dirección</strong>: mira <a href="../problemas/#el-servidor-redirige-a-otra-direccion">«El servidor redirige a otra dirección»</a>.</li>
+    <li><strong>Un mensaje que termina en «acceso denegado…»</strong>: mira <a href="../problemas/#contrasena-incorrecta-o-acceso-denegado">Contraseña incorrecta o acceso denegado</a>.</li>
+    <li><strong>Un mensaje que termina en «no existe.»</strong>: mira <a href="../problemas/#no-existe">«…no existe.»</a>.</li>
+    <li><strong>«Fuera de tu red, la dirección debe empezar por https://…»</strong>: mira <a href="../problemas/#fuera-de-tu-red-la-direccion-debe-empezar-por-https">ese apartado</a>.</li>
+    <li><strong>Cualquier otro mensaje</strong>: búscalo en <a href="../problemas/">Problemas frecuentes</a>.</li>
+    </ul>
+    <p class="nota"><a href="../">Ver todas las guías</a></p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes en GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret en GitHub</a></p>
+      <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
+    </div>
+  </footer>
+</body>
+</html>

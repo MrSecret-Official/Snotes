@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Conectar Snotes con Nextcloud · Guías de Snotes</title>
+  <meta name="description" content="Guía paso a paso para sincronizar Snotes con tu Nextcloud, propio o de un proveedor, con una contraseña de aplicación y cifrado de extremo a extremo.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/guias/nextcloud/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icono-512.png">
+  <link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../../"><picture><source srcset="../../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../../guias/" aria-current="true">Guías</a></li>
+          <li><a href="../../privacidad/">Privacidad</a></li>
+          <li><a href="../../legal/">Aviso legal</a></li>
+          <li><a href="../../en/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <p class="miga"><a href="../">Guías</a></p>
+    <h1>Conectar Snotes con Nextcloud</h1>
+    <p class="entradilla">Nextcloud es un programa para guardar archivos en un servidor, parecido a Google Drive o Dropbox, pero que puede ser tuyo. Puedes tenerlo montado en tu casa o contratarlo a un proveedor que te lo gestiona. Snotes se conecta a Nextcloud con WebDAV, el idioma estándar que Nextcloud ya habla, así que no hay que instalar nada en el servidor.</p>
+    <p>Esta guía sirve igual para un Nextcloud propio que para uno de un proveedor. También vale para ownCloud, que funciona de forma muy parecida.</p>
+    <section class="tarjeta destacada antes" aria-labelledby="antes-de-empezar">
+    <h2 class="etiqueta" id="antes-de-empezar">Antes de empezar</h2>
+    <dl class="ficha">
+    <dt>Lo que consigues</dt><dd>Tus notas sincronizadas con tu Nextcloud, cifradas, y tus respaldos guardados en él.</dd>
+    <dt>Lo que necesitas</dt><dd>La dirección de tu Nextcloud, la que escribes en el navegador para entrar (por ejemplo <code>https://nube.ejemplo.es</code>); tu usuario y tu contraseña de Nextcloud; y espacio libre suficiente para tus notas y sus archivos adjuntos.</dd>
+    <dt>Tiempo</dt><dd>Unos 15 minutos.</dd>
+    </dl>
+    </section>
+    <p>Si no sabes qué es sincronizar o el cifrado de extremo a extremo, mira primero <a href="../">el índice de las guías</a>.</p>
+    <p>Lo que no tendrás con Nextcloud: «Compartir en directo» (escribir en una nota a la vez con otras personas) solo funciona con el servidor Snotes. Sincronizar y respaldar funciona igual de bien.</p>
+    <p>Si todavía no tienes Nextcloud y lo quieres solo para Snotes, el <a href="../raspberry-pi/">servidor Snotes</a> es mucho más sencillo de montar.</p>
+    <h2 id="1-encontrar-la-direccion-webdav-exacta"><span class="num">1.</span> Encontrar la dirección WebDAV exacta</h2>
+    <p>Snotes no usa la dirección con la que entras en el navegador, sino la dirección WebDAV de tus archivos. Tiene esta forma:</p>
+    <pre tabindex="0"><code>https://nube.ejemplo.es/remote.php/dav/files/USUARIO/</code></pre>
+    <ul>
+    <li><code>https://nube.ejemplo.es</code> es la dirección de tu Nextcloud.</li>
+    <li><code>/remote.php/dav/files/</code> se escribe tal cual.</li>
+    <li><code>USUARIO</code> es tu identificador de usuario en Nextcloud. Ojo: no siempre es el nombre con el que entras. Si entras con tu correo, o tu proveedor usa otro sistema de acceso, el identificador puede ser distinto.</li>
+    <li>La barra <code>/</code> del final también va.</li>
+    </ul>
+    <p>La forma más segura de obtenerla es copiarla del propio Nextcloud:</p>
+    <ol class="pasos">
+    <li>Entra en tu Nextcloud desde el navegador.</li>
+    <li>Abre la aplicación «Archivos».</li>
+    <li>Abajo a la izquierda, abre los ajustes de Archivos (suele ser un engranaje o un enlace con la palabra «Ajustes» o «Configuración»).</li>
+    <li>Busca el apartado «WebDAV». Ahí aparece tu dirección WebDAV completa, con un botón para copiarla.</li>
+    <li>Cópiala y guárdala a mano: la pegarás en Snotes.</li>
+    </ol>
+    <p>Si tu proveedor te dio otra dirección WebDAV distinta, usa la suya. En Nextcloud también funciona la dirección antigua, que termina en <code>/remote.php/webdav/</code>; la recomendada es la de <code>/remote.php/dav/files/USUARIO/</code>.</p>
+    <h2 id="2-crear-una-contrasena-de-aplicacion"><span class="num">2.</span> Crear una contraseña de aplicación</h2>
+    <p>Una <strong>contraseña de aplicación</strong> es una contraseña extra, solo para Snotes. Ventajas:</p>
+    <ul>
+    <li>no escribes tu contraseña principal de Nextcloud en ningún dispositivo;</li>
+    <li>si pierdes el móvil, borras solo esa contraseña y el resto de tu cuenta sigue segura;</li>
+    <li>es <strong>obligatoria si tienes activada la doble verificación</strong> (un código del móvil además de la contraseña). Con la doble verificación, tu contraseña normal no funciona en Snotes y verás un error de acceso denegado.</li>
+    </ul>
+    <p>Para crearla:</p>
+    <ol class="pasos">
+    <li>En tu Nextcloud, desde el navegador, pulsa tu foto o tu inicial, arriba a la derecha.</li>
+    <li>Entra en la configuración personal.</li>
+    <li>En el menú de la izquierda, entra en «Seguridad».</li>
+    <li>Baja hasta el apartado de dispositivos y sesiones.</li>
+    <li>En el campo del nombre de la aplicación, escribe <code>Snotes</code> (y, si quieres, el dispositivo: <code>Snotes móvil</code>).</li>
+    <li>Pulsa el botón para crear una contraseña de aplicación nueva.</li>
+    <li>Nextcloud te mostrará un <strong>nombre de usuario</strong> y una <strong>contraseña</strong>. Cópialos los dos. La contraseña solo se muestra esta vez: si cierras sin copiarla, tendrás que crear otra.</li>
+    </ol>
+    <p>Te recomendamos crear una contraseña de aplicación distinta para cada dispositivo. Así puedes quitarle el acceso a uno sin tocar los demás.</p>
+    <p>Si tu proveedor no ofrece contraseñas de aplicación y no tienes la doble verificación, puedes usar tu contraseña normal, aunque es menos seguro.</p>
+    <h2 id="3-conectar-snotes"><span class="num">3.</span> Conectar Snotes</h2>
+    <ol class="pasos">
+    <li>Abre Snotes.</li>
+    <li>Entra en «Ajustes». En el móvil está en la barra de abajo; en el ordenador, en el engranaje de la barra lateral.</li>
+    <li>Entra en «Sincronización».</li>
+    <li>En el grupo «Conexiones», en la fila «Servidor», pulsa «Configurar» (o «Editar», si ya tenía datos).</li>
+    <li>Se abre el grupo «Servidor». No uses «Buscar»: sirve solo para el servidor Snotes de tu casa.</li>
+    <li><p>En «Dirección», pega la dirección WebDAV del paso 1, por ejemplo:</p>
+    <pre tabindex="0"><code>https://nube.ejemplo.es/remote.php/dav/files/ana/</code></pre></li>
+    <li>En «Usuario», escribe el nombre de usuario que te mostró Nextcloud al crear la contraseña de aplicación.</li>
+    <li>En «Contraseña», pega la contraseña de aplicación. Se guarda solo en este dispositivo.</li>
+    <li>Baja hasta «Cifrado de extremo a extremo». En el campo de «Frase de cifrado», escribe una frase larga que recuerdes y pulsa «Guardar». Verás «Frase guardada en este dispositivo». Apúntala en un lugar seguro.</li>
+    <li>Sube hasta «Dónde se sincroniza» y activa el interruptor de «Servidor».</li>
+    <li>Comprueba que «Cifrar antes de enviar» está activado.</li>
+    <li>En el grupo «Estado», pulsa «Sincronizar ahora».</li>
+    <li>Cuando termine, verás «Última sincronización» con la fecha y la hora.</li>
+    </ol>
+    <p>En tu Nextcloud, en «Archivos», aparecerá una carpeta nueva llamada <code>Snotes</code>. Snotes la crea solo, dentro de la dirección que escribiste. Con el cifrado activado, lo que hay dentro no se puede leer.</p>
+    <p>En el resto de tus dispositivos, repite el paso 3 con la misma dirección y la misma frase de cifrado (y, si quieres, con su propia contraseña de aplicación).</p>
+    <h2 id="4-respaldos-en-nextcloud"><span class="num">4.</span> Respaldos en Nextcloud</h2>
+    <ol class="pasos">
+    <li>En Snotes, entra en «Ajustes › Respaldos».</li>
+    <li>Activa «Hacer respaldos».</li>
+    <li>En «Destino», elige «WebDAV, Nextcloud o Raspberry Pi».</li>
+    <li>Activa «Cifrar los respaldos».</li>
+    <li>Pulsa «Hacer un respaldo».</li>
+    </ol>
+    <p>Los respaldos quedan en tu Nextcloud, dentro de <code>Snotes/backups</code>.</p>
+    <h2 id="cuidado-con-la-carpeta-snotes">Cuidado con la carpeta Snotes</h2>
+    <ul>
+    <li><strong>No muevas, renombres ni edites</strong> nada dentro de la carpeta <code>Snotes</code> desde Nextcloud. Snotes lo interpretaría como cambios y podría borrar notas en tus dispositivos.</li>
+    <li><strong>No la compartas</strong> con otras personas desde Nextcloud. Si quieres compartir notas, usa las opciones de compartir de Snotes.</li>
+    <li><strong>No la metas en una carpeta con el cifrado de extremo a extremo de Nextcloud.</strong> Esas carpetas no se pueden usar por WebDAV. Usa el cifrado de Snotes, que protege lo mismo.</li>
+    <li><strong>La papelera y las versiones de Nextcloud</strong> guardan copias de lo que se borra o se cambia durante un tiempo. Si activas el cifrado de Snotes cuando ya tenías notas sincronizadas sin cifrar, esas copias antiguas sin cifrar pueden seguir en la papelera o en las versiones. Vacíalas desde Nextcloud si te preocupa.</li>
+    </ul>
+    <h2 id="privacidad">Privacidad</h2>
+    <ul>
+    <li><strong>Sin cifrado de extremo a extremo</strong>: quien administra el Nextcloud (tu proveedor, o quien gestione el servidor) puede leer tus notas y tus archivos. El «cifrado en el servidor» de Nextcloud, si tu proveedor lo tiene, no lo impide: el propio servidor tiene la clave.</li>
+    <li><strong>Con el cifrado de Snotes</strong>: el proveedor solo ve datos ilegibles. Sigue viendo cuántos elementos hay, cuánto ocupan y cuándo cambian, y la dirección IP desde la que te conectas.</li>
+    <li><strong>Usa siempre <code>https://</code></strong>. Snotes no acepta <code>http://</code> fuera de tu red de casa: la contraseña y tus notas viajarían sin proteger.</li>
+    <li><strong>Snotes no sigue redirecciones.</strong> Si tu Nextcloud manda a otra dirección, Snotes no envía tu contraseña allí: te avisa y te dice la dirección nueva para que la escribas tú, si es la tuya.</li>
+    </ul>
+    <h2 id="si-algo-falla">Si algo falla</h2>
+    <div class="tabla">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Lo que ves</th>
+    <th scope="col">Qué hacer</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th scope="row">«…acceso denegado. Revisa el usuario, la contraseña o vuelve a conectar.»</th>
+    <td data-etiqueta="Qué hacer">Revisa el usuario y la contraseña. Si tienes doble verificación, usa una contraseña de aplicación. Comprueba que el <code>USUARIO</code> de la dirección es tu identificador real (cópialo de los ajustes de Archivos).</td>
+    </tr>
+    <tr>
+    <th scope="row">«…el servidor redirige a otra dirección (…)…»</th>
+    <td data-etiqueta="Qué hacer">La dirección no es exacta. Suele faltar la barra final, o escribiste <code>http://</code> en lugar de <code>https://</code>. Escribe la dirección que aparece entre paréntesis si es la de tu Nextcloud.</td>
+    </tr>
+    <tr>
+    <th scope="row">«…no existe.»</th>
+    <td data-etiqueta="Qué hacer">Hay un error en la dirección: revisa <code>/remote.php/dav/files/USUARIO/</code> letra a letra.</td>
+    </tr>
+    <tr>
+    <th scope="row">«…respuesta inesperada del servidor (…).»</th>
+    <td data-etiqueta="Qué hacer">Probablemente has escrito la dirección del navegador. Usa la dirección WebDAV del paso 1.</td>
+    </tr>
+    <tr>
+    <th scope="row">«…no queda espacio en el almacenamiento remoto.»</th>
+    <td data-etiqueta="Qué hacer">Tu cuota de Nextcloud está llena. Libera espacio, vacía la papelera de Nextcloud o amplía tu plan.</td>
+    </tr>
+    <tr>
+    <th scope="row">«El servidor no responde. Prueba de nuevo más tarde.»</th>
+    <td data-etiqueta="Qué hacer">Tu Nextcloud va lento o está caído. Si te equivocaste varias veces con la contraseña, Nextcloud frena los intentos durante un rato como protección: espera y vuelve a probar.</td>
+    </tr>
+    <tr>
+    <th scope="row">«No se pudo establecer una conexión segura (certificado no válido).»</th>
+    <td data-etiqueta="Qué hacer">El certificado HTTPS de tu Nextcloud ha caducado o no es válido. Avisa a quien lo gestiona.</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Más soluciones en <a href="../problemas/">Problemas frecuentes</a>.</p>
+    <p class="nota"><a href="../">Ver todas las guías</a></p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes en GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret en GitHub</a></p>
+      <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* Snotes · web pública: portada, política de privacidad y aviso legal. Lenguaje visual de docs/DISENO.md: blanco y
+/* Snotes · web pública: portada, guías, política de privacidad y aviso legal. Lenguaje visual de docs/DISENO.md: blanco y
    negro puro, sin color de acento, Inter. Los colores, radios y espacios están solo en los tokens de abajo (los mismos
    valores que lib/ui/tokens.dart); el resto usa var(--*). Sin nada de terceros: Inter se sirve desde esta misma web
    (fuentes/, SIL Open Font License 1.1). Claro u oscuro según el sistema. Lo único que se mueve es el botón principal,
@@ -92,6 +92,12 @@
   --type-small: var(--type-small-weight) var(--type-small-size) / var(--type-small-line) var(--font);
   --type-caption: var(--type-caption-weight) var(--type-caption-size) / var(--type-caption-line) var(--font);
   --type-overline: var(--type-overline-weight) var(--type-overline-size) / var(--type-overline-line) var(--font);
+
+  --type-mono-size: 0.875rem;          /* 14 px · type.mono: órdenes y configuraciones */
+  --type-mono-line: 1.6;
+  --type-mono: 400 var(--type-mono-size) / var(--type-mono-line) var(--font-mono);
+
+  --paso: 28px;                        /* círculo con el número de cada paso */
 }
 
 @media (prefers-color-scheme: light) {
@@ -269,7 +275,8 @@ code {
   color: var(--text);
 }
 
-.navegacion a[aria-current="page"] {
+.navegacion a[aria-current="page"],
+.navegacion a[aria-current="true"] {
   color: var(--text);
   font-weight: 500;
 }
@@ -688,6 +695,115 @@ li + li {
   font-weight: 500;
 }
 
+/* ── Guías ──────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+/* Miga de pan encima del título: «Guías», para volver al índice. */
+.miga {
+  margin: 0 0 var(--s-8);
+  color: var(--sub);
+  font: var(--type-small);
+}
+
+/* «Antes de empezar»: qué consigues, qué necesitas y cuánto tardas, en una ficha. */
+.antes .ficha {
+  margin-top: 0;
+}
+
+.antes .ficha dt {
+  font-weight: 500;
+}
+
+/* Pasos numerados: cada número en un círculo de línea, a la izquierda del texto, sin color. */
+.pasos {
+  counter-reset: paso;
+  padding-left: 0;
+  list-style: none;
+}
+
+.pasos > li {
+  position: relative;
+  min-height: var(--paso);
+  padding-left: calc(var(--paso) + var(--s-12));
+  counter-increment: paso;
+}
+
+.pasos > li + li {
+  margin-top: var(--s-12);
+}
+
+.pasos > li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  top: calc((var(--type-body-size) * var(--type-body-line) - var(--paso)) / 2);   /* centrado con la primera línea */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--paso);
+  height: var(--paso);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--text);
+  font: var(--type-caption);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pasos > li > :last-child,
+.tarjeta li > :last-child {
+  margin-bottom: 0;
+}
+
+.pasos > li > p,
+.pasos > li > pre,
+.pasos > li > ul,
+.pasos > li > ol,
+.pasos > li > .tabla {
+  margin-top: var(--s-8);
+}
+
+.pasos > li > p:first-child {
+  margin-top: 0;
+}
+
+/* Bloques de órdenes y de texto: superficie hundida, letra monoespaciada y sin cortar líneas, para copiarlos tal cual.
+   La etiqueta («Terminal», «PowerShell») es contenido generado: no se copia con el texto. */
+pre {
+  margin: 0 0 var(--s-16);
+  padding: var(--s-12) var(--s-16);
+  overflow-x: auto;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--r-10);
+  font: var(--type-mono);
+  tab-size: 4;
+  white-space: pre;
+}
+
+pre[data-etiqueta]::before {
+  content: attr(data-etiqueta);
+  display: block;
+  margin-bottom: var(--s-4);
+  color: var(--muted);
+  font: var(--type-overline);
+  letter-spacing: var(--type-overline-tracking);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+/* Las tarjetas de las guías llevan su propio título en sobrelínea y pueden llevar listas y bloques dentro. */
+.tarjeta pre {
+  background: var(--bg);
+}
+
 /* ── Pie ────────────────────────────────────────────────────────────────────────────────────────────────────── */
 
 .pie {
@@ -806,6 +922,7 @@ li + li {
     --line: #bbbbbb;
     --line-strong: #888888;
     --control: transparent;
+    --sunken: #ffffff;
   }
 
   body {
@@ -846,8 +963,13 @@ li + li {
 
   .tarjeta,
   .tabla tr,
-  .historial li {
+  .historial li,
+  pre {
     break-inside: avoid;
+  }
+
+  pre {
+    white-space: pre-wrap;
   }
 
   .tabla {

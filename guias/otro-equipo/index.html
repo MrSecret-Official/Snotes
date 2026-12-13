@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Servidor Snotes en otro equipo de casa · Guías de Snotes</title>
+  <meta name="description" content="Guía paso a paso para montar el servidor Snotes en un ordenador de casa con Linux, Windows o macOS, o en Docker, y dejarlo arrancando solo.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/guias/otro-equipo/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icono-512.png">
+  <link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../../"><picture><source srcset="../../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../../guias/" aria-current="true">Guías</a></li>
+          <li><a href="../../privacidad/">Privacidad</a></li>
+          <li><a href="../../legal/">Aviso legal</a></li>
+          <li><a href="../../en/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <p class="miga"><a href="../">Guías</a></p>
+    <h1>Servidor Snotes en otro equipo de casa</h1>
+    <p class="entradilla">No necesitas una Raspberry Pi: el servidor Snotes funciona en cualquier ordenador con Python 3.9 o superior. Esta guía explica cómo montarlo en un ordenador con Linux, con Windows o con macOS, o dentro de Docker, y cómo dejarlo arrancando solo.</p>
+    <section class="tarjeta destacada antes" aria-labelledby="antes-de-empezar">
+    <h2 class="etiqueta" id="antes-de-empezar">Antes de empezar</h2>
+    <dl class="ficha">
+    <dt>Lo que consigues</dt><dd>El servidor Snotes funcionando en un ordenador de tu casa (Linux, Windows o Mac) o en Docker, arrancando solo, y Snotes sincronizando con él.</dd>
+    <dt>Lo que necesitas</dt><dd>Un ordenador que esté encendido cuando sincronices, con Python 3.9 o superior (la guía explica cómo comprobarlo e instalarlo). En Linux y en Windows, poder usar la cuenta de administrador.</dd>
+    <dt>Tiempo</dt><dd>Entre media hora y una hora, según el sistema.</dd>
+    </dl>
+    </section>
+    <p>Si no sabes qué es sincronizar o el cifrado de extremo a extremo, mira primero <a href="../">el índice de las guías</a>.</p>
+    <h2 id="antes-de-elegir-equipo">Antes de elegir equipo</h2>
+    <p>El servidor solo funciona mientras el ordenador está encendido y despierto. Si el ordenador se suspende o se apaga, tus dispositivos no podrán sincronizar hasta que vuelva (tus notas siguen en ellos, no se pierde nada).</p>
+    <ul>
+    <li>Un ordenador que ya está siempre encendido (un servidor casero, un mini PC, un NAS con Docker) es ideal.</li>
+    <li>Un portátil que cierras a menudo es mala idea: el servidor desaparece cada vez que se suspende.</li>
+    <li>Un ordenador de sobremesa encendido todo el día gasta bastante más luz que una Raspberry Pi.</li>
+    </ul>
+    <p>Qué es cada cosa:</p>
+    <ul>
+    <li><strong>Python</strong>: el lenguaje en el que está hecho el servidor. Hay que tenerlo instalado.</li>
+    <li><strong>Terminal</strong>: la ventana donde se escriben órdenes. En Windows, PowerShell; en Mac, Terminal; en Linux, la terminal de tu escritorio.</li>
+    <li><strong>Docker</strong>: un programa que ejecuta otros programas en una caja aislada, con todo lo que necesitan dentro.</li>
+    <li><strong>Cortafuegos (firewall)</strong>: la parte del sistema que decide qué conexiones de otros dispositivos se aceptan.</li>
+    </ul>
+    <p>El servidor usa dos puertos (dos «puertas» numeradas del equipo):</p>
+    <ul>
+    <li><code>8787</code> (TCP): por aquí habla Snotes con el servidor.</li>
+    <li><code>47820</code> (UDP): por aquí responde cuando pulsas «Buscar» en Snotes.</li>
+    </ul>
+    <h2 id="linux-debian-ubuntu-linux-mint-y-parecidos">Linux (Debian, Ubuntu, Linux Mint y parecidos)</h2>
+    <p>En Linux con systemd se usa el mismo instalador que en la Raspberry Pi, y hace exactamente lo mismo: crea el usuario <code>snotes</code>, instala el servidor en <code>/opt/snotes</code>, guarda los datos en <code>/var/lib/snotes</code> y lo deja arrancando solo.</p>
+    <ol class="pasos">
+    <li>Abre una terminal.</li>
+    <li><p>Comprueba que tienes Python 3.9 o superior:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>python3 --version</code></pre>
+    <p>Deberías ver algo como <code>Python 3.12.3</code>. Si dice que no existe, instálalo con <code>sudo apt install python3</code>.</p></li>
+    <li><p>Comprueba que tienes <code>curl</code>, el programa para descargar archivos:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>curl --version</code></pre>
+    <p>Si dice que no existe, instálalo:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo apt install curl</code></pre></li>
+    <li><p>Crea una carpeta para los archivos del servidor:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>mkdir -p ~/snotes-servidor</code></pre></li>
+    <li><p>Entra en ella:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>cd ~/snotes-servidor</code></pre></li>
+    <li><p>Descarga los archivos. Copia esta orden, que va en una sola línea, y pégala:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}</code></pre>
+    <p>Si todo va bien, no verás ningún mensaje. Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p></li>
+    <li><p>Comprueba que el programa está completo:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>python3 snotes_server.py --version</code></pre>
+    <p>Deberías ver <code>Snotes Server</code> y su versión, por ejemplo <code>Snotes Server 1.2.2</code>.</p></li>
+    <li><p>Ejecuta el instalador:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo bash install-pi.sh</code></pre></li>
+    <li>Escribe dos veces la contraseña del servidor cuando te la pida: al menos 12 caracteres, sin comillas ni barras invertidas. Lo más cómodo son letras, números y guiones.</li>
+    <li>Al terminar verás <code>Snotes Server está en marcha (1.2.2).</code> (con la versión que toque) y, debajo, la dirección, por ejemplo <code>http://192.168.1.50:8787/dav/</code>. Apúntala.</li>
+    <li><p>Comprueba que está activo:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl status snotes</code></pre>
+    <p>Debe decir <code>active (running)</code>. Pulsa <code>q</code> para salir.</p></li>
+    </ol>
+    <p>Ya arranca solo cada vez que enciendes el equipo. Para actualizarlo, copias de los datos, cambiar la contraseña o desinstalarlo, todo funciona igual que en la Raspberry: mira esos apartados en la <a href="../raspberry-pi/#actualizar-el-servidor">guía de la Raspberry Pi</a>.</p>
+    <h3 id="si-tienes-el-cortafuegos-activado">Si tienes el cortafuegos activado</h3>
+    <p>Ubuntu y Linux Mint traen el cortafuegos <code>ufw</code> desactivado de serie. Si lo has activado, abre los dos puertos:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo ufw allow 8787/tcp</code></pre>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo ufw allow 47820/udp</code></pre>
+    <p>En Fedora y otros con <code>firewalld</code>:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo firewall-cmd --permanent --add-port=8787/tcp --add-port=47820/udp</code></pre>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo firewall-cmd --reload</code></pre>
+    <h3 id="que-no-se-suspenda">Que no se suspenda</h3>
+    <p>En la configuración de energía de tu escritorio, desactiva la suspensión automática cuando esté enchufado.</p>
+    <h2 id="windows-con-python">Windows, con Python</h2>
+    <h3 id="instalar-python">Instalar Python</h3>
+    <ol class="pasos">
+    <li>Abre el navegador y entra en <code>https://www.python.org/downloads/</code>.</li>
+    <li>Descarga el instalador de Python para Windows.</li>
+    <li>Ábrelo. Si aparece la casilla para añadir Python al PATH, márcala.</li>
+    <li>Termina la instalación con las opciones de serie.</li>
+    <li>Abre PowerShell: pulsa la tecla de Windows, escribe <code>PowerShell</code> y abre «Windows PowerShell».</li>
+    <li><p>Comprueba que Python funciona:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>py --version</code></pre>
+    <p>Deberías ver algo como <code>Python 3.13.1</code>. Si dice que no reconoce <code>py</code>, cierra PowerShell, vuelve a abrirlo y prueba otra vez; si sigue igual, reinicia el ordenador.</p></li>
+    </ol>
+    <h3 id="descargar-el-servidor">Descargar el servidor</h3>
+    <ol class="pasos">
+    <li><p>Crea una carpeta para el servidor dentro de tu carpeta personal:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>mkdir $HOME\SnotesServer</code></pre></li>
+    <li><p>Entra en ella:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>cd $HOME\SnotesServer</code></pre></li>
+    <li><p>Descarga el programa. Escribe <code>curl.exe</code>, con el <code>.exe</code>: en PowerShell, <code>curl</code> a secas es otra cosa.</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>curl.exe -fsSLO https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/snotes_server.py</code></pre>
+    <p>Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p></li>
+    <li><p>Comprueba que está completo:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>py snotes_server.py --version</code></pre>
+    <p>Deberías ver <code>Snotes Server</code> y su versión, por ejemplo <code>Snotes Server 1.2.2</code>.</p></li>
+    </ol>
+    <h3 id="probarlo-a-mano">Probarlo a mano</h3>
+    <ol class="pasos">
+    <li><p>Escribe la contraseña del servidor en una variable (cámbiala por la tuya; al menos 12 caracteres: desde la versión 1.2.2, con menos el servidor no arranca). Usa solo letras sin tildes, números y guiones: te evitará problemas al dejarlo arrancando solo.</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>$env:SNOTES_PASSWORD = 'limon-tortuga-faro-27-nube'</code></pre></li>
+    <li><p>Arranca el servidor, con los datos en la carpeta <code>datos</code>:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>py snotes_server.py --data $HOME\SnotesServer\datos</code></pre></li>
+    <li><p>Deberías ver líneas como estas:</p>
+    <pre tabindex="0"><code>2026-12-13 10:00:00,000 INFO Snotes Server 1.2.2 listo: http://192.168.1.50:8787/dav/ (edición en directo en /collab/)
+2026-12-13 10:00:00,001 INFO Datos en C:\Users\tu-usuario\SnotesServer\datos</code></pre>
+    <p>Apunta la dirección.</p></li>
+    <li>Windows te preguntará si permites que Python se comunique por la red. Permítelo solo en <strong>redes privadas</strong>, nunca en públicas.</li>
+    <li>Conecta Snotes desde otro dispositivo con esa dirección, como se explica en <a href="#conectar-snotes">Conectar Snotes</a>.</li>
+    <li>Para parar el servidor, vuelve a PowerShell y pulsa Ctrl y C.</li>
+    </ol>
+    <p>Mientras la ventana de PowerShell esté abierta, el servidor funciona. Si la cierras, se para. Para que arranque solo, sigue el apartado siguiente.</p>
+    <p>Al pulsar «Buscar», el servidor responde con su nombre, que por defecto es el del equipo; cámbialo con <code>SNOTES_NAME</code> o apágalo con <code>SNOTES_NO_DISCOVERY=1</code> si el portátil va a otras redes. Se ponen igual que la contraseña: en PowerShell, <code>$env:SNOTES_NAME = 'snotes'</code>; en <code>arrancar.cmd</code>, una línea <code>set "SNOTES_NAME=snotes"</code>.</p>
+    <h3 id="tu-red-tiene-que-ser-privada">Tu red tiene que ser «privada»</h3>
+    <p>Windows trata las redes como «públicas» (una cafetería) o «privadas» (tu casa). En una red pública bloquea las conexiones entrantes y el servidor no se ve.</p>
+    <ol class="pasos">
+    <li>Abre «Configuración» de Windows.</li>
+    <li>Entra en «Red e Internet».</li>
+    <li>Entra en tu conexión (wifi o Ethernet) y después en las propiedades de tu red.</li>
+    <li>En el tipo de perfil de red, elige «Red privada».</li>
+    </ol>
+    <h3 id="abrir-los-puertos-en-el-cortafuegos-de-windows">Abrir los puertos en el cortafuegos de Windows</h3>
+    <p>Si el servidor arranca solo (sin ventana), Windows no te preguntará nada y bloqueará las conexiones. Abre los puertos una vez:</p>
+    <ol class="pasos">
+    <li>Pulsa la tecla de Windows, escribe <code>PowerShell</code>, haz clic derecho en «Windows PowerShell» y elige «Ejecutar como administrador».</li>
+    <li><p>Permite el puerto de Snotes en redes privadas:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>New-NetFirewallRule -DisplayName "Snotes Server (8787)" -Direction Inbound -Protocol TCP -LocalPort 8787 -Action Allow -Profile Private</code></pre></li>
+    <li><p>Permite el puerto de «Buscar» en redes privadas:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>New-NetFirewallRule -DisplayName "Snotes Server (búsqueda)" -Direction Inbound -Protocol UDP -LocalPort 47820 -Action Allow -Profile Private</code></pre></li>
+    </ol>
+    <p>Tras cada orden verás un resumen de la regla creada, con <code>Enabled : True</code>.</p>
+    <h3 id="que-arranque-solo-en-windows">Que arranque solo en Windows</h3>
+    <p>Vas a crear un pequeño archivo que arranca el servidor y una tarea programada que lo ejecuta al encender el equipo.</p>
+    <ol class="pasos">
+    <li><p>En PowerShell (normal, no hace falta administrador), averigua dónde está instalado Python:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>py -c "import sys; print(sys.executable)"</code></pre>
+    <p>Verás una ruta como <code>C:\Users\tu-usuario\AppData\Local\Programs\Python\Python313\python.exe</code>. Cópiala.</p></li>
+    <li><p>Abre el Bloc de notas con un archivo nuevo en tu carpeta del servidor:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>notepad $HOME\SnotesServer\arrancar.cmd</code></pre>
+    <p>Te preguntará si quieres crear el archivo. Di que sí.</p></li>
+    <li><p>Pega este contenido. Cambia la ruta de Python por la que copiaste y la contraseña por la tuya:</p>
+    <pre tabindex="0"><code>@echo off
+set "SNOTES_PASSWORD=limon-tortuga-faro-27-nube"
+set "SNOTES_DATA=%USERPROFILE%\SnotesServer\datos"
+"C:\Users\tu-usuario\AppData\Local\Programs\Python\Python313\python.exe" "%USERPROFILE%\SnotesServer\snotes_server.py" &gt;&gt; "%USERPROFILE%\SnotesServer\registro.txt" 2&gt;&amp;1</code></pre>
+    <p>La contraseña no puede llevar <code>%</code>, <code>"</code>, <code>^</code>, <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code> ni <code>|</code>, ni letras con tilde o <code>ñ</code>.</p></li>
+    <li><p>Guarda el archivo (Ctrl y G) y cierra el Bloc de notas.</p>
+    <p>Este archivo lleva tu contraseña escrita. Está en tu carpeta personal, que el resto de cuentas normales del equipo no pueden leer, pero cualquiera que use tu sesión de Windows sí.</p></li>
+    <li>Pulsa la tecla de Windows, escribe <code>Programador de tareas</code> y ábrelo.</li>
+    <li>En el panel de la derecha, pulsa «Crear tarea…» (no «Crear tarea básica»).</li>
+    <li>En la pestaña «General», escribe un nombre: <code>Snotes Server</code>.</li>
+    <li>En esa misma pestaña, marca «Ejecutar tanto si el usuario inició sesión como si no». Así arranca al encender el equipo, sin esperar a que entres, y sin ventana.</li>
+    <li>En la pestaña «Desencadenadores», pulsa «Nuevo…», elige «Al iniciar el sistema» y acepta.</li>
+    <li>En la pestaña «Acciones», pulsa «Nuevo…». En «Programa o script», pulsa «Examinar…», elige el archivo <code>arrancar.cmd</code> de tu carpeta <code>SnotesServer</code> y acepta.</li>
+    <li>En la pestaña «Condiciones», desmarca la opción de iniciar la tarea solo si el equipo está conectado a la corriente alterna.</li>
+    <li>En la pestaña «Configuración», desmarca «Detener la tarea si se ejecuta durante más de». Si la dejas marcada, Windows pararía el servidor a los tres días.</li>
+    <li>Pulsa «Aceptar». Windows te pedirá la contraseña de tu cuenta de Windows (no el PIN): la necesita para ejecutar la tarea sin que hayas iniciado sesión.</li>
+    <li>En la lista de tareas, haz clic derecho en «Snotes Server» y elige «Ejecutar» para arrancarlo ahora.</li>
+    <li><p>Abre <code>registro.txt</code> para comprobar que ha arrancado:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>Get-Content $HOME\SnotesServer\registro.txt -Tail 5</code></pre>
+    <p>Deberías ver la línea <code>INFO Snotes Server … listo: http://…:8787/dav/</code>.</p></li>
+    </ol>
+    <p>Para pararlo: en el Programador de tareas, clic derecho en «Snotes Server» y «Finalizar». Para que deje de arrancar solo: clic derecho y «Deshabilitar».</p>
+    <p>Para actualizarlo: finaliza la tarea, vuelve a descargar <code>snotes_server.py</code> con la misma orden de antes (sustituye al anterior) y ejecuta la tarea otra vez. Tus datos, en <code>SnotesServer\datos</code>, no se tocan.</p>
+    <h3 id="que-windows-no-se-suspenda">Que Windows no se suspenda</h3>
+    <ol class="pasos">
+    <li>Abre «Configuración › Sistema».</li>
+    <li>Entra en el apartado de energía (según la versión, «Inicio/apagado y suspensión» o «Energía y batería»).</li>
+    <li>Cuando esté conectado a la corriente, pon la suspensión en «Nunca». La pantalla sí puede apagarse.</li>
+    </ol>
+    <h2 id="macos">macOS</h2>
+    <h3 id="comprobar-python">Comprobar Python</h3>
+    <ol class="pasos">
+    <li>Abre Terminal («Aplicaciones › Utilidades › Terminal»).</li>
+    <li><p>Escribe:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>python3 --version</code></pre></li>
+    <li>Si es la primera vez, el Mac te ofrecerá instalar las herramientas de línea de órdenes para desarrolladores. Acepta la instalación y espera a que termine. Después vuelve a escribir <code>python3 --version</code>.</li>
+    <li>Deberías ver algo como <code>Python 3.9.6</code> o superior.</li>
+    </ol>
+    <h3 id="descargar-y-probar-el-servidor">Descargar y probar el servidor</h3>
+    <ol class="pasos">
+    <li><p>Crea una carpeta para el servidor. No la pongas en «Documentos», «Escritorio» ni «Descargas»: macOS protege esas carpetas y el servidor no podría usarlas al arrancar solo.</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>mkdir -p ~/SnotesServer</code></pre></li>
+    <li><p>Entra en ella:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>cd ~/SnotesServer</code></pre></li>
+    <li><p>Descarga el programa:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>curl -fsSLO https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/snotes_server.py</code></pre>
+    <p>Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p></li>
+    <li><p>Comprueba que está completo:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>python3 snotes_server.py --version</code></pre>
+    <p>Deberías ver <code>Snotes Server 1.2.2</code> o la versión que toque.</p></li>
+    <li><p>Arranca el servidor para probarlo (cambia la contraseña por la tuya, de al menos 12 caracteres: desde la versión 1.2.2, con menos el servidor no arranca). El espacio al principio de la línea hace que la contraseña no quede guardada en el historial de Terminal:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code> SNOTES_PASSWORD='limon-tortuga-faro-27-nube' python3 snotes_server.py --data ~/SnotesServer/datos</code></pre></li>
+    <li>Deberías ver la línea <code>INFO Snotes Server … listo: http://192.168.1.60:8787/dav/</code>. Apunta la dirección.</li>
+    <li>Si macOS te pregunta si Python puede aceptar conexiones entrantes o usar la red local, permítelo.</li>
+    <li>Para pararlo, pulsa Ctrl y C.</li>
+    </ol>
+    <p>Al pulsar «Buscar», el servidor responde con su nombre, que por defecto es el del equipo; cámbialo con <code>SNOTES_NAME</code> o apágalo con <code>SNOTES_NO_DISCOVERY=1</code> si el portátil va a otras redes. Se ponen igual que la contraseña: delante de la orden (<code>SNOTES_NAME='snotes'</code>) o, en el archivo de arranque del apartado siguiente, como otra pareja <code>&lt;key&gt;</code> y <code>&lt;string&gt;</code> dentro de <code>EnvironmentVariables</code>.</p>
+    <h3 id="que-arranque-solo-en-macos">Que arranque solo en macOS</h3>
+    <ol class="pasos">
+    <li><p>Averigua tu nombre de usuario del Mac:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>whoami</code></pre>
+    <p>Verás tu nombre corto, por ejemplo <code>ana</code>.</p></li>
+    <li><p>Crea el archivo de arranque con el editor <code>nano</code>:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>nano ~/Library/LaunchAgents/es.secretstudios.snotes-server.plist</code></pre></li>
+    <li><p>Pega este contenido. Cambia <code>ana</code> (cuatro veces) por tu nombre de usuario y la contraseña por la tuya:</p>
+    <pre tabindex="0"><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;
+&lt;plist version="1.0"&gt;
+&lt;dict&gt;
+  &lt;key&gt;Label&lt;/key&gt;
+  &lt;string&gt;es.secretstudios.snotes-server&lt;/string&gt;
+  &lt;key&gt;ProgramArguments&lt;/key&gt;
+  &lt;array&gt;
+    &lt;string&gt;/usr/bin/python3&lt;/string&gt;
+    &lt;string&gt;/Users/ana/SnotesServer/snotes_server.py&lt;/string&gt;
+    &lt;string&gt;--data&lt;/string&gt;
+    &lt;string&gt;/Users/ana/SnotesServer/datos&lt;/string&gt;
+  &lt;/array&gt;
+  &lt;key&gt;EnvironmentVariables&lt;/key&gt;
+  &lt;dict&gt;
+    &lt;key&gt;SNOTES_PASSWORD&lt;/key&gt;
+    &lt;string&gt;limon-tortuga-faro-27-nube&lt;/string&gt;
+  &lt;/dict&gt;
+  &lt;key&gt;RunAtLoad&lt;/key&gt;
+  &lt;true/&gt;
+  &lt;key&gt;KeepAlive&lt;/key&gt;
+  &lt;true/&gt;
+  &lt;key&gt;StandardErrorPath&lt;/key&gt;
+  &lt;string&gt;/Users/ana/SnotesServer/registro.txt&lt;/string&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;</code></pre>
+    <p>La contraseña no puede llevar <code>&lt;</code> ni <code>&amp;</code>.</p></li>
+    <li>Guarda: Ctrl y O, después Intro. Sal: Ctrl y X.</li>
+    <li><p>Haz que solo tú puedas leer ese archivo, porque lleva tu contraseña:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>chmod 600 ~/Library/LaunchAgents/es.secretstudios.snotes-server.plist</code></pre></li>
+    <li><p>Actívalo:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/es.secretstudios.snotes-server.plist</code></pre></li>
+    <li><p>Comprueba que ha arrancado:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>tail -n 5 ~/SnotesServer/registro.txt</code></pre>
+    <p>Deberías ver la línea <code>INFO Snotes Server … listo: http://…:8787/dav/</code>.</p></li>
+    </ol>
+    <p>Desde ahora arranca solo cada vez que inicias sesión en el Mac. Funciona mientras tu sesión está abierta, también con la pantalla bloqueada; si cierras la sesión o el Mac entra en reposo, se para.</p>
+    <p>Para que el Mac no entre en reposo, en «Ajustes del Sistema», en el apartado de energía o de batería, activa la opción que evita el reposo automático cuando la pantalla está apagada (estando conectado a la corriente).</p>
+    <p>Para pararlo y que deje de arrancar solo:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>launchctl bootout gui/$(id -u)/es.secretstudios.snotes-server</code></pre>
+    <p>Para actualizarlo: páralo con la orden anterior, vuelve a descargar <code>snotes_server.py</code> con la misma orden de antes y actívalo otra vez con <code>launchctl bootstrap</code> (paso 6).</p>
+    <h2 id="docker">Docker</h2>
+    <p>Docker es cómodo si ya lo usas (por ejemplo, en un NAS o en un servidor casero). Si no lo conoces, es más sencillo cualquiera de las opciones anteriores.</p>
+    <ol class="pasos">
+    <li><p>Crea una carpeta y entra en ella:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>mkdir -p ~/snotes-servidor &amp;&amp; cd ~/snotes-servidor</code></pre></li>
+    <li><p>Descarga el programa y la receta del contenedor (<code>Dockerfile</code>):</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>curl -fsSL --remote-name-all \
+  https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/snotes_server.py \
+  https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/Dockerfile</code></pre>
+    <p>Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p></li>
+    <li><p>Construye la imagen:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>docker build -t snotes-server .</code></pre>
+    <p>Al final verás que la imagen <code>snotes-server</code> se ha creado.</p></li>
+    <li><p>Crea un archivo con la configuración, para que la contraseña no quede a la vista en la orden:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>nano snotes.env</code></pre></li>
+    <li><p>Escribe estas dos líneas (con tu contraseña y el nombre que quieras ver al pulsar «Buscar»), sin comillas. La contraseña, de al menos 12 caracteres: desde la versión 1.2.2, con menos el servidor no arranca.</p>
+    <pre tabindex="0"><code>SNOTES_PASSWORD=limon-tortuga-faro-27-nube
+SNOTES_NAME=snotes-docker</code></pre></li>
+    <li>Guarda con Ctrl y O, Intro, y sal con Ctrl y X.</li>
+    <li><p>Haz que solo tú puedas leerlo:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>chmod 600 snotes.env</code></pre></li>
+    <li><p>Arranca el contenedor:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>docker run -d --name snotes --restart unless-stopped \
+  -p 8787:8787 -p 47820:47820/udp \
+  --env-file snotes.env -v snotes-data:/data snotes-server</code></pre>
+    <p>Docker abre esos puertos aunque el cortafuegos (<code>ufw</code>) los tenga cerrados. En un equipo con IP pública (un VPS) quedarían abiertos a internet: allí usa <code>-p 127.0.0.1:8787:8787</code> y Tailscale o un proxy con HTTPS (mira <a href="../fuera-de-casa/">Usar tu servidor fuera de casa</a>).</p></li>
+    <li><p>Comprueba que ha arrancado:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>docker logs snotes</code></pre>
+    <p>Deberías ver <code>INFO Snotes Server … listo</code>. La dirección que aparece ahí es la de dentro del contenedor y no sirve: en Snotes usa la IP del equipo donde corre Docker, por ejemplo <code>http://192.168.1.50:8787/dav/</code>.</p></li>
+    </ol>
+    <p>Con <code>--restart unless-stopped</code>, el contenedor arranca solo cada vez que arranca Docker. Asegúrate de que Docker arranca al encender el equipo (en Docker Desktop, en sus ajustes, la opción de arrancar al iniciar sesión).</p>
+    <p>Tus datos se guardan en el volumen <code>snotes-data</code>, que sobrevive aunque borres el contenedor.</p>
+    <p><strong>«Buscar» y Docker.</strong> Con los puertos redirigidos (<code>-p</code>), la búsqueda automática normalmente no llega al contenedor. Escribe la dirección a mano en Snotes. En Linux puedes cambiar los dos <code>-p</code> por <code>--network host</code> y entonces «Buscar» sí lo encuentra.</p>
+    <p>Para actualizarlo:</p>
+    <ol class="pasos">
+    <li>Descarga otra vez los dos archivos (paso 2).</li>
+    <li>Vuelve a construir la imagen (paso 3).</li>
+    <li><p>Para y borra el contenedor viejo (tus datos siguen en el volumen):</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>docker rm -f snotes</code></pre></li>
+    <li>Arranca el nuevo con la misma orden del paso 8.</li>
+    </ol>
+    <p>Para hacer una copia de los datos:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>docker cp snotes:/data ./copia-snotes</code></pre>
+    <h2 id="conectar-snotes">Conectar Snotes</h2>
+    <p>Es igual en todos los casos. Con el dispositivo en el mismo wifi que el equipo del servidor:</p>
+    <ol class="pasos">
+    <li>En Snotes, entra en «Ajustes › Sincronización».</li>
+    <li>En «Conexiones», fila «Servidor», pulsa «Configurar» (o «Editar»).</li>
+    <li>Pulsa «Buscar» y elige tu servidor. Si no aparece, escribe la dirección en «Dirección», por ejemplo <code>http://192.168.1.50:8787/dav/</code>, con <code>http://</code> al principio y <code>/dav/</code> al final.</li>
+    <li>En «Usuario» tiene que poner <code>snotes</code>. Se rellena solo al elegir el servidor de la lista; si escribiste la dirección a mano, escríbelo tú.</li>
+    <li>En «Contraseña», la del servidor.</li>
+    <li>En «Cifrado de extremo a extremo», escribe tu frase en «Frase de cifrado» y pulsa «Guardar».</li>
+    <li>En «Dónde se sincroniza», activa el interruptor de «Servidor». Puedes tener otras conexiones activadas a la vez, como «Google Drive»: cada cambio va a todas.</li>
+    <li>Pulsa «Sincronizar ahora».</li>
+    </ol>
+    <p>Los detalles, con lo que deberías ver en cada paso, están en <a href="../raspberry-pi/#9-conectar-snotes">Conectar Snotes</a> de la guía de la Raspberry Pi.</p>
+    <h2 id="privacidad">Privacidad</h2>
+    <ul>
+    <li>Sin el cifrado de extremo a extremo, cualquiera que pueda entrar en ese ordenador (otra cuenta con permisos de administrador, quien lo repare, un programa malicioso) puede leer tus notas en la carpeta de datos.</li>
+    <li>Con cifrado, solo ve datos ilegibles, cuántos elementos hay, cuánto ocupan y cuándo cambian.</li>
+    <li>Sin HTTPS, la contraseña del servidor viaja sin proteger por tu red de casa.</li>
+    <li>El registro del servidor anota la IP de cada dispositivo y las rutas pedidas, nunca títulos ni contenido.</li>
+    <li>El servidor no se conecta a nada por su cuenta.</li>
+    </ul>
+    <h2 id="si-algo-falla">Si algo falla</h2>
+    <ul>
+    <li><strong>«Buscar» no encuentra el servidor</strong>: mira <a href="../problemas/#buscar-no-encuentra-el-servidor">«Buscar» no encuentra el servidor</a>. Siempre puedes escribir la dirección a mano.</li>
+    <li><strong>El servidor corre en Windows y nadie lo ve</strong>: mira <a href="../problemas/#el-firewall-de-windows">El firewall de Windows</a>.</li>
+    <li><strong>El servidor no arranca</strong>: mira <a href="../problemas/#el-servidor-no-arranca">El servidor no arranca</a>.</li>
+    <li><strong>La orden de descarga da un error que empieza por <code>curl:</code></strong>: mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</li>
+    <li><strong>Cualquier otro mensaje</strong>: búscalo en <a href="../problemas/">Problemas frecuentes</a>.</li>
+    </ul>
+    <p class="nota"><a href="../">Ver todas las guías</a></p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes en GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret en GitHub</a></p>
+      <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
+    </div>
+  </footer>
+</body>
+</html>

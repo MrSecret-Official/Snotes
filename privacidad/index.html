@@ -24,6 +24,7 @@
       <nav class="navegacion" aria-label="Principal">
         <ul>
           <li><a href="../">Inicio</a></li>
+          <li><a href="../guias/">Guías</a></li>
           <li><a href="./" aria-current="page">Privacidad</a></li>
           <li><a href="../legal/">Aviso legal</a></li>
           <li><a href="../en/privacy/" lang="en" hreflang="en">English</a></li>
@@ -38,9 +39,9 @@
       treinta segundos y después en detalle, qué se guarda en tu dispositivo, con quién puede conectarse Snotes cuando tú
       lo activas, qué hace con tus datos de Google, qué ve cada uno y qué puedes decidir tú.</p>
     <dl class="meta">
-      <div><dt>Versión</dt><dd>1.0</dd></div>
+      <div><dt>Versión</dt><dd>1.1</dd></div>
       <div><dt>Vigente desde</dt><dd>13 de diciembre de 2026</dd></div>
-      <div><dt>Se aplica a</dt><dd>Snotes 1.0.2 y siguientes, en Windows y Android</dd></div>
+      <div><dt>Se aplica a</dt><dd>Snotes 1.0.4 y siguientes, en Windows y Android (la versión 1.0, a Snotes 1.0.2 y 1.0.3)</dd></div>
     </dl>
 
     <section class="tarjeta" aria-labelledby="esencial">
@@ -315,7 +316,8 @@
             montas en una Raspberry Pi u otro equipo. Secret Studios no lo gestiona ni lo ve.</dd>
           <dt>Cuándo</dt>
           <dd>Al sincronizar o respaldar: a mano, desde Ajustes, la paleta o Ctrl+Mayús+S, y también al abrir la app y
-            cada cierto tiempo si «Sincronizar automáticamente» está activo.</dd>
+            cada cierto tiempo si «Sincronizar automáticamente» está activo; en Android, también al salir de la app si
+            quedan cambios sin subir y están activados «Sincronizar automáticamente» y «Terminar en segundo plano».</dd>
           <dt>Qué recibe</dt>
           <dd>Tus notas, carpetas y archivos (cifrados si activas el cifrado), tu usuario y tu contraseña (autenticación
             básica) y tu IP. Snotes no sigue redirecciones. Solo admite <code>http://</code> (sin cifrar la conexión) en
@@ -688,8 +690,15 @@
       <dl class="definiciones">
         <dt>Android</dt>
         <dd>Internet (solo para las conexiones que activas), micrófono (notas de voz, pedido la primera vez que grabas) y
-          huella o desbloqueo biométrico (el bloqueo de Snotes). Una librería añade además el permiso de ver el estado de
-          la red, que no se usa. Snotes no declara el permiso de cámara («Foto» abre la cámara del sistema) ni pide
+          huella o desbloqueo biométrico (el bloqueo de Snotes). Para terminar una sincronización con la pantalla
+          apagada, Snotes usa un servicio en primer plano de sincronización de datos, mantiene el procesador despierto
+          como mucho 30 minutos y enseña una notificación que solo dice cuánto lleva («Sincronizando 247 de 560 · 44 %»),
+          sin nombres de notas, archivos ni servidores. En Android 13 y siguientes, Snotes pide permiso para esa
+          notificación una sola vez por perfil: al activar «Terminar en segundo plano» o, como viene activado, la primera
+          vez que sincronizas a mano. Si no lo das, la sincronización termina igual, sin notificación. Ese servicio solo
+          trabaja mientras sincroniza y no se conecta a nada: la sincronización la sigue haciendo la app, solo con los
+          destinos que activaste. Una librería añade además el permiso de ver el
+          estado de la red, que no se usa. Snotes no declara el permiso de cámara («Foto» abre la cámara del sistema) ni pide
           acceso a tu almacenamiento: lee solo lo que otra app le presta al compartir.</dd>
         <dt>Windows</dt>
         <dd>Ninguno especial. «Mostrar Snotes en «Enviar a»» (apagado de serie) crea un acceso directo en tu carpeta
@@ -776,6 +785,9 @@
     <section aria-labelledby="historial">
       <h2 id="historial"><span class="num">16.</span> Historial de versiones</h2>
       <ul class="historial">
+        <li><strong>Versión 1.1 (13 de diciembre de 2026)</strong> Para Snotes 1.0.4: el apartado 10 cuenta los
+          permisos de Android para terminar una sincronización con la pantalla apagada (servicio en primer plano,
+          procesador despierto y notificación).</li>
         <li><strong>Versión 1.0 (13 de diciembre de 2026)</strong> Primera versión, para Snotes
           1.0.2, que añade «Iniciar sesión con Google».</li>
       </ul>

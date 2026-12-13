@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Conectar un asistente de tu equipo · Guías de Snotes</title>
+  <meta name="description" content="Guía paso a paso para conectar con Snotes un asistente que funciona en tu ordenador, como LM Studio o AnythingLLM, con un token, permisos y solo las notas que elijas.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/guias/agentes/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icono-512.png">
+  <link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../../"><picture><source srcset="../../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../../guias/" aria-current="true">Guías</a></li>
+          <li><a href="../../privacidad/">Privacidad</a></li>
+          <li><a href="../../legal/">Aviso legal</a></li>
+          <li><a href="../../en/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <p class="miga"><a href="../">Guías</a></p>
+    <h1>Conectar un asistente de tu equipo</h1>
+    <p class="entradilla">Esta guía es para algo distinto del <a href="../secretario/">Secretario</a> y opcional: dejar que un programa de tu ordenador consulte tus notas. Por ejemplo, LM Studio o AnythingLLM con un modelo que funciona en tu equipo. Tú eliges qué notas ve, si puede escribir y cuándo se corta. El Secretario de Snotes no necesita nada de esto.</p>
+    <section class="tarjeta destacada antes" aria-labelledby="antes-de-empezar">
+    <h2 class="etiqueta" id="antes-de-empezar">Antes de empezar</h2>
+    <dl class="ficha">
+    <dt>Lo que consigues</dt><dd>Preguntar a un asistente de tu ordenador cosas como «busca mis recetas con lentejas» y que responda con tus notas, solo con las que tú elijas.</dd>
+    <dt>Lo que necesitas</dt><dd>Snotes para Windows, abierto. Un programa compatible con MCP (la forma estándar de conectar estos asistentes), por ejemplo LM Studio 0.3.17 o posterior, o AnythingLLM, con un modelo ya descargado en él.</dd>
+    <dt>Tiempo</dt><dd>Unos 10 minutos.</dd>
+    </dl>
+    </section>
+    <h2 id="que-es-y-que-puede-ver">Qué es y qué puede ver</h2>
+    <p>En Snotes se llama «Conexión con agentes». Un agente es un programa que usa un modelo para responderte y que puede pedir cosas a otros programas, como buscar en tus notas. Snotes le contesta solo con lo que permitas.</p>
+    <ul>
+    <li><strong>Solo dentro de tu ordenador.</strong> Snotes atiende en la dirección <code>127.0.0.1</code>, que no sale de tu equipo. Otros ordenadores, el móvil o internet no pueden llegar a ella.</li>
+    <li><strong>Solo con un token.</strong> Un token es una contraseña larga que crea Snotes para un programa concreto. Sin él, no entra nadie.</li>
+    <li><strong>De serie, solo puede leer.</strong> Para que escriba, tienes que darle permiso.</li>
+    <li><strong>Nunca ve</strong> las notas archivadas, las de la papelera ni las que marques con «Ocultar a los agentes» en el menú de la nota.</li>
+    <li><strong>De los archivos adjuntos, solo los nombres.</strong> No ve su texto salvo que lo permitas.</li>
+    <li><strong>Datos sensibles tapados.</strong> Con «Ocultar datos sensibles» (activado de serie), las contraseñas, los IBAN, las tarjetas y las claves de API salen como <code>[oculto]</code>. No es infalible: un programa con permiso para buscar podría comprobar si una nota contiene una palabra tapada. Para lo que no deba ver de ninguna forma, usa «Ocultar a los agentes» o deja esa nota fuera de su alcance.</li>
+    <li><strong>Solo mientras tú quieras.</strong> La conexión existe mientras Snotes está abierto y la opción activada. Con Snotes bloqueado no sirve nada.</li>
+    <li><strong>Solo en el ordenador.</strong> En el móvil no está disponible: el sistema detiene Snotes en cuanto pasa a segundo plano.</li>
+    </ul>
+    <div class="tarjeta destacada">
+    <p class="etiqueta">Privacidad</p>
+    <p>Lo que un agente lee sale de Snotes hacia ese programa. Lo que haga después con ello depende de ese programa, no de Snotes. Si el programa conectado puede navegar o enviar correos, lo que compartas con él puede salir de tu ordenador. Actívalo solo con programas en los que confíes y comparte solo lo necesario.</p>
+    </div>
+    <h2 id="1-activa-la-conexion"><span class="num">1.</span> Activa la conexión</h2>
+    <ol class="pasos">
+    <li>Abre Snotes y entra en «Ajustes»: el engranaje de la barra lateral, o Ctrl y la tecla coma.</li>
+    <li>Entra en «Conexión con agentes».</li>
+    <li>En el grupo «Conexión», activa «Permitir conexiones de agentes».</li>
+    <li>Debajo verás «Escuchando en 127.0.0.1:7432» y el número de sesiones abiertas. También verás «Aún no hay tokens: crea uno en Tokens para que un programa pueda entrar.»: lo harás en el paso 3.</li>
+    </ol>
+    <p>En la fila «Dirección» está la dirección de la conexión, por ejemplo <code>http://127.0.0.1:7432/mcp</code>.</p>
+    <h2 id="2-elige-que-notas-ve-y-que-puede-hacer"><span class="num">2.</span> Elige qué notas ve y qué puede hacer</h2>
+    <h3 id="que-notas-ve">Qué notas ve</h3>
+    <p>De serie, los agentes pueden ver todas tus notas (salvo las archivadas, las de la papelera y las ocultas). Lo más seguro es darles solo una carpeta:</p>
+    <ol class="pasos">
+    <li>Baja hasta el grupo «Qué notas ven».</li>
+    <li>En la fila «Solo la carpeta «Para agentes»», pulsa «Usar». Si la carpeta no existe, Snotes la crea.</li>
+    <li>Verás el aviso «Los agentes solo ven «Para agentes»», con «Deshacer».</li>
+    <li>Mueve a esa carpeta las notas que quieras compartir: en cada nota, pulsa el botón de la carpeta, arriba, y elige «Para agentes».</li>
+    </ol>
+    <p>Si prefieres elegir varias carpetas o etiquetas, en «Alcance» elige «Solo las elegidas» y marca las que quieras. Sin nada marcado, verás «Sin nada elegido, los agentes no ven ninguna nota.».</p>
+    <h3 id="que-puede-hacer">Qué puede hacer</h3>
+    <p>En el grupo «Permisos» están activados de serie «Leer notas» y «Buscar», y en «Archivos adjuntos», «Solo nombres». Lo demás está apagado. Para empezar, déjalo así: el asistente solo podrá leer.</p>
+    <p>Si más adelante quieres que escriba, puedes activar «Crear notas», «Editar notas» («No», «Solo las suyas» o «Todas»), «Añadir al final», «Mover a la papelera», «Crear y renombrar carpetas» y «Poner etiquetas». En ese caso te recomendamos activar también, en el grupo «Confirmación»:</p>
+    <ul>
+    <li>«Pedir confirmación antes de cada escritura»: Snotes te enseña qué quiere hacer el agente y espera a que lo permitas.</li>
+    <li>«Solo programas aprobados»: la primera vez que se conecte un programa, tendrás que aprobarlo en Snotes.</li>
+    </ul>
+    <p>Para volver a dejarlo todo en solo lectura, pulsa «Volver a solo lectura».</p>
+    <p>Los permisos y el alcance cuentan al momento, sin reiniciar nada.</p>
+    <h2 id="3-crea-un-token-para-el-programa"><span class="num">3.</span> Crea un token para el programa</h2>
+    <p>Crea un token para cada programa: así puedes quitarle el acceso a uno sin tocar los demás.</p>
+    <ol class="pasos">
+    <li>En el grupo «Tokens», pulsa «Nuevo token».</li>
+    <li>En «Nombre», escribe el nombre del programa, por ejemplo <code>LM Studio</code>.</li>
+    <li>En «Caduca», elige cuánto tiempo vale: «1 día», «7 días», «30 días» o «Nunca».</li>
+    <li>Pulsa «Crear».</li>
+    <li>Se abre una ventana con el token. <strong>Snotes no lo vuelve a mostrar.</strong> Pulsa «Copiar token». Verás «Token copiado».</li>
+    <li>Deja esta ventana abierta y sigue con el apartado 4. Pulsa «Hecho» solo cuando tu programa ya tenga el token guardado.</li>
+    </ol>
+    <p>El token queda en el portapapeles (y en su historial, si lo tienes activado) hasta que copies otra cosa, y escrito tal cual en el archivo de configuración del programa. No lo pegues en chats, correos ni documentos. Si lo pierdes, en su fila pulsa «Regenerar» y usa el nuevo: el anterior deja de valer al momento.</p>
+    <p>En la misma ventana, «Copiar configuración» copia la configuración estándar con tu token ya puesto. Te sirve para los programas del apartado «Otros programas».</p>
+    <h2 id="4-configura-tu-programa"><span class="num">4.</span> Configura tu programa</h2>
+    <p>En las configuraciones de esta página, cambia <code>PEGA-AQUI-TU-TOKEN</code> por tu token. Déjalo detrás de <code>Bearer</code> y un espacio, sin quitar las comillas. Si en «Dirección» ves otro puerto en lugar de <code>7432</code>, cámbialo también.</p>
+    <h3 id="lm-studio">LM Studio</h3>
+    <p>Necesitas LM Studio 0.3.17 o posterior. Este es el formato que indica la <a href="https://lmstudio.ai/docs/app/mcp" rel="noopener">documentación de LM Studio</a>.</p>
+    <ol class="pasos">
+    <li>Abre LM Studio.</li>
+    <li>En la barra lateral derecha, abre la pestaña «Program».</li>
+    <li>Pulsa «Install» y después «Edit mcp.json». Se abre el archivo <code>mcp.json</code> en el editor de LM Studio.</li>
+    <li><p>Si el archivo está vacío o solo tiene <code>"mcpServers": {}</code>, sustituye todo su contenido por esto:</p>
+    <pre tabindex="0"><code>{
+  "mcpServers": {
+    "snotes": {
+      "url": "http://127.0.0.1:7432/mcp",
+      "headers": {
+        "Authorization": "Bearer PEGA-AQUI-TU-TOKEN"
+      }
+    }
+  }
+}</code></pre>
+    <p>Si ya tenía otros servidores, añade solo el bloque <code>"snotes": { … }</code> dentro de <code>"mcpServers"</code>, separado del anterior por una coma.</p></li>
+    <li>Vuelve a la ventana del token en Snotes y pulsa otra vez «Copiar token». En el archivo, cambia <code>PEGA-AQUI-TU-TOKEN</code> por el token, sin quitar las comillas, y guarda el archivo. Ya puedes pulsar «Hecho» en Snotes. Si ya pulsaste «Hecho» y no tienes el token, en su fila del grupo «Tokens» pulsa «Regenerar».</li>
+    <li>Abre un chat con un modelo cargado y pídele algo, por ejemplo «Busca en mis notas las recetas con lentejas». Si LM Studio te pregunta si puede usar una herramienta de «snotes», permítelo.</li>
+    </ol>
+    <h3 id="anythingllm">AnythingLLM</h3>
+    <p>Este es el formato que indica la <a href="https://docs.anythingllm.com/mcp-compatibility/overview" rel="noopener">documentación de AnythingLLM</a> para la versión de escritorio. AnythingLLM espera <code>"type": "streamable"</code>, no <code>"http"</code> como en la configuración que copia Snotes: sin esa línea, supone otro tipo de conexión que Snotes no ofrece.</p>
+    <ol class="pasos">
+    <li>Cierra AnythingLLM si está abierto.</li>
+    <li>Pulsa la tecla de Windows y la R a la vez. Se abre «Ejecutar».</li>
+    <li><p>Pega esto y pulsa Intro:</p>
+    <pre tabindex="0"><code>%APPDATA%\anythingllm-desktop\storage\plugins</code></pre>
+    <p>Se abre la carpeta de complementos de AnythingLLM.</p></li>
+    <li>Haz clic derecho en el archivo <code>anythingllm_mcp_servers.json</code> y elige «Abrir con» › «Bloc de notas». Si no existe, créalo con el Bloc de notas: al guardarlo, en «Tipo», elige «Todos los archivos» y escribe exactamente ese nombre.</li>
+    <li><p>Si el archivo está vacío o solo tiene <code>"mcpServers": {}</code>, sustituye todo su contenido por esto:</p>
+    <pre tabindex="0"><code>{
+  "mcpServers": {
+    "snotes": {
+      "type": "streamable",
+      "url": "http://127.0.0.1:7432/mcp",
+      "headers": {
+        "Authorization": "Bearer PEGA-AQUI-TU-TOKEN"
+      }
+    }
+  }
+}</code></pre>
+    <p>Si ya tenía otros servidores, añade solo el bloque <code>"snotes": { … }</code> dentro de <code>"mcpServers"</code>, separado del anterior por una coma.</p></li>
+    <li>Vuelve a la ventana del token en Snotes y pulsa otra vez «Copiar token». En el archivo, cambia <code>PEGA-AQUI-TU-TOKEN</code> por el token, sin quitar las comillas, y guarda (Ctrl y G). Ya puedes pulsar «Hecho» en Snotes. Si ya pulsaste «Hecho» y no tienes el token, en su fila del grupo «Tokens» pulsa «Regenerar».</li>
+    <li>Abre AnythingLLM y entra en su página «Agent Skills». Pulsa «Refresh» para que lea el archivo. Pulsa «snotes» en la lista para ver si está en marcha o si da algún error.</li>
+    <li>En un chat, empieza el mensaje con <code>@agent</code>, por ejemplo <code>@agent busca en mis notas las recetas con lentejas</code>.</li>
+    </ol>
+    <h3 id="otros-programas">Otros programas</h3>
+    <p>Muchos programas compatibles con MCP aceptan la configuración estándar <code>mcpServers</code> con una dirección HTTP. Para ellos:</p>
+    <ol class="pasos">
+    <li>En Snotes, en el grupo «Integración», pulsa «JSON (mcpServers)». Verás «Configuración copiada».</li>
+    <li><p>Pégala donde tu programa diga que se añaden los servidores MCP. Es esta:</p>
+    <pre tabindex="0"><code>{
+  "mcpServers": {
+    "snotes": {
+      "type": "http",
+      "url": "http://127.0.0.1:7432/mcp",
+      "headers": {
+        "Authorization": "Bearer PEGA-AQUI-TU-TOKEN"
+      }
+    }
+  }
+}</code></pre></li>
+    <li>Cambia <code>PEGA-AQUI-TU-TOKEN</code> por tu token. Si la copiaste con «Copiar configuración» al crear el token, ya lo lleva.</li>
+    </ol>
+    <p>Cada programa la guarda en un sitio distinto: mira su documentación.</p>
+    <h3 id="el-puente-stdio-solo-como-ultimo-recurso">El puente stdio, solo como último recurso</h3>
+    <p>Algunos programas solo saben arrancar servidores que funcionan en su propio ordenador como un programa más («stdio»), no conectarse a una dirección. Para ellos, Snotes ofrece un puente: el botón «Puente stdio» de «Integración» (o «Copiar puente stdio» al crear el token) copia esto:</p>
+    <pre tabindex="0"><code>{
+  "mcpServers": {
+    "snotes": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.3",
+        "http://127.0.0.1:7432/mcp",
+        "--header",
+        "Authorization:${SNOTES_AUTH}"
+      ],
+      "env": {
+        "SNOTES_AUTH": "Bearer PEGA-AQUI-TU-TOKEN"
+      }
+    }
+  }
+}</code></pre>
+    <div class="tarjeta destacada">
+    <p class="etiqueta">Antes de usarlo</p>
+    <p>El puente es un programa de terceros (<code>mcp-remote@0.18.3</code>) que descarga y ejecuta el otro programa con <code>npx</code>, no Snotes. Ve tu token y todo lo que lea el agente. Úsalo solo si tu programa no admite HTTP. Snotes fija esa versión concreta para que una publicación nueva del paquete no llegue sola a tu equipo. Necesitas tener Node.js instalado, que es el que trae <code>npx</code>.</p>
+    </div>
+    <h2 id="5-comprueba-que-funciona"><span class="num">5.</span> Comprueba que funciona</h2>
+    <ol class="pasos">
+    <li>En Snotes, en el grupo «Conexión», pulsa «Probar». Snotes se conecta como lo haría un programa y te dice qué ha pasado. Si todo va bien, verás «Funciona: responde en» unos milisegundos, la versión del protocolo y cuántas herramientas ofrece.</li>
+    <li>Pide algo al asistente, por ejemplo «busca mis recetas con lentejas».</li>
+    <li>Si activaste «Solo programas aprobados», en Snotes aparecerá un aviso «Programa nuevo»: pulsa «Permitir».</li>
+    <li>En el grupo «Programas» verás el nombre del programa y su último acceso. En la barra lateral verás «Agentes: conexión activa».</li>
+    </ol>
+    <h2 id="ver-lo-que-hace">Ver lo que hace</h2>
+    <p>En el grupo «Actividad»:</p>
+    <ul>
+    <li>«Hoy» cuenta las lecturas y escrituras del día.</li>
+    <li>Debajo está el registro: la hora, el programa, lo que hizo y el título de la nota (nunca su texto).</li>
+    <li>«Deshacer la última escritura» deshace lo último que escribió un agente, si nada cambió después.</li>
+    <li>De serie, el registro solo vive en memoria y se borra al cerrar Snotes. Con «Guardar el registro 7 días» se guarda en este dispositivo durante 7 días; no se sincroniza ni va en los respaldos.</li>
+    <li>«Borrar registro» lo vacía, con «Deshacer» durante unos segundos.</li>
+    </ul>
+    <p>Lo que un agente escribe lleva su marca, y lo anterior queda en el «Historial de versiones» de la nota.</p>
+    <h3 id="cuando-quiere-escribir">Cuando quiere escribir</h3>
+    <p>Si activaste «Pedir confirmación antes de cada escritura», Snotes te muestra «Un agente quiere escribir», con el nombre del programa y los cambios:</p>
+    <ul>
+    <li>«Permitir» hace esa escritura.</li>
+    <li>«Rechazar» no la hace.</li>
+    <li>«Permitir siempre a este programa» deja de preguntar para ese programa y ese token.</li>
+    <li>Si espera más de una, «Permitir las» o «Rechazar las» seguido del número las resuelve todas.</li>
+    </ul>
+    <p>Sin respuesta en un minuto, se rechaza. Si Snotes no está delante, su botón parpadea en la barra de tareas de Windows. Si estás escribiendo en esa misma nota, la escritura se rechaza para no pisar lo tuyo.</p>
+    <h3 id="pausas-automaticas">Pausas automáticas</h3>
+    <p>En el grupo «Límites», «Pausar a un agente que en una hora lea más de» pone en pausa al programa que lee demasiado (de serie, 100 notas o 20 MB en una hora) o que busca con textos larguísimos o codificados. Snotes te avisa con «Programa en pausa»: pulsa «Reanudar» si lo esperabas o «Mantener en pausa» si no.</p>
+    <h2 id="quitar-el-acceso-o-apagarlo">Quitar el acceso o apagarlo</h2>
+    <ul>
+    <li><strong>A un programa</strong>: en «Tokens», pulsa «Revocar» en su token y confírmalo. Deja de poder conectarse al momento. En «Programas» también puedes pulsar «Bloquear» o «Olvidar».</li>
+    <li><strong>A todos, ahora</strong>: en «Conexión», pulsa «Desconectar todo ahora». Verás «Conexión apagada y sesiones cortadas».</li>
+    <li><strong>Del todo</strong>: apaga «Permitir conexiones de agentes».</li>
+    <li><strong>Solo, tras un rato sin uso</strong>: en «Apagado automático», en «Apagar tras», elige «15 min», «1 hora» o «4 horas».</li>
+    </ul>
+    <h2 id="si-algo-falla">Si algo falla</h2>
+    <div class="tabla">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Lo que ves</th>
+    <th scope="col">Qué hacer</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th scope="row">«Puerto ocupado: elige otro en Integración o reinténtalo»</th>
+    <td data-etiqueta="Qué hacer">Otro programa usa el puerto 7432 y los nueve siguientes (hasta el 7441). Pulsa «Reintentar». Si sigue igual, en «Integración › Puerto» escribe otro número entre 1024 y 65535, pulsa «Aplicar» y cambia el puerto también en la configuración de tu programa.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Otro programa ocupa el puerto 7432 y Snotes usa el 7433…»</th>
+    <td data-etiqueta="Qué hacer">Snotes ha usado un puerto de reserva, que puede cambiar al reiniciar. Los programas configurados con el 7432 le enviarían su token a ese otro programa: si no sabes cuál es, pulsa «Regenerar» en tus tokens. Después elige en «Integración» un puerto libre.</td>
+    </tr>
+    <tr>
+    <th scope="row">El programa dice «Snotes está bloqueado»</th>
+    <td data-etiqueta="Qué hacer">Snotes tiene el bloqueo puesto. Desbloquéalo y vuelve a probar.</td>
+    </tr>
+    <tr>
+    <th scope="row">El programa dice «Falta el token o no es válido»</th>
+    <td data-etiqueta="Qué hacer">El token está mal copiado o se revocó. Comprueba que va detrás de <code>Bearer</code> y un espacio. Si no lo tienes, pulsa «Regenerar» y pega el nuevo.</td>
+    </tr>
+    <tr>
+    <th scope="row">El programa dice que el token ha caducado</th>
+    <td data-etiqueta="Qué hacer">Crea uno nuevo con «Nuevo token» o pulsa «Regenerar» en el caducado.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Probar» dice «El servidor está apagado.»</th>
+    <td data-etiqueta="Qué hacer">Activa «Permitir conexiones de agentes».</td>
+    </tr>
+    <tr>
+    <th scope="row">El asistente dice que no encuentra notas</th>
+    <td data-etiqueta="Qué hacer">Comprueba «Qué notas ven»: si usas «Para agentes», mueve allí las notas. Las archivadas, las de la papelera y las ocultas nunca se ven.</td>
+    </tr>
+    <tr>
+    <th scope="row">El programa no aparece o está «Bloqueado» o «En pausa»</th>
+    <td data-etiqueta="Qué hacer">En «Programas», pulsa «Permitir» o «Reanudar».</td>
+    </tr>
+    <tr>
+    <th scope="row">El asistente no usa Snotes</th>
+    <td data-etiqueta="Qué hacer">Comprueba que el programa muestra «snotes» en marcha. Prueba con otro modelo: los modelos pequeños a veces no usan las herramientas.</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p><strong>El cortafuegos no tiene nada que ver.</strong> La conexión usa <code>127.0.0.1</code>, que nunca sale de tu ordenador, así que no hay que abrir ningún puerto en el cortafuegos de Windows ni en el router. No lo hagas.</p>
+    <p>Si tienes dudas sobre qué hace Snotes con cada conexión, la <a href="../../privacidad/#c-agentes">política de privacidad</a> lo cuenta.</p>
+    <p class="nota"><a href="../">Ver todas las guías</a></p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes en GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret en GitHub</a></p>
+      <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
+    </div>
+  </footer>
+</body>
+</html>

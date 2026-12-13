@@ -24,6 +24,7 @@
       <nav class="navegacion" aria-label="Main">
         <ul>
           <li><a href="../">Home</a></li>
+          <li><a href="../../guias/" hreflang="es">Guides</a></li>
           <li><a href="./" aria-current="page">Privacy</a></li>
           <li><a href="../legal/">Legal notice</a></li>
           <li><a href="../../privacidad/" lang="es" hreflang="es">Español</a></li>
@@ -38,9 +39,9 @@
       first in thirty seconds and then in detail, what is stored on your device, who Snotes may connect to when you turn
       it on, what it does with your Google data, what each party sees and what you can decide.</p>
     <dl class="meta">
-      <div><dt>Version</dt><dd>1.0</dd></div>
+      <div><dt>Version</dt><dd>1.1</dd></div>
       <div><dt>Effective from</dt><dd>13 December 2026</dd></div>
-      <div><dt>Applies to</dt><dd>Snotes 1.0.2 and later, on Windows and Android</dd></div>
+      <div><dt>Applies to</dt><dd>Snotes 1.0.4 and later, on Windows and Android (version 1.0 applies to Snotes 1.0.2 and 1.0.3)</dd></div>
     </dl>
     <p class="nota">The app’s interface is in Spanish. Where this policy names a button or setting, it gives the Spanish
       name first and an English translation in parentheses.</p>
@@ -312,7 +313,9 @@
             Raspberry Pi or another computer. Secret Studios doesn’t run it or see it.</dd>
           <dt>When</dt>
           <dd>When syncing or backing up: manually, from Settings, the command palette or Ctrl+Shift+S, and also when the
-            app opens and every so often if “Sincronizar automáticamente” (Sync automatically) is on.</dd>
+            app opens and every so often if “Sincronizar automáticamente” (Sync automatically) is on; on Android, also
+            when you leave the app with unsynced changes and both “Sincronizar automáticamente” and “Terminar en segundo
+            plano” (Finish in the background) are on.</dd>
           <dt>What it receives</dt>
           <dd>Your notes, folders and files (encrypted if you turn on encryption), your username and password (basic
             authentication) and your IP. Snotes doesn’t follow redirects. It only accepts <code>http://</code> (an
@@ -679,8 +682,15 @@
       <dl class="definiciones">
         <dt>Android</dt>
         <dd>Internet (only for the connections you turn on), microphone (voice notes, requested the first time you
-          record) and fingerprint or biometric unlock (the Snotes lock). A library also adds the permission to see the
-          network state, which isn’t used. Snotes doesn’t declare the camera permission (“Foto” opens the system camera)
+          record) and fingerprint or biometric unlock (the Snotes lock). To finish a sync with the screen off, Snotes
+          uses a data-sync foreground service, keeps the processor awake for at most 30 minutes and shows a
+          notification that only says how far it has got (“Sincronizando 247 de 560 · 44 %”), without names of notes,
+          files or servers. On Android 13 and later, Snotes asks for permission for that notification only once per
+          profile: when you turn on “Terminar en segundo plano” (Finish in the background) or, since it comes turned
+          on, the first time you sync by hand. If you don’t allow it, the sync still finishes, without a notification.
+          That service only runs while syncing and connects to nothing itself: the app still does the sync, only with
+          the destinations you turned on. A library also adds the permission to see the network state,
+          which isn’t used. Snotes doesn’t declare the camera permission (“Foto” opens the system camera)
           or request access to your storage: it only reads what another app lends it when sharing.</dd>
         <dt>Windows</dt>
         <dd>None in particular. “Mostrar Snotes en «Enviar a»” (Show Snotes in “Send to”, off by default) creates a
@@ -766,6 +776,9 @@
     <section aria-labelledby="history">
       <h2 id="history"><span class="num">16.</span> Version history</h2>
       <ul class="historial">
+        <li><strong>Version 1.1 (13 December 2026)</strong> For Snotes 1.0.4: section 10 explains the Android
+          permissions used to finish a sync with the screen off (foreground service, processor kept awake and
+          notification).</li>
         <li><strong>Version 1.0 (13 December 2026)</strong> First version, for Snotes 1.0.2,
           which adds “Sign in with Google”.</li>
       </ul>

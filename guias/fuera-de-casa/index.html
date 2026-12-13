@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Usar tu servidor fuera de casa · Guías de Snotes</title>
+  <meta name="description" content="Guía para usar tu servidor Snotes fuera de casa de forma segura: Tailscale (la recomendada), WireGuard, Cloudflare Tunnel o un proxy con HTTPS.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/guias/fuera-de-casa/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icono-512.png">
+  <link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../../"><picture><source srcset="../../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../../guias/" aria-current="true">Guías</a></li>
+          <li><a href="../../privacidad/">Privacidad</a></li>
+          <li><a href="../../legal/">Aviso legal</a></li>
+          <li><a href="../../en/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <p class="miga"><a href="../">Guías</a></p>
+    <h1>Usar tu servidor fuera de casa</h1>
+    <p class="entradilla">Si has montado el servidor Snotes en una <a href="../raspberry-pi/">Raspberry Pi</a> o en <a href="../otro-equipo/">otro equipo</a>, ahora mismo solo funciona cuando tu dispositivo está conectado al wifi de casa. Esta guía explica por qué y cómo usarlo también desde la calle, el trabajo o de viaje, de forma segura.</p>
+    <section class="tarjeta destacada antes" aria-labelledby="antes-de-empezar">
+    <h2 class="etiqueta" id="antes-de-empezar">Antes de empezar</h2>
+    <dl class="ficha">
+    <dt>Lo que consigues</dt><dd>Sincronizar con tu servidor de casa desde la calle, el trabajo o de viaje, de forma segura.</dd>
+    <dt>Lo que necesitas</dt><dd>Tu servidor Snotes ya funcionando en casa (en una <a href="../raspberry-pi/">Raspberry Pi</a> o en <a href="../otro-equipo/">otro equipo</a>) y, para la opción recomendada, una cuenta gratuita de Tailscale.</dd>
+    <dt>Tiempo</dt><dd>Unos 30 minutos con Tailscale. Las otras opciones llevan más tiempo y dependen de tu router o de tu dominio.</dd>
+    </dl>
+    </section>
+    <p>Si tu servidor es un Nextcloud de un proveedor, o usas Google Drive, no necesitas esta guía: ya funcionan desde cualquier sitio.</p>
+    <h2 id="por-que-http-solo-sirve-en-casa">Por qué <code>http://</code> solo sirve en casa</h2>
+    <p>La dirección de tu servidor es algo como <code>http://192.168.1.40:8787/dav/</code>. Tiene dos problemas fuera de casa:</p>
+    <ol class="pasos">
+    <li><strong><code>192.168.1.40</code> solo existe dentro de tu casa.</strong> Es una dirección privada que reparte tu router. Desde fuera, nadie (ni tú) puede llegar a ella. Por eso, con el móvil en datos, Snotes dice «Sin conexión con el servidor.».</li>
+    <li><strong><code>http://</code> no cifra nada.</strong> La contraseña del servidor y lo que se envía viajan legibles. En tu casa, el riesgo se limita a quien esté en tu wifi; en internet, lo podría ver cualquiera por el camino: el wifi de una cafetería, un operador, un atacante.</li>
+    </ol>
+    <p>Por eso Snotes solo acepta <code>http://</code> con direcciones de tu red de casa (y de redes privadas como Tailscale). Si escribes una dirección de internet con <code>http://</code>, verás «Fuera de tu red, la dirección debe empezar por https://: con http:// la contraseña y tus notas viajarían sin proteger.».</p>
+    <h2 id="las-opciones-de-la-mas-sencilla-a-la-mas-complicada">Las opciones, de la más sencilla a la más complicada</h2>
+    <div class="tabla">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Opción</th>
+    <th scope="col">Dificultad</th>
+    <th scope="col">Hay que tocar el router</th>
+    <th scope="col">Quién más ve tu tráfico</th>
+    <th scope="col">Notas</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th scope="row"><strong>Tailscale</strong> (recomendada)</th>
+    <td data-etiqueta="Dificultad">Fácil</td>
+    <td data-etiqueta="Hay que tocar el router">No</td>
+    <td data-etiqueta="Quién más ve tu tráfico">Nadie puede leerlo; Tailscale ve qué dispositivos tienes y cuándo se conectan</td>
+    <td data-etiqueta="Notas">Gratis para uso personal</td>
+    </tr>
+    <tr>
+    <th scope="row">WireGuard en tu router</th>
+    <td data-etiqueta="Dificultad">Media o difícil</td>
+    <td data-etiqueta="Hay que tocar el router">Sí, abrir un puerto UDP</td>
+    <td data-etiqueta="Quién más ve tu tráfico">Nadie</td>
+    <td data-etiqueta="Notas">Depende de tu router; no funciona si tu operador usa CG-NAT</td>
+    </tr>
+    <tr>
+    <th scope="row">Cloudflare Tunnel</th>
+    <td data-etiqueta="Dificultad">Media</td>
+    <td data-etiqueta="Hay que tocar el router">No</td>
+    <td data-etiqueta="Quién más ve tu tráfico">Cloudflare puede leer todo lo que no vaya cifrado por Snotes</td>
+    <td data-etiqueta="Notas">Necesitas un dominio; límite de tamaño por archivo</td>
+    </tr>
+    <tr>
+    <th scope="row">Proxy con HTTPS (Caddy)</th>
+    <td data-etiqueta="Dificultad">Difícil</td>
+    <td data-etiqueta="Hay que tocar el router">Sí, abrir los puertos 80 y 443</td>
+    <td data-etiqueta="Quién más ve tu tráfico">Nadie, pero tu servidor queda a la vista de todo internet</td>
+    <td data-etiqueta="Notas">Necesitas un dominio; no funciona con CG-NAT</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Con cualquiera de ellas, activa el cifrado de extremo a extremo de Snotes. Es tu última protección si algo falla.</p>
+    <h2 id="tailscale-la-recomendada">Tailscale (la recomendada)</h2>
+    <p><strong>Qué es.</strong> Tailscale crea una red privada entre tus dispositivos, estén donde estén. Tu móvil, en datos, ve a tu Raspberry como si estuviera en casa. Todo va cifrado de un dispositivo a otro. No hay que tocar el router ni abrir puertos, y funciona aunque tu operador use CG-NAT (una técnica habitual que impide abrir puertos).</p>
+    <p><strong>Qué ve Tailscale.</strong> La empresa coordina la red: sabe qué dispositivos tienes, sus nombres, sus direcciones y cuándo se conectan. No puede leer lo que se envía entre ellos. Además, el programa de Tailscale envía a la empresa registros técnicos de funcionamiento. En la Raspberry se pueden desactivar poniendo <code>FLAGS="--no-logs-no-support"</code> en <code>/etc/default/tailscaled</code> (en lugar de la línea <code>FLAGS=""</code>) y reiniciando Tailscale con <code>sudo systemctl restart tailscaled</code>, a cambio de no tener soporte.</p>
+    <p><strong>Precio.</strong> El plan personal es gratuito.</p>
+    <h3 id="en-la-raspberry-o-el-equipo-del-servidor">En la Raspberry (o el equipo del servidor)</h3>
+    <ol class="pasos">
+    <li>Crea una cuenta en <code>https://tailscale.com</code>. Puedes entrar con una cuenta de Google, Microsoft, Apple o GitHub.</li>
+    <li>Entra en la Raspberry por SSH (como en la <a href="../raspberry-pi/#4-entrar-en-la-raspberry-por-ssh">guía de la Raspberry Pi</a>).</li>
+    <li><p>Instala Tailscale con su instalador oficial:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>curl -fsSL https://tailscale.com/install.sh | sh</code></pre>
+    <p>Tarda uno o dos minutos. Al final verás un mensaje que dice que la instalación ha terminado.</p></li>
+    <li><p>Conecta la Raspberry a tu red de Tailscale:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo tailscale up</code></pre></li>
+    <li><p>Verás un enlace parecido a este:</p>
+    <pre tabindex="0"><code>To authenticate, visit:
+
+        https://login.tailscale.com/a/1a2b3c4d5e</code></pre>
+    <p>Ábrelo en el navegador de tu ordenador, entra con tu cuenta de Tailscale y aprueba el dispositivo.</p></li>
+    <li>Vuelve a la ventana de SSH. Verás <code>Success.</code> o volverá a aparecer la línea de siempre.</li>
+    <li><p>Averigua la dirección de Tailscale de la Raspberry:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>tailscale ip -4</code></pre>
+    <p>Verás una dirección que empieza por <code>100.</code>, por ejemplo <code>100.101.102.103</code>. Apúntala.</p></li>
+    <li><p>Evita que la Raspberry se desconecte sola. De serie, Tailscale pide volver a aprobar cada dispositivo pasados unos meses. Para el servidor no conviene:</p>
+    <ol>
+    <li>Entra en <code>https://login.tailscale.com/admin/machines</code> desde el navegador.</li>
+    <li>Busca la Raspberry (<code>snotes</code>) en la lista y abre su menú (los tres puntos).</li>
+    <li>Elige la opción para desactivar la caducidad de la clave (en inglés, «Disable key expiry»).</li>
+    </ol></li>
+    </ol>
+    <p>Si tu servidor está en Windows o en Mac, instala la aplicación de Tailscale desde <code>https://tailscale.com/download</code>, inicia sesión y mira su dirección <code>100.…</code> en la propia aplicación.</p>
+    <h3 id="en-cada-uno-de-tus-dispositivos">En cada uno de tus dispositivos</h3>
+    <ol class="pasos">
+    <li>Instala la aplicación de Tailscale: en Android, desde Google Play; en iPhone, desde el App Store; en Windows, desde <code>https://tailscale.com/download</code>.</li>
+    <li>Ábrela e inicia sesión con la misma cuenta.</li>
+    <li>Actívala. En el móvil te pedirá permiso para crear una conexión VPN: acéptalo.</li>
+    </ol>
+    <h3 id="una-direccion-con-https-recomendado">Una dirección con HTTPS (recomendado)</h3>
+    <p>Tailscale puede darle a tu servidor una dirección con <code>https://</code> y un certificado válido. Es la que te recomendamos usar en Snotes:</p>
+    <ol class="pasos">
+    <li><p>En la Raspberry, por SSH:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo tailscale serve --bg --https=443 http://127.0.0.1:8787</code></pre></li>
+    <li>Si es la primera vez, te mostrará un enlace para activar HTTPS en tu red de Tailscale. Ábrelo, actívalo y vuelve a ejecutar la orden.</li>
+    <li>Verás la dirección, del tipo <code>https://snotes.nombre-de-tu-red.ts.net/</code>. Apúntala.</li>
+    </ol>
+    <p>Ten en cuenta que, para emitir el certificado, el nombre del equipo y de tu red de Tailscale quedan apuntados en registros públicos de certificados. No se ve nada de tus notas, pero el nombre sí.</p>
+    <h3 id="en-snotes">En Snotes</h3>
+    <ol class="pasos">
+    <li>Entra en «Ajustes › Sincronización».</li>
+    <li>En «Conexiones», en la fila «Servidor», pulsa «Editar».</li>
+    <li><p>En «Dirección», cambia la IP de casa por la dirección con HTTPS de Tailscale, con <code>/dav/</code> al final:</p>
+    <pre tabindex="0"><code>https://snotes.nombre-de-tu-red.ts.net/dav/</code></pre></li>
+    <li>Pulsa «Sincronizar ahora» en el grupo «Estado» para comprobarlo. Prueba también con el móvil en datos, sin wifi.</li>
+    </ol>
+    <p>Haz el cambio en todos tus dispositivos. La dirección de Tailscale funciona en casa y fuera, siempre que Tailscale esté activo en ese dispositivo. «Buscar» no funciona a través de Tailscale: la dirección se escribe a mano.</p>
+    <p>Snotes también acepta la dirección <code>http://100.101.102.103:8787/dav/</code> (o, con «MagicDNS» de Tailscale, <code>http://snotes:8787/dav/</code>), porque reconoce las direcciones <code>100.…</code> como red privada. Con <code>http://</code> el tráfico va cifrado por Tailscale solo mientras Tailscale está activo. Ojo: algunos operadores móviles usan también direcciones <code>100.…</code> para su propia red; si un día Tailscale está apagado en el móvil, Snotes intentaría conectar dentro de la red del operador y la contraseña del servidor viajaría sin proteger. Por eso te recomendamos la dirección con <code>https://…ts.net</code> del apartado anterior: sin Tailscale, simplemente no conecta.</p>
+    <h3 id="compartir-en-directo-con-alguien-de-fuera">Compartir en directo con alguien de fuera</h3>
+    <p>Para que otra persona escriba contigo en una nota compartida en directo, su Snotes tiene que llegar a tu servidor. Con Tailscale puedes compartir solo la Raspberry con esa persona desde el panel de Tailscale (opción de compartir el dispositivo), sin darle acceso al resto de tus aparatos. Ella necesita su propia cuenta de Tailscale.</p>
+    <h2 id="wireguard">WireGuard</h2>
+    <p>WireGuard es la tecnología de VPN sobre la que está hecho Tailscale, pero montada por ti, sin ninguna empresa en medio. Es más trabajo y depende de tu router.</p>
+    <p>Cómo funciona, a grandes rasgos:</p>
+    <ol class="pasos">
+    <li>Un aparato de tu casa hace de servidor WireGuard. Muchos routers lo traen (por ejemplo, algunos FRITZ!Box, los que usan OpenWrt o los de GL.iNet). Si el tuyo no, se puede montar en la propia Raspberry.</li>
+    <li>En el router se abre un puerto UDP hacia ese servidor WireGuard (de serie, el <code>51820</code>). Este puerto es de bajo riesgo: WireGuard no responde a nadie que no tenga una de tus claves.</li>
+    <li>Instalas la aplicación WireGuard en tus dispositivos y les cargas su configuración (normalmente, escaneando un código QR).</li>
+    <li>Con WireGuard activado, tus dispositivos están «en casa» aunque estén fuera. En Snotes usas la misma dirección de siempre: <code>http://192.168.1.40:8787/dav/</code>.</li>
+    </ol>
+    <p>Limitaciones:</p>
+    <ul>
+    <li>Si tu operador usa <strong>CG-NAT</strong>, no podrás abrir puertos y WireGuard en casa no funcionará. Pregunta a tu operador o usa Tailscale.</li>
+    <li>Si la IP pública de tu casa cambia, necesitas además un nombre de DNS dinámico (muchos routers lo incluyen).</li>
+    <li>Las instrucciones exactas dependen de tu router: busca su manual.</li>
+    </ul>
+    <h2 id="cloudflare-tunnel">Cloudflare Tunnel</h2>
+    <p>Cloudflare Tunnel conecta tu servidor con una dirección pública con HTTPS (por ejemplo, <code>https://notas.tudominio.es</code>) sin abrir puertos en el router: un programa de Cloudflare en la Raspberry abre la conexión hacia fuera.</p>
+    <p>Antes de elegirlo, ten en cuenta:</p>
+    <ul>
+    <li><strong>Cloudflare descifra el tráfico</strong> en sus servidores antes de pasártelo. Ve la contraseña del servidor y, si no usas el cifrado de Snotes, tus notas. Con Cloudflare, el cifrado de extremo a extremo de Snotes es imprescindible.</li>
+    <li><strong>Necesitas un dominio propio</strong> gestionado en Cloudflare.</li>
+    <li><strong>Límite de tamaño:</strong> en el plan gratuito, cada archivo que se sube no puede pasar de unos 100 MB. Un adjunto más grande (un vídeo, un PDF enorme) no se podrá sincronizar.</li>
+    <li>Tu servidor queda accesible desde todo internet: cualquiera puede intentar adivinar la contraseña. El servidor Snotes frena los intentos fallidos desde la versión 1.2.2, pero no basta: usa una contraseña muy larga.</li>
+    </ul>
+    <p>Pasos, a grandes rasgos:</p>
+    <ol class="pasos">
+    <li>Ten tu dominio dado de alta en Cloudflare.</li>
+    <li>En el panel de Cloudflare, en el apartado Zero Trust, crea un túnel nuevo de tipo <code>cloudflared</code>.</li>
+    <li>Cloudflare te dará una orden para instalar <code>cloudflared</code> en la Raspberry. Cópiala y ejecútala por SSH.</li>
+    <li>En el túnel, añade un nombre público (por ejemplo <code>notas.tudominio.es</code>) que apunte al servicio <code>http://127.0.0.1:8787</code>.</li>
+    <li>Haz que el servidor Snotes solo escuche dentro de la Raspberry (lo explicamos en <a href="#que-el-servidor-solo-escuche-dentro-del-equipo">Que el servidor solo escuche dentro del equipo</a>).</li>
+    <li>En Snotes, usa la dirección <code>https://notas.tudominio.es/dav/</code>.</li>
+    </ol>
+    <h2 id="proxy-con-https-caddy">Proxy con HTTPS (Caddy)</h2>
+    <p>Caddy es un servidor web que se pone delante del servidor Snotes y le añade HTTPS con un certificado válido, que pide y renueva solo. Es la opción más expuesta: tu Raspberry queda directamente en internet. Cualquiera puede intentar adivinar la contraseña; el servidor Snotes frena los intentos fallidos desde la versión 1.2.2, pero no basta: usa una contraseña muy larga. Tu dominio queda apuntado en registros públicos de certificados.</p>
+    <p>Necesitas:</p>
+    <ul>
+    <li>un dominio que apunte a la IP pública de tu casa (si cambia, con DNS dinámico);</li>
+    <li>abrir en el router los puertos <code>80</code> y <code>443</code> hacia la Raspberry;</li>
+    <li>que tu operador no use CG-NAT.</li>
+    </ul>
+    <p>Pasos:</p>
+    <ol class="pasos">
+    <li><p>Instala Caddy en la Raspberry:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo apt install caddy</code></pre></li>
+    <li><p>Abre su configuración:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo nano /etc/caddy/Caddyfile</code></pre></li>
+    <li><p>Borra lo que haya y escribe esto, con tu dominio:</p>
+    <pre tabindex="0"><code>notas.tudominio.es {
+    reverse_proxy 127.0.0.1:8787
+}</code></pre></li>
+    <li>Guarda con Ctrl y O, Intro, y sal con Ctrl y X.</li>
+    <li><p>Recarga Caddy:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl reload caddy</code></pre></li>
+    <li>Haz que el servidor Snotes solo escuche dentro de la Raspberry (apartado siguiente). Así, desde fuera solo se llega a él a través de Caddy, con HTTPS.</li>
+    <li>En Snotes, usa la dirección <code>https://notas.tudominio.es/dav/</code>.</li>
+    </ol>
+    <p>Caddy deja pasar sin configurar nada la conexión que usa «Compartir en directo». Si usas nginx en lugar de Caddy, añade <code>proxy_buffering off;</code> en la ruta <code>/collab/</code>.</p>
+    <h2 id="que-el-servidor-solo-escuche-dentro-del-equipo">Que el servidor solo escuche dentro del equipo</h2>
+    <p>Con Cloudflare Tunnel o con Caddy, el servidor Snotes no debe aceptar conexiones directas desde la red: todo tiene que pasar por el túnel o por el proxy.</p>
+    <ol class="pasos">
+    <li><p>Abre la configuración del servidor:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo nano /etc/snotes/server.env</code></pre></li>
+    <li><p>Añade esta línea al final:</p>
+    <pre tabindex="0"><code>SNOTES_BIND=127.0.0.1</code></pre></li>
+    <li>Guarda con Ctrl y O, Intro, y sal con Ctrl y X.</li>
+    <li><p>Reinicia el servidor:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl restart snotes</code></pre></li>
+    <li><p>Comprueba que ha cambiado:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo journalctl -u snotes -n 5 --no-pager</code></pre>
+    <p>Entre las líneas deberías ver estas dos (cada una lleva delante la fecha y otros datos):</p>
+    <pre tabindex="0"><code>Snotes Server 1.2.2 listo: http://127.0.0.1:8787/dav/ …
+Búsqueda en red local desactivada: solo escucha en este equipo.</code></pre>
+    <p>Si en la primera ves otra dirección en lugar de <code>127.0.0.1</code>, revisa que la línea <code>SNOTES_BIND=127.0.0.1</code> está bien escrita y vuelve a reiniciar el servidor.</p></li>
+    </ol>
+    <p>Dos avisos:</p>
+    <ul>
+    <li>Al <strong>actualizar el servidor</strong>, esa línea se conserva: no tienes que volver a añadirla. El instalador lo recuerda al terminar, en la línea «Dirección»: «solo en este equipo (SNOTES_BIND=127.0.0.1). En Snotes usa la de tu túnel o proxy, con https://.».</li>
+    <li>«Buscar» en Snotes deja de encontrar el servidor, porque ya no responde en tu red de casa. Es lo esperado: usa siempre la dirección con <code>https://</code>.</li>
+    </ul>
+    <h2 id="por-que-no-abrir-el-puerto-8787-en-el-router">Por qué no abrir el puerto 8787 en el router</h2>
+    <p>Puede parecer lo más fácil: abrir el puerto <code>8787</code> del router hacia la Raspberry y usar <code>http://tu-ip-pública:8787</code>. No lo hagas:</p>
+    <ul>
+    <li><strong>Todo viaja sin cifrar.</strong> Tu contraseña del servidor iría legible por internet en cada sincronización. Y, si no usas el cifrado de Snotes, también tus notas.</li>
+    <li><strong>Hay programas que recorren internet sin parar</strong> buscando puertos abiertos. Tu servidor recibiría intentos de entrada a los pocos minutos.</li>
+    <li><strong>El servidor Snotes solo frena los intentos de contraseña</strong> (desde la versión 1.2.2). Está pensado para tu red de casa, no para estar solo ante internet.</li>
+    <li><strong>Snotes no lo aceptaría:</strong> con una dirección de internet, exige <code>https://</code>.</li>
+    </ul>
+    <p>Si quieres usar el servidor fuera, usa Tailscale. Es más sencillo y mucho más seguro.</p>
+    <h2 id="privacidad-en-resumen">Privacidad, en resumen</h2>
+    <ul>
+    <li>Con <strong>Tailscale o WireGuard</strong>, nadie por el camino puede leer tu tráfico. Tailscale sabe qué dispositivos tienes y cuándo se conectan.</li>
+    <li>Con <strong>Cloudflare Tunnel</strong>, Cloudflare puede leer todo lo que no vaya cifrado por Snotes, incluida la contraseña del servidor.</li>
+    <li>Con <strong>Caddy</strong>, nadie por el camino lee tu tráfico, pero tu servidor queda a la vista de todo internet y cualquiera puede intentar entrar.</li>
+    <li>En todos los casos, el <strong>cifrado de extremo a extremo</strong> de Snotes hace que tus notas sean ilegibles para cualquiera que no tenga tu frase, incluido quien controle el servidor; siguen a la vista cuántos elementos hay, cuánto ocupan y cuándo cambian.</li>
+    </ul>
+    <h2 id="si-algo-falla">Si algo falla</h2>
+    <ul>
+    <li><strong>«Fuera de tu red, la dirección debe empezar por https://…»</strong>: mira <a href="../problemas/#fuera-de-tu-red-la-direccion-debe-empezar-por-https">ese apartado</a>.</li>
+    <li><strong>«No se pudo establecer una conexión segura (certificado no válido).»</strong>: mira <a href="../problemas/#certificado-no-valido">Certificado no válido</a>.</li>
+    <li><strong>«Sin conexión con el servidor.» con el móvil en datos</strong>: comprueba que Tailscale está activado en el móvil y mira <a href="../problemas/#el-movil-esta-en-datos-y-no-en-el-wifi">El móvil está en datos y no en el wifi</a>.</li>
+    <li><strong>Cualquier otro mensaje</strong>: búscalo en <a href="../problemas/">Problemas frecuentes</a>.</li>
+    </ul>
+    <p class="nota"><a href="../">Ver todas las guías</a></p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes en GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret en GitHub</a></p>
+      <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
+    </div>
+  </footer>
+</body>
+</html>

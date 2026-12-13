@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Problemas frecuentes · Guías de Snotes</title>
+  <meta name="description" content="Qué hacer cuando la sincronización de Snotes no funciona: lo que verás en pantalla y cómo arreglarlo, paso a paso.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/guias/problemas/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icono-512.png">
+  <link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../../"><picture><source srcset="../../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../../guias/" aria-current="true">Guías</a></li>
+          <li><a href="../../privacidad/">Privacidad</a></li>
+          <li><a href="../../legal/">Aviso legal</a></li>
+          <li><a href="../../en/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <p class="miga"><a href="../">Guías</a></p>
+    <h1>Problemas frecuentes</h1>
+    <p class="entradilla">Aquí están los problemas más habituales al conectar Snotes con tu servidor, con lo que verás en pantalla y qué hacer. Los mensajes de Snotes aparecen en «Ajustes › Sincronización», en el grupo «Estado», y a veces también en un aviso abajo de la pantalla.</p>
+    <p>Si sincronizas con varias conexiones a la vez, cada mensaje empieza por el nombre de la conexión que falla, por ejemplo «Servidor: Sin conexión con el servidor.». Las demás siguen sincronizando con normalidad (mira <a href="#sincronizado-con-avisos">«Sincronizado con avisos»</a>).</p>
+    <p>Antes de nada, recuerda: <strong>tus notas están siempre en tu dispositivo.</strong> Un fallo de sincronización no borra nada; solo retrasa que los cambios lleguen a los demás.</p>
+    <nav class="tarjeta indice" aria-labelledby="indice">
+    <h2 class="etiqueta" id="indice">Índice</h2>
+    <ol>
+    <li><a href="#sincronizado-con-avisos">«Sincronizado con avisos»</a></li>
+    <li><a href="#buscar-no-encuentra-el-servidor">«Buscar» no encuentra el servidor</a></li>
+    <li><a href="#sin-conexion-con-el-servidor">Sin conexión con el servidor</a></li>
+    <li><a href="#el-movil-esta-en-datos-y-no-en-el-wifi">El móvil está en datos y no en el wifi</a></li>
+    <li><a href="#contrasena-incorrecta-o-acceso-denegado">Contraseña incorrecta o acceso denegado</a></li>
+    <li><a href="#demasiados-intentos">«Demasiados intentos»</a></li>
+    <li><a href="#no-existe">«…no existe.»</a></li>
+    <li><a href="#certificado-no-valido">Certificado no válido</a></li>
+    <li><a href="#fuera-de-tu-red-la-direccion-debe-empezar-por-https">«Fuera de tu red, la dirección debe empezar por https://»</a></li>
+    <li><a href="#el-servidor-redirige-a-otra-direccion">«El servidor redirige a otra dirección»</a></li>
+    <li><a href="#el-firewall-de-windows">El firewall de Windows</a></li>
+    <li><a href="#el-iphone-no-encuentra-el-servidor">El iPhone no encuentra el servidor</a></li>
+    <li><a href="#google-drive">Google Drive</a></li>
+    <li><a href="#la-frase-de-cifrado">La frase de cifrado</a></li>
+    <li><a href="#hay-datos-sin-cifrar-en-un-espacio-cifrado">«Hay datos sin cifrar en un espacio cifrado»</a></li>
+    <li><a href="#otros-avisos-del-cifrado">Otros avisos del cifrado</a></li>
+    <li><a href="#el-disco-esta-lleno">El disco está lleno</a></li>
+    <li><a href="#el-servidor-no-se-descarga">El servidor no se descarga</a></li>
+    <li><a href="#el-servidor-no-arranca">El servidor no arranca</a></li>
+    <li><a href="#los-respaldos-no-se-hacen">Los respaldos no se hacen</a></li>
+    <li><a href="#como-ver-el-registro-del-servidor">Cómo ver el registro del servidor</a></li>
+    </ol>
+    </nav>
+    <h2 id="sincronizado-con-avisos">«Sincronizado con avisos»</h2>
+    <p>Lo que ves: al pie de la barra lateral, «Sincronizado con avisos» y la fecha. En el móvil, esa barra es el panel «Colecciones»: ábrelo con «Colecciones», el primer botón de la barra de abajo, o con el botón de las tres rayas de arriba a la izquierda, y mira al final del panel. En «Ajustes › Sincronización», el grupo «Estado» dice «Última sincronización» con la fecha y la hora y, debajo, en ámbar, un aviso como este:</p>
+    <pre tabindex="0"><code>Servidor: Sin conexión con el servidor. Los demás sitios están al día; se volverá a intentar en la próxima sincronización.</code></pre>
+    <p>Sincronizas con varios sitios a la vez y uno ha fallado; los demás sí se han sincronizado. No se ha perdido nada: lo que no llegó a ese sitio se enviará en la próxima sincronización.</p>
+    <ol class="pasos">
+    <li>Lee el motivo, lo que va entre el nombre del sitio y «Los demás sitios están al día», y búscalo en esta página. Por ejemplo, «Sin conexión con el servidor.» se explica en <a href="#sin-conexion-con-el-servidor">Sin conexión con el servidor</a>.</li>
+    <li>Si es algo pasajero (estás fuera de casa, el servidor estaba apagado), no tienes que hacer nada: Snotes lo vuelve a intentar solo.</li>
+    </ol>
+    <p>Si fallan todos los sitios, el grupo «Estado» dice «No se pudo sincronizar.» y debajo el motivo.</p>
+    <p>«Sincronizado con avisos» también aparece cuando todo se ha sincronizado pero algo del destino no se ha tenido en cuenta, por ejemplo un elemento sin cifrar en un espacio cifrado. Lo explica <a href="#otros-avisos-del-cifrado">Otros avisos del cifrado</a>.</p>
+    <h2 id="buscar-no-encuentra-el-servidor">«Buscar» no encuentra el servidor</h2>
+    <p>Lo que ves: tras pulsar «Buscar», «No apareció ningún servidor. Comprueba que esté encendido y en la misma red.».</p>
+    <p>«Buscar» envía una pregunta a tu red de casa y espera unos dos segundos a que el servidor conteste. Comprueba, en este orden:</p>
+    <ol class="pasos">
+    <li><p><strong>El servidor está encendido y en marcha.</strong> En la Raspberry, por SSH:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl status snotes</code></pre>
+    <p>Debe decir <code>active (running)</code>. Si no, mira <a href="#el-servidor-no-arranca">El servidor no arranca</a>.</p></li>
+    <li><strong>Tu dispositivo está en el mismo wifi que el servidor.</strong> No en datos móviles, no en la red de invitados del router, no en un repetidor que crea una red aparte. Muchos routers tienen dos redes (2,4 GHz y 5 GHz): normalmente son la misma red, pero en algunos no.</li>
+    <li><strong>No tienes una VPN activada en el dispositivo.</strong> Algunas VPN impiden ver los aparatos de casa. Desactívala un momento y vuelve a buscar. (Tailscale no molesta, pero tampoco permite «Buscar»: con Tailscale la dirección se escribe a mano.)</li>
+    <li><strong>Tu router no aísla los dispositivos.</strong> Algunos routers, sobre todo en redes de invitados, tienen una opción de «aislamiento de clientes» o «aislamiento de AP» que impide que los aparatos se vean entre sí. Si está activada en tu red principal, desactívala.</li>
+    <li><strong>El cortafuegos del servidor deja pasar la pregunta.</strong> El servidor responde por el puerto UDP <code>47820</code>. En Windows, mira <a href="#el-firewall-de-windows">El firewall de Windows</a>; en Linux, la guía de <a href="../otro-equipo/#si-tienes-el-cortafuegos-activado">otro equipo</a>.</li>
+    <li><strong>El servidor corre en Docker con puertos redirigidos.</strong> En ese caso «Buscar» normalmente no lo encuentra: escribe la dirección a mano.</li>
+    </ol>
+    <p>Si nada de eso funciona, no pasa nada: «Buscar» solo sirve para no tener que escribir la dirección. Escríbela a mano en «Dirección», con la IP del servidor:</p>
+    <pre tabindex="0"><code>http://192.168.1.40:8787/dav/</code></pre>
+    <p>Para saber la IP de una Raspberry, entra por SSH y escribe <code>hostname -I</code>; o mírala en la lista de dispositivos de la página de tu router.</p>
+    <h2 id="sin-conexion-con-el-servidor">Sin conexión con el servidor</h2>
+    <p>Lo que ves: «Sin conexión con el servidor.» o «El servidor no responde. Prueba de nuevo más tarde.».</p>
+    <p>Snotes no consigue hablar con el servidor. Comprueba:</p>
+    <ol class="pasos">
+    <li><strong>Que el servidor está encendido</strong> y el servicio en marcha (ver el punto 1 del apartado anterior).</li>
+    <li><strong>Que estás en casa</strong>, o que tienes Tailscale activado si usas su dirección. Mira <a href="#el-movil-esta-en-datos-y-no-en-el-wifi">El móvil está en datos y no en el wifi</a>.</li>
+    <li><strong>Que la IP no ha cambiado.</strong> Si el router le dio otra dirección al servidor (pasa tras cortes de luz), pulsa «Buscar» y elige el servidor otra vez, o escribe la IP nueva. Para que no vuelva a pasar, reserva la IP en el router (lo explica la <a href="../raspberry-pi/#8-encontrar-la-direccion-ip-y-fijarla">guía de la Raspberry Pi</a>).</li>
+    <li><strong>Que la dirección está bien escrita</strong>: <code>http://</code>, la IP, <code>:8787</code> y <code>/dav/</code> al final.</li>
+    <li><strong>Que el ordenador del servidor no está suspendido</strong>, si no es una Raspberry.</li>
+    </ol>
+    <p>Snotes reintenta solo varias veces antes de mostrar el error, y vuelve a probar en la siguiente sincronización automática. Si el servidor estaba apagado un rato, en cuanto vuelva se pondrá al día sin que hagas nada.</p>
+    <h2 id="el-movil-esta-en-datos-y-no-en-el-wifi">El móvil está en datos y no en el wifi</h2>
+    <p>Con datos móviles, tu móvil está en internet, no en tu casa. La dirección <code>192.168.…</code> de tu servidor no existe ahí, y verás «Sin conexión con el servidor.».</p>
+    <ul>
+    <li>Si estás en casa, comprueba que el wifi está activado y conectado. Algunos móviles se pasan solos a datos cuando el wifi va lento o «no tiene internet»: en los ajustes de wifi del móvil, desactiva el cambio automático a datos móviles o marca tu red para que se use siempre.</li>
+    <li>Si estás fuera de casa, es lo normal: tus cambios se guardan en el móvil y se enviarán cuando vuelvas a casa. Para sincronizar también fuera, sigue <a href="../fuera-de-casa/">Usar tu servidor fuera de casa</a>.</li>
+    </ul>
+    <p>Un detalle de privacidad: si pulsas «Buscar» con datos móviles, la pregunta de Snotes puede llegar a la red de tu operador. No lleva ningún dato tuyo, solo la pregunta «¿hay un servidor Snotes?».</p>
+    <h2 id="contrasena-incorrecta-o-acceso-denegado">Contraseña incorrecta o acceso denegado</h2>
+    <p>Lo que ves: un mensaje que termina en «acceso denegado. Revisa el usuario, la contraseña o vuelve a conectar.».</p>
+    <ol class="pasos">
+    <li><strong>Revisa el usuario.</strong> En el servidor Snotes es <code>snotes</code>, salvo que lo cambiaras. Distingue mayúsculas y minúsculas: <code>Snotes</code> no vale.</li>
+    <li><strong>Vuelve a escribir la contraseña.</strong> En «Ajustes › Sincronización › Conexiones», pulsa «Editar» en «Servidor», borra el campo «Contraseña» y escríbela otra vez despacio. Cuidado con el corrector del móvil, que a veces pone la primera letra en mayúscula o añade un espacio.</li>
+    <li><p><strong>Comprueba la contraseña en el servidor.</strong> En la Raspberry:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo grep SNOTES_PASSWORD /etc/snotes/server.env</code></pre>
+    <p>Verás <code>SNOTES_PASSWORD=</code> seguido de la contraseña. Para cambiarla, mira <a href="../raspberry-pi/#usuario-y-contrasena-del-servidor">Usuario y contraseña del servidor</a>.</p></li>
+    <li><strong>Con Nextcloud y doble verificación</strong>, tu contraseña normal no sirve: crea una contraseña de aplicación (lo explica <a href="../nextcloud/#2-crear-una-contrasena-de-aplicacion">la guía de Nextcloud</a>).</li>
+    <li><strong>Con Google Drive</strong> no hay usuario ni contraseña que escribir en Snotes: si el mensaje habla de Google Drive, mira <a href="#google-drive">Google Drive</a>.</li>
+    </ol>
+    <h2 id="demasiados-intentos">«Demasiados intentos»</h2>
+    <p>Lo que ves: un mensaje que termina en «el servidor está ocupado o falló (429). Se reintentará.». En el registro del servidor aparece <code>429</code> y, si lo pruebas desde el navegador o con <code>curl</code>, «Demasiados intentos. Espera un minuto.».</p>
+    <p>Desde la versión 1.2.2, el servidor Snotes deja de atender un rato cuando recibe varias contraseñas incorrectas seguidas, para que nadie pueda probar contraseñas sin parar.</p>
+    <ol class="pasos">
+    <li>Espera un minuto antes de volver a probar.</li>
+    <li>Corrige la contraseña, como en <a href="#contrasena-incorrecta-o-acceso-denegado">Contraseña incorrecta o acceso denegado</a>.</li>
+    <li>Si has cambiado la contraseña del servidor, escríbela también en tus otros dispositivos: uno que siga con la antigua provoca este aviso cada vez que intenta sincronizar.</li>
+    </ol>
+    <h2 id="no-existe">«…no existe.»</h2>
+    <p>Lo que ves: un mensaje que termina en «no existe.», por ejemplo «Conectar con el servidor: no existe.».</p>
+    <p>El servidor contesta, pero en esa dirección no hay nada. Revisa que la dirección termina en <code>/dav/</code>, así: <code>http://192.168.1.40:8787/dav/</code>. En «Ajustes › Sincronización › Conexiones», pulsa «Editar» en «Servidor» y corrige el campo «Dirección».</p>
+    <p>Con Nextcloud o un NAS, comprueba que copiaste la dirección WebDAV completa, tal como explica su guía.</p>
+    <h2 id="certificado-no-valido">Certificado no válido</h2>
+    <p>Lo que ves: «No se pudo establecer una conexión segura (certificado no válido).».</p>
+    <p>Snotes ha intentado conectar con <code>https://</code> y el certificado del servidor no es de fiar. Causas habituales:</p>
+    <ul>
+    <li><strong>Escribiste la dirección sin <code>http://</code>.</strong> Si no pones nada, Snotes supone <code>https://</code>, y el servidor Snotes de casa habla <code>http://</code>. Escribe la dirección completa: <code>http://192.168.1.40:8787/dav/</code>.</li>
+    <li><strong>El certificado es «autofirmado»</strong> (hecho por ti mismo o el que trae de serie un NAS). Snotes no los acepta. Dentro de casa, usa <code>http://</code> con la IP; para fuera de casa, usa <a href="../fuera-de-casa/#tailscale-la-recomendada">Tailscale</a> o un certificado de Let's Encrypt.</li>
+    <li><strong>Usas la IP con un certificado hecho para un nombre.</strong> Si el certificado es para <code>notas.tudominio.es</code>, escribe ese nombre, no la IP.</li>
+    <li><strong>El certificado ha caducado.</strong> Renuévalo en el servidor (Caddy, Tailscale y Let's Encrypt lo hacen solos si están bien configurados).</li>
+    <li><strong>La fecha y la hora del dispositivo están mal.</strong> Un reloj desajustado hace que los certificados parezcan caducados. Activa la hora automática.</li>
+    </ul>
+    <h2 id="fuera-de-tu-red-la-direccion-debe-empezar-por-https">«Fuera de tu red, la dirección debe empezar por https://»</h2>
+    <p>Lo que ves: «Fuera de tu red, la dirección debe empezar por https://: con http:// la contraseña y tus notas viajarían sin proteger.».</p>
+    <p>Has escrito una dirección de internet (un dominio o una IP pública) con <code>http://</code>. Snotes no lo permite, para que tu contraseña y tus notas no viajen legibles por internet.</p>
+    <ul>
+    <li>Si el servidor está en tu casa, usa su IP de casa (<code>192.168.…</code>) o, para usarlo fuera, la dirección <code>https://…ts.net</code> de <a href="../fuera-de-casa/#tailscale-la-recomendada">Tailscale</a>.</li>
+    <li>Si el servidor está en internet, ponle HTTPS y escribe <code>https://</code>. Mira <a href="../fuera-de-casa/">Usar tu servidor fuera de casa</a>.</li>
+    </ul>
+    <h2 id="el-servidor-redirige-a-otra-direccion">«El servidor redirige a otra dirección»</h2>
+    <p>Lo que ves: un mensaje con «el servidor redirige a otra dirección», a veces con la dirección entre paréntesis, y «Escribe esa dirección en los ajustes si es la tuya.».</p>
+    <p>El servidor ha contestado «busca en otra dirección». Snotes no la sigue por su cuenta, para que tu contraseña no acabe en un sitio que no has elegido. Casi siempre es porque:</p>
+    <ul>
+    <li>falta la barra <code>/</code> final;</li>
+    <li>escribiste <code>http://</code> y el servidor quiere <code>https://</code>.</li>
+    </ul>
+    <p>Si la dirección entre paréntesis es la de tu servidor, escríbela tal cual en «Dirección».</p>
+    <h2 id="el-firewall-de-windows">El firewall de Windows</h2>
+    <p>Hay dos casos.</p>
+    <h3 id="snotes-en-windows-no-encuentra-el-servidor">Snotes en Windows no encuentra el servidor</h3>
+    <ol class="pasos">
+    <li>Comprueba que tu red está marcada como <strong>privada</strong>: «Configuración › Red e Internet», entra en tu conexión y, en el tipo de perfil de red, elige «Red privada».</li>
+    <li>Si Windows te preguntó alguna vez si Snotes podía comunicarse por la red y dijiste que no, permítelo: pulsa la tecla de Windows, escribe <code>Permitir una aplicación a través del Firewall de Windows</code>, abre esa opción, pulsa el botón para cambiar la configuración y marca Snotes en la columna de redes privadas.</li>
+    </ol>
+    <h3 id="el-servidor-corre-en-windows-y-nadie-lo-ve">El servidor corre en Windows y nadie lo ve</h3>
+    <ol class="pasos">
+    <li>Comprueba que la red de ese ordenador es <strong>privada</strong> (como arriba).</li>
+    <li>Abre los dos puertos del servidor, como se explica en <a href="../otro-equipo/#abrir-los-puertos-en-el-cortafuegos-de-windows">Abrir los puertos en el cortafuegos de Windows</a>.</li>
+    <li>Desde otro dispositivo, abre el navegador y entra en <code>http://IP-del-ordenador:8787/dav/</code>. Si te pide usuario y contraseña, el puerto está abierto. Tras escribirlos, verás «Es una carpeta.»: es lo normal, el servidor no está pensado para el navegador.</li>
+    </ol>
+    <p>Si tienes otro antivirus con cortafuegos propio, también tendrás que permitir los puertos <code>8787</code> (TCP) y <code>47820</code> (UDP) en él.</p>
+    <h2 id="el-iphone-no-encuentra-el-servidor">El iPhone no encuentra el servidor</h2>
+    <p>iPhone y iPad piden permiso antes de dejar a una app hablar con los aparatos de tu casa.</p>
+    <ol class="pasos">
+    <li>Abre «Ajustes» del iPhone.</li>
+    <li>Entra en «Privacidad y seguridad».</li>
+    <li>Entra en «Red local».</li>
+    <li>Activa Snotes.</li>
+    </ol>
+    <p>Si «Buscar» sigue sin encontrar nada en el iPhone, escribe la dirección a mano: la sincronización funciona igual.</p>
+    <h2 id="google-drive">Google Drive</h2>
+    <p>Con Google Drive no hay servidor ni contraseña en Snotes: Snotes entra en tu Drive con el permiso que le diste al iniciar sesión con Google. Casi todo se arregla volviendo a iniciar sesión. Tus notas siguen en tu dispositivo y en Drive mientras tanto.</p>
+    <h3 id="hay-que-volver-a-conectar-o-vuelve-a-iniciar-sesion-con-google-para-seguir-usando-drive">«Hay que volver a conectar» o «Vuelve a iniciar sesión con Google para seguir usando Drive.»</h3>
+    <p>Lo que ves: al pie de la barra lateral, «Hay que volver a conectar». En «Ajustes › Sincronización», el grupo «Estado» dice «Sincronización en pausa.» y debajo el motivo, por ejemplo «Vuelve a iniciar sesión con Google para seguir usando Drive.» o «Google ha cerrado la sesión de Snotes. Vuelve a conectar tu cuenta.».</p>
+    <p>Google ha dejado de aceptar el permiso de Snotes: por ejemplo, porque cambiaste la contraseña de tu cuenta de Google o quitaste el acceso de Snotes desde tu cuenta.</p>
+    <ol class="pasos">
+    <li>Entra en «Ajustes › Sincronización». Si pulsas «Hay que volver a conectar» en la barra lateral, Snotes te lleva ahí directamente.</li>
+    <li>Baja hasta el grupo «Google Drive», que ya está abierto. Si no lo ves, en «Conexiones», fila «Google Drive», pulsa «Editar».</li>
+    <li>En el grupo «Google Drive» verás «Hay que volver a iniciar sesión» y tu correo. Pulsa «Iniciar sesión con Google».</li>
+    <li>Elige la misma cuenta de antes. Si Google te enseña casillas con lo que pide Snotes, márcalas todas y pulsa el botón para seguir («Continuar» o «Permitir»).</li>
+    <li>Verás «Conectado como» seguido de tu correo, y Snotes vuelve a sincronizar solo.</li>
+    </ol>
+    <h3 id="google-no-le-dio-a-snotes-todos-los-permisos">«Google no le dio a Snotes todos los permisos…»</h3>
+    <p>Lo que ves: «Google no le dio a Snotes todos los permisos. Pulsa otra vez «Iniciar sesión con Google» y marca todas las casillas.».</p>
+    <p>Al iniciar sesión, Google te enseñó casillas con lo que pide Snotes y alguna se quedó sin marcar. Sin ellas, Snotes no puede guardar tus notas en Drive.</p>
+    <ol class="pasos">
+    <li>En «Ajustes › Sincronización», baja hasta el grupo «Google Drive». Si no está abierto, pulsa «Configurar» en la fila «Google Drive» de «Conexiones».</li>
+    <li>Pulsa otra vez «Iniciar sesión con Google».</li>
+    <li>Cuando Google te enseñe las casillas, márcalas todas y pulsa el botón para seguir («Continuar» o «Permitir»).</li>
+    </ol>
+    <p>Snotes solo puede ver y cambiar lo que crea él mismo en tu Drive, no el resto de tus archivos.</p>
+    <h3 id="google-drive-no-deja-entrar-a-snotes-vuelve-a-iniciar-sesion-con-google">«Google Drive no deja entrar a Snotes. Vuelve a iniciar sesión con Google.»</h3>
+    <p>Google ha rechazado el permiso de Snotes. Vuelve a iniciar sesión como en <a href="#hay-que-volver-a-conectar-o-vuelve-a-iniciar-sesion-con-google-para-seguir-usando-drive">el primer apartado</a>, marcando todas las casillas. Si sigue pasando:</p>
+    <ul>
+    <li><strong>Con una cuenta del trabajo o del centro de estudios</strong>, puede que quien la administra no deje usar apps como Snotes. Prueba con una cuenta personal.</li>
+    <li><strong>Con tu propio cliente de Google Cloud</strong> («Usar mi propio cliente de Google Cloud»), comprueba que la API de Drive está activada en tu proyecto.</li>
+    </ul>
+    <h3 id="sin-espacio-en-google-drive">Sin espacio en Google Drive</h3>
+    <p>Lo que ves: un mensaje que termina en «no queda espacio en el almacenamiento remoto.», por ejemplo «Subir a Google Drive: no queda espacio en el almacenamiento remoto.».</p>
+    <p>Tu almacenamiento de Google está lleno. Ese espacio lo comparten Drive, Gmail y Google Fotos, y la carpeta oculta de Snotes también cuenta, aunque no la veas.</p>
+    <ol class="pasos">
+    <li>Libera espacio: borra en Drive archivos que no necesites y vacía la papelera de Drive, que también ocupa.</li>
+    <li>Si guardas los respaldos en Drive, en Snotes entra en «Ajustes › Respaldos» y baja el número de «Conservar». Al hacer el siguiente respaldo, se borran los más antiguos.</li>
+    <li>Si no te basta, amplía tu almacenamiento de Google.</li>
+    <li>Pulsa «Sincronizar ahora».</li>
+    </ol>
+    <h3 id="google-no-concedio-acceso-permanente">«Google no concedió acceso permanente…»</h3>
+    <p>Lo que ves, al pulsar «Iniciar sesión con Google» (o «Conectar con Google», con tu propio cliente): «No se pudo conectar con Google. Google no concedió acceso permanente. Quita el permiso de Snotes en tu cuenta de Google y vuelve a conectar.».</p>
+    <p>Google recuerda un permiso antiguo de Snotes y no le ha dado uno nuevo. Hay que quitar el antiguo:</p>
+    <ol class="pasos">
+    <li>En el navegador, entra en <code>https://myaccount.google.com/permissions</code> con la misma cuenta de Google.</li>
+    <li>Busca Snotes en la lista y pulsa sobre él.</li>
+    <li>Quítale el acceso.</li>
+    <li>En Snotes, en «Ajustes › Sincronización › Conexiones», en la fila «Google Drive», pulsa «Configurar» (o «Editar») y después otra vez «Iniciar sesión con Google». Marca todas las casillas que te enseñe Google.</li>
+    </ol>
+    <h2 id="la-frase-de-cifrado">La frase de cifrado</h2>
+    <h3 id="este-espacio-esta-cifrado-escribe-la-frase-de-cifrado-para-continuar-o-falta-la-frase-de-cifrado">«Este espacio está cifrado. Escribe la frase de cifrado para continuar.» o «Falta la frase de cifrado.»</h3>
+    <p>El servidor ya tiene notas cifradas y este dispositivo todavía no tiene la frase.</p>
+    <ol class="pasos">
+    <li>En «Ajustes › Sincronización», baja hasta «Cifrado de extremo a extremo».</li>
+    <li>Escribe la frase en el campo de «Frase de cifrado», exactamente igual que en tus otros dispositivos.</li>
+    <li>Pulsa «Guardar». Verás «Frase guardada. Sincronizando…» y la sincronización sigue sola.</li>
+    </ol>
+    <h3 id="la-frase-de-cifrado-no-es-correcta-o-la-frase-de-cifrado-no-coincide">«La frase de cifrado no es correcta.» o «La frase de cifrado no coincide.»</h3>
+    <p>La frase guardada en este dispositivo no es la misma con la que se cifró el servidor.</p>
+    <ol class="pasos">
+    <li>Comprueba mayúsculas, tildes, espacios y signos. «Ventana azul» y «ventana azul» son frases distintas.</li>
+    <li>Ojo con el corrector del móvil, que puede cambiar palabras o añadir un espacio al final.</li>
+    <li>Escribe la frase correcta en el campo de «Frase de cifrado» (verás «Frase guardada en este dispositivo»; el campo dice «Escribe otra para cambiarla aquí.») y pulsa «Guardar».</li>
+    </ol>
+    <h3 id="he-perdido-la-frase">He perdido la frase</h3>
+    <p>Si la frase se ha perdido, <strong>lo cifrado en el servidor y en los respaldos cifrados no se puede recuperar.</strong> Nadie podrá descifrarlo, ni tú ni Secret Studios: Snotes no guarda la frase en ningún otro sitio.</p>
+    <p>Lo que sí tienes: las notas que hay en tus dispositivos, que no están cifradas dentro de ellos. Si al menos uno tiene todas tus notas al día, puedes empezar de cero con una frase nueva:</p>
+    <ol class="pasos">
+    <li>En ese dispositivo, haz un respaldo a mano para tenerlo todo a salvo: «Ajustes › Respaldos › Guardar un respaldo en…», sin cifrar o con una frase nueva que apuntes bien.</li>
+    <li>En todos tus dispositivos, en «Ajustes › Sincronización › Conexiones», pulsa «Olvidar datos de conexión». Esto borra las contraseñas y la frase guardadas en el dispositivo, no tus notas.</li>
+    <li><p>Vacía la carpeta de Snotes del servidor. En la Raspberry, por SSH:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl stop snotes</code></pre>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo rm -r /var/lib/snotes/Snotes</code></pre>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl start snotes</code></pre>
+    <p>Esto borra también los respaldos que guardabas en el servidor (que, sin la frase, tampoco podías abrir).</p></li>
+    <li>Si también sincronizabas con Google Drive, borra su carpeta oculta: en un ordenador, en drive.google.com, rueda dentada › Configuración › Gestionar aplicaciones › Snotes › Opciones › la opción de eliminar los datos ocultos de la aplicación. La carpeta «Snotes · Respaldos» no se borra así: si sus respaldos estaban cifrados con la frase perdida, tampoco se pueden abrir y puedes borrarlos a mano.</li>
+    <li>En el dispositivo con todas las notas, vuelve a conectar el servidor (y Google Drive, si lo usabas) y escribe una <strong>frase nueva</strong>, como la primera vez (<a href="../raspberry-pi/#9-conectar-snotes">Conectar Snotes</a>). Sincroniza.</li>
+    <li>Después, conecta los demás dispositivos con la frase nueva.</li>
+    </ol>
+    <p>Esta vez, apunta la frase en papel o en un gestor de contraseñas. Usa una frase larga: una corta se puede adivinar.</p>
+    <h2 id="hay-datos-sin-cifrar-en-un-espacio-cifrado">«Hay datos sin cifrar en un espacio cifrado»</h2>
+    <p>Lo que ves: «Hay datos sin cifrar en un espacio cifrado. No se ha cambiado nada en este dispositivo; puede que alguien haya manipulado el destino.».</p>
+    <p>Tu servidor está cifrado, pero el índice de tus notas que hay en él aparece sin cifrar. Eso no debería pasar nunca, así que Snotes se para por precaución. <strong>Tus notas de este dispositivo están intactas.</strong></p>
+    <p>Causas posibles, de la más a la menos probable:</p>
+    <ul>
+    <li><strong>Has devuelto una copia antigua de la carpeta del servidor</strong>, o has movido o copiado archivos a mano dentro de la carpeta <code>Snotes</code>.</li>
+    <li><strong>Otro dispositivo con una versión antigua de Snotes</strong>, o sin el cifrado configurado, escribió en el servidor.</li>
+    <li><strong>Alguien ha tocado tu servidor.</strong></li>
+    </ul>
+    <p>Qué hacer:</p>
+    <ol class="pasos">
+    <li>No borres nada todavía.</li>
+    <li>Comprueba que todos tus dispositivos tienen Snotes actualizado y la frase guardada.</li>
+    <li>Si has restaurado o tocado archivos del servidor a mano, eso lo explica. Si no lo has hecho y no te lo explicas, cambia la contraseña del servidor (<a href="../raspberry-pi/#usuario-y-contrasena-del-servidor">cómo</a>) por si alguien la conocía.</li>
+    <li>Para volver a empezar limpio: elige el dispositivo que tenga todas tus notas al día y sigue los pasos de <a href="#he-perdido-la-frase">He perdido la frase</a>, pero usando tu frase de siempre (o una nueva, si sospechas que alguien la conocía).</li>
+    </ol>
+    <h2 id="otros-avisos-del-cifrado">Otros avisos del cifrado</h2>
+    <p><strong>«1 elemento del destino no estaba cifrado o no era válido y no se ha tenido en cuenta.»</strong> (o «N elementos…») Normalmente pasa cuando activas el cifrado y otro dispositivo, que aún no tenía la frase, subió algo sin cifrar en ese momento. El resto se ha sincronizado bien. Escribe la frase en ese otro dispositivo y sincroniza: cuando esa nota vuelva a cambiar, se subirá cifrada.</p>
+    <p><strong>«El destino ya no está cifrado como antes. No se ha subido nada.»</strong> Snotes recuerda que el servidor estaba cifrado y ahora lo encuentra sin cifrar o vacío. Si lo vaciaste tú (por ejemplo, borraste la carpeta para empezar de cero), usa «Olvidar datos de conexión» en «Sincronización › Conexiones» y vuelve a conectarlo. Si no lo vaciaste tú, puede que alguien lo haya manipulado: cambia la contraseña del servidor.</p>
+    <p><strong>«Otro dispositivo acaba de cambiar la configuración del destino…»</strong> Dos dispositivos activaron el cifrado a la vez. No pasa nada: vuelve a pulsar «Sincronizar ahora».</p>
+    <p><strong>«Falta la configuración de Snotes en el remoto, pero hay datos.»</strong> La carpeta del servidor está a medias (por ejemplo, porque se copió incompleta). Snotes no toca nada. Prueba más tarde; si sigue, revisa si has movido archivos en el servidor.</p>
+    <h2 id="el-disco-esta-lleno">El disco está lleno</h2>
+    <h3 id="en-el-servidor-snotes">En el servidor Snotes</h3>
+    <p>Lo que ves: «…no queda espacio en el almacenamiento remoto.». Con una versión del servidor anterior a esta guía aparecía como «…respuesta inesperada del servidor (400).» al guardar, o como «Sin conexión con el servidor.» al subir archivos grandes: si es tu caso, <a href="../raspberry-pi/#actualizar-el-servidor">actualiza el servidor</a> cuando hayas liberado espacio.</p>
+    <ol class="pasos">
+    <li><p>Comprueba el espacio libre en la Raspberry:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>df -h /var/lib/snotes</code></pre>
+    <p>Si la columna <code>Use%</code> está cerca del 100 %, el disco está lleno.</p></li>
+    <li><p>Mira qué ocupa más:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo du -sh /var/lib/snotes/Snotes /var/lib/snotes/Snotes/backups</code></pre></li>
+    <li>Si son los respaldos, en Snotes entra en «Ajustes › Respaldos» y baja el número de «Conservar». Después pulsa «Hacer un respaldo»: al hacer uno nuevo, se borran los más antiguos.</li>
+    <li>Si son tus notas y adjuntos, necesitas más espacio: una tarjeta más grande o un SSD (mira <a href="../raspberry-pi/#tarjeta-sd-frente-a-ssd">Tarjeta SD frente a SSD</a>).</li>
+    </ol>
+    <p>No borres archivos a mano dentro de <code>/var/lib/snotes/Snotes</code>: Snotes podría interpretarlo como notas borradas.</p>
+    <h3 id="en-nextcloud-o-en-un-nas">En Nextcloud o en un NAS</h3>
+    <p>Lo que ves: «…no queda espacio en el almacenamiento remoto.». Tu cuota está llena. Libera espacio, vacía la papelera del servicio (Nextcloud la cuenta en tu cuota) o amplía tu plan.</p>
+    <h3 id="en-google-drive">En Google Drive</h3>
+    <p>Mira <a href="#sin-espacio-en-google-drive">Sin espacio en Google Drive</a>.</p>
+    <h3 id="en-tu-dispositivo">En tu dispositivo</h3>
+    <p>Lo que ves: «No queda espacio en el disco.». El que está lleno es tu móvil u ordenador, no el servidor. Libera espacio en el dispositivo y vuelve a sincronizar.</p>
+    <h2 id="el-servidor-no-se-descarga">El servidor no se descarga</h2>
+    <p>Lo que ves: al pegar la orden que descarga el servidor, una línea que empieza por <code>curl:</code>, por ejemplo <code>curl: (22)</code>, y al volver a pegarla sale otra vez.</p>
+    <ol class="pasos">
+    <li><p><strong>Comprueba que el equipo tiene internet.</strong> En la Raspberry (o en el equipo donde descargas), escribe:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>ping -c 3 github.com</code></pre>
+    <p>En Windows, la orden es <code>ping -n 3 github.com</code>. Si hay internet, verás tres líneas con <code>bytes from</code> y un tiempo en <code>ms</code>. Si ves <code>Temporary failure in name resolution</code>, <code>unknown host</code> o <code>100% packet loss</code>, el equipo no tiene internet: revisa el cable o el wifi, reinicia el router y vuelve a probar. Para reiniciar la Raspberry, escribe <code>sudo reboot</code> y vuelve a entrar por SSH al cabo de un par de minutos.</p></li>
+    <li><p><strong>Comprueba la fecha y la hora del equipo.</strong> Escribe:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>date</code></pre>
+    <p>Debe salir la fecha y la hora de hoy. Si están mal, las conexiones seguras fallan. La Raspberry pone la hora sola en cuanto tiene internet: espera unos minutos o reiníciala con <code>sudo reboot</code> y vuelve a mirar.</p></li>
+    <li><strong>Vuelve a probar más tarde.</strong> A veces GitHub, la web donde se publica el servidor, falla un rato. Espera media hora y vuelve a pegar la orden.</li>
+    <li><strong>Si sigue sin descargarse</strong>, escribe a <code>mrsecret_official@protonmail.com</code> y copia en el correo la línea que empieza por <code>curl:</code>. No pongas en el correo ninguna contraseña.</li>
+    </ol>
+    <h2 id="el-servidor-no-arranca">El servidor no arranca</h2>
+    <p>Mira el registro (siguiente apartado) y busca uno de estos mensajes:</p>
+    <ul>
+    <li><strong>«Error: falta la contraseña. Define SNOTES_PASSWORD o usa --password.»</strong> El servidor no tiene contraseña. En la Raspberry, revisa que <code>/etc/snotes/server.env</code> tiene la línea <code>SNOTES_PASSWORD=…</code>. Si arrancas el servidor a mano, define la contraseña antes, como explica <a href="../otro-equipo/">otro equipo</a>.</li>
+    <li><strong>«Error: la contraseña es demasiado corta. Usa al menos 12 caracteres…».</strong> Desde la versión 1.2.2, el servidor no arranca con una contraseña de menos de 12 caracteres. Pon una más larga donde la tengas guardada y escríbela también en Snotes en todos tus dispositivos. En la Raspberry o en Linux, en <code>/etc/snotes/server.env</code>, como explica <a href="../raspberry-pi/#usuario-y-contrasena-del-servidor">Usuario y contraseña del servidor</a>; con Docker, en <code>snotes.env</code>; en Windows, en <code>arrancar.cmd</code>; en macOS, en el archivo de arranque <code>.plist</code>.</li>
+    <li><strong>«Address already in use»</strong> (en Windows, un mensaje que dice que solo se permite un uso de cada dirección de socket). Otro programa ya usa el puerto <code>8787</code>, o el servidor ya estaba arrancado en otra ventana. Cierra la otra copia, o cambia <code>SNOTES_PORT</code> en <code>/etc/snotes/server.env</code> (y usa ese puerto en la dirección de Snotes).</li>
+    <li><strong>«Error: --cert y --key van juntos.»</strong> Si usas certificado propio, hay que indicar los dos archivos.</li>
+    <li><p><strong><code>Permission denied</code></strong>. El servidor no puede escribir en la carpeta de datos. En la Raspberry:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo chown -R snotes:snotes /var/lib/snotes</code></pre>
+    <p>Después, <code>sudo systemctl restart snotes</code>.</p></li>
+    </ul>
+    <p>Si la Raspberry no arranca en absoluto (no responde a SSH tras varios minutos, la luz verde no parpadea), la tarjeta puede estar dañada, sobre todo tras un corte de luz. Graba una tarjeta nueva, vuelve a instalar el servidor y, si tenías una copia de la carpeta de datos, devuélvela (<a href="../raspberry-pi/#copias-del-disco">Copias del disco</a>). Si no tenías copia, no pasa nada grave: tus notas siguen en tus dispositivos y se volverán a subir al conectarlos.</p>
+    <p>Si al entrar por SSH ves <code>REMOTE HOST IDENTIFICATION HAS CHANGED</code>, es porque la tarjeta es nueva. Escribe <code>ssh-keygen -R snotes.local</code>, pulsa Intro y vuelve a entrar.</p>
+    <h2 id="los-respaldos-no-se-hacen">Los respaldos no se hacen</h2>
+    <ul>
+    <li><strong>«Configura el servidor en Sincronización › Conexiones. No cambia dónde se sincroniza.»</strong> Has elegido el servidor como destino de los respaldos, pero no tiene datos guardados. Configúralo en «Ajustes › Sincronización › Conexiones».</li>
+    <li><strong>«Para cifrar los respaldos hace falta una frase de cifrado.»</strong> Guarda tu frase en «Ajustes › Sincronización › Cifrado de extremo a extremo».</li>
+    <li><strong>«No se pudo hacer el respaldo.»</strong> seguido del motivo: el motivo es el mismo que en la sincronización. Busca ese texto en esta página.</li>
+    </ul>
+    <h2 id="como-ver-el-registro-del-servidor">Cómo ver el registro del servidor</h2>
+    <p>El registro es la lista de lo que hace el servidor. Sirve para saber qué falla.</p>
+    <p><strong>Raspberry Pi o Linux</strong> (con el instalador):</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo journalctl -u snotes -n 50 --no-pager</code></pre>
+    <p>Muestra las últimas 50 líneas. Para verlo en directo mientras sincronizas desde el móvil:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo journalctl -u snotes -f</code></pre>
+    <p>Pulsa Ctrl y C para salir.</p>
+    <p><strong>Windows</strong> (con la tarea programada):</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>Get-Content $HOME\SnotesServer\registro.txt -Tail 50</code></pre>
+    <p><strong>macOS</strong> (con el arranque automático):</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>tail -n 50 ~/SnotesServer/registro.txt</code></pre>
+    <p><strong>Docker</strong>:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>docker logs --tail 50 snotes</code></pre>
+    <p>Qué buscar: cada vez que un dispositivo se conecta aparece una línea con su IP y lo que pide, y un número de tres cifras. <code>401</code> es contraseña incorrecta; <code>404</code>, una dirección que no existe (suele faltar <code>/dav/</code>); <code>403</code>, una ruta no permitida; <code>429</code>, <a href="#demasiados-intentos">demasiados intentos</a>; <code>507</code>, el disco está lleno; <code>200</code>, <code>201</code>, <code>204</code> y <code>207</code> son respuestas correctas. Si al sincronizar no aparece ninguna línea nueva, la petición no está llegando al servidor: el problema está en la red (dirección, wifi, cortafuegos).</p>
+    <p>El registro nunca guarda títulos, contenido de notas ni contraseñas.</p>
+    <p class="nota"><a href="../">Ver todas las guías</a></p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes en GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret en GitHub</a></p>
+      <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
+    </div>
+  </footer>
+</body>
+</html>

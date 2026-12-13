@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>El Secretario · Guías de Snotes</title>
+  <meta name="description" content="El Secretario es el sistema inteligente y ligero de Snotes: reconoce recetas, recibos, pasos y listas, te sugiere cómo ordenar tus notas y aprende de ti, todo en tu dispositivo.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/guias/secretario/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icono-512.png">
+  <link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../../"><picture><source srcset="../../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="../../">Inicio</a></li>
+          <li><a href="../../guias/" aria-current="true">Guías</a></li>
+          <li><a href="../../privacidad/">Privacidad</a></li>
+          <li><a href="../../legal/">Aviso legal</a></li>
+          <li><a href="../../en/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <p class="miga"><a href="../">Guías</a></p>
+    <h1>El Secretario</h1>
+    <p class="entradilla">El Secretario es el sistema inteligente y ligero de Snotes. Lee tus notas en tu dispositivo, reconoce qué es cada una y te propone cómo ordenarla. Funciona sin conectarse a nada: no envía tus notas a ningún sitio y no descarga nada.</p>
+    <section class="tarjeta destacada antes" aria-labelledby="antes-de-empezar">
+    <h2 class="etiqueta" id="antes-de-empezar">Antes de empezar</h2>
+    <dl class="ficha">
+    <dt>Lo que consigues</dt><dd>Saber qué hace el Secretario, cómo aceptar o descartar lo que te propone, cómo enseñarle, cómo ver y olvidar lo que ha aprendido, y cómo apagar lo que no quieras.</dd>
+    <dt>Lo que necesitas</dt><dd>Snotes, en Windows o en Android. No hay que instalar ni configurar nada: viene activado.</dd>
+    <dt>Tiempo</dt><dd>Unos 10 minutos de lectura.</dd>
+    </dl>
+    </section>
+    <h2 id="que-hace-en-pocas-palabras">Qué hace, en pocas palabras</h2>
+    <ul>
+    <li><strong>Reconoce el tipo de nota.</strong> Al escribir una receta, un recibo, unos pasos o una lista, la nota cambia de tipo y, según el tipo, muestra una tarjeta con lo que ha entendido.</li>
+    <li><strong>Te propone cómo ordenarla.</strong> Al pie de cada nota: en qué carpeta guardarla, qué etiqueta añadir, si ya la tienes repetida, qué título ponerle o cómo convertir una lista en tareas.</li>
+    <li><strong>Te deja a mano los datos útiles.</strong> Fechas con su motivo, teléfonos, correos, enlaces, IBAN, números de pedido, códigos, claves Wi-Fi e importes.</li>
+    <li><strong>Aprende de tus correcciones.</strong> Cuando cambias el tipo de una nota o la mueves a una carpeta, lo recuerda para sugerir mejor la próxima vez.</li>
+    </ul>
+    <p>Salvo el tipo de la nota, que cambia solo y que tú puedes cambiar cuando quieras, nada se mueve ni se cambia sin que lo aceptes.</p>
+    <h2 id="los-tipos-que-reconoce">Los tipos que reconoce</h2>
+    <div class="tabla">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Tipo</th>
+    <th scope="col">Cuándo lo reconoce</th>
+    <th scope="col">Qué ves</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th scope="row">Receta</th>
+    <td data-etiqueta="Cuándo lo reconoce">Ingredientes con cantidades, pasos de cocina, raciones o tiempos.</td>
+    <td data-etiqueta="Qué ves">Una tarjeta con las raciones (con botones para más o menos), el tiempo, «INGREDIENTES» con casillas para marcar, «Copiar lista de la compra», «PASOS» y «Modo cocina».</td>
+    </tr>
+    <tr>
+    <th scope="row">Recibo</th>
+    <td data-etiqueta="Cuándo lo reconoce">Un ticket o una factura: el comercio, los importes y un total. También en el texto leído de una foto o de un PDF escaneado.</td>
+    <td data-etiqueta="Qué ves">Una tarjeta con el comercio, la fecha, el «TOTAL» y el IVA incluido, si aparece. Con «Corregir» arreglas el total si no es el bueno.</td>
+    </tr>
+    <tr>
+    <th scope="row">Instrucciones</th>
+    <td data-etiqueta="Cuándo lo reconoce">Pasos numerados («1.», «Paso 2») o frases que empiezan por un verbo de montaje, como «Atornilla» o «Conecta».</td>
+    <td data-etiqueta="Qué ves">Una tarjeta con los primeros pasos y «Modo paso a paso», que enseña un paso cada vez con letra grande.</td>
+    </tr>
+    <tr>
+    <th scope="row">Lista</th>
+    <td data-etiqueta="Cuándo lo reconoce">Casi todas las líneas son cosas sueltas y cortas, sin frases ni pasos.</td>
+    <td data-etiqueta="Qué ves">La nota pasa a «Listas». Si es una lista de la compra y la traes a Snotes desde otra app o desde un archivo, se llama «Lista de la compra».</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Los archivos que guardas tienen además su propio tipo: «PDF», «Documento», «Hoja de cálculo», «Presentación», «Imagen», «Nota de voz», «Vídeo» o «Archivo». Si un PDF o una foto tienen el texto de un recibo o de una receta, el Secretario los reconoce por su texto.</p>
+    <p>Cada tipo tiene su apartado en la barra lateral («Recetas», «Recibos», «Instrucciones», «Listas»…). En el móvil está en el panel «Colecciones».</p>
+    <p>Cuando una versión nueva de Snotes trae reglas mejores, el Secretario vuelve a mirar una vez las notas que ya tenías, poco después de abrir la app y sin cambiar su fecha. Las notas a las que pusiste el tipo a mano se quedan como están.</p>
+    <p>Por ejemplo, una nota como esta suele reconocerse como receta:</p>
+    <pre tabindex="0"><code>Lentejas de la abuela
+Para 4 personas
+300 g de lentejas
+1 cebolla
+2 zanahorias
+1. Pica la cebolla y las zanahorias.
+2. Sofríe 10 minutos.
+3. Añade las lentejas y cuece 40 minutos.</code></pre>
+    <h3 id="si-se-equivoca-de-tipo">Si se equivoca de tipo</h3>
+    <ol class="pasos">
+    <li>Abre la nota.</li>
+    <li>Arriba, pulsa el botón con el tipo de la nota (por ejemplo, «Nota» o «Receta»). Al pasar el ratón por encima dice «Cambiar tipo».</li>
+    <li>Elige el tipo correcto en el menú.</li>
+    </ol>
+    <p>Si eliges un tipo a mano, se respeta: el Secretario no lo vuelve a cambiar. Y lo aprende, como se explica más abajo.</p>
+    <h2 id="las-sugerencias-del-pie-de-la-nota">Las sugerencias del pie de la nota</h2>
+    <p>Al final de cada nota, debajo del texto y separadas por una línea, aparecen las sugerencias del Secretario. Sale una cada vez, la más útil, con su botón a la derecha.</p>
+    <div class="tabla">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Lo que ves</th>
+    <th scope="col">Botón</th>
+    <th scope="col">Cuándo sale</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th scope="row">«Guardar en «Recetas»»</th>
+    <td data-etiqueta="Botón">«Aceptar»</td>
+    <td data-etiqueta="Cuándo sale">Guardas notas parecidas en esa carpeta. Aquí solo propone carpetas que ya tienes.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Añadir #viaje»</th>
+    <td data-etiqueta="Botón">«Aceptar»</td>
+    <td data-etiqueta="Cuándo sale">Notas parecidas llevan esa etiqueta. Solo propone etiquetas que ya usas.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Ya tienes esto en «…»»</th>
+    <td data-etiqueta="Botón">«Abrir»</td>
+    <td data-etiqueta="Cuándo sale">Otra nota tiene el mismo archivo o el mismo texto.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Poner de título «…»»</th>
+    <td data-etiqueta="Botón">«Aplicar»</td>
+    <td data-etiqueta="Cuándo sale">La nota no tiene título. Lo saca de su primera línea o de su primer encabezado.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Convertir en lista de tareas (5)»</th>
+    <td data-etiqueta="Botón">«Convertir»</td>
+    <td data-etiqueta="Cuándo sale">Tres o más líneas con viñetas, o líneas cortas en una nota cuyo título habla de la compra, una lista, tareas, pendientes, la maleta o recados. Cada línea pasa a ser una tarea con su casilla.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Mover las 3 tareas hechas al final»</th>
+    <td data-etiqueta="Botón">«Ordenar»</td>
+    <td data-etiqueta="Cuándo sale">La nota tiene tareas marcadas entre otras sin marcar. Cada tarea se mueve con lo que lleva debajo, sus subtareas incluidas.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Todas las tareas hechas (4/4)»</th>
+    <td data-etiqueta="Botón">«Archivar»</td>
+    <td data-etiqueta="Cuándo sale">Has marcado todas las tareas de la nota.</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Debajo de la sugerencia también puedes ver:</p>
+    <ul>
+    <li>cuántas tareas llevas hechas, por ejemplo «2 de 5 tareas hechas», cuando la nota tiene al menos dos;</li>
+    <li>«Relacionadas»: notas que se le parecen. Púlsalo para ver la lista y pulsa una para abrirla;</li>
+    <li>«Datos útiles»: lo que se explica en el apartado siguiente.</li>
+    </ul>
+    <h3 id="aceptar-o-descartar-una-sugerencia">Aceptar o descartar una sugerencia</h3>
+    <ol class="pasos">
+    <li>Para aceptarla, pulsa su botón («Aceptar», «Aplicar», «Convertir»…). Verás un aviso abajo, por ejemplo «Guardada en «Recetas»», con el botón «Deshacer» por si te has equivocado.</li>
+    <li>Para descartarla, pulsa la «x» de su derecha («Descartar»). Verás «Sugerencia descartada», también con «Deshacer». Lo que descartas no vuelve a proponerse en esa nota.</li>
+    <li>Si quieres que vuelvan a salir las que descartaste, entra en «Ajustes › General» y, en «Sugerencias descartadas», pulsa «Volver a mostrarlas».</li>
+    </ol>
+    <h3 id="ordenar-varias-notas-a-la-vez">Ordenar varias notas a la vez</h3>
+    <p>Si tienes carpetas o muchas notas sueltas de un mismo tipo (recetas, listas, recibos o instrucciones):</p>
+    <ol class="pasos">
+    <li>Abre «Todas las notas».</li>
+    <li>Arriba de la lista, en «Todas las notas», pulsa el icono de la bandeja. Al dejar el puntero encima (o mantenerlo pulsado en el móvil) dice «Guardar en carpetas».</li>
+    <li>Se abre una ventana. Arriba dice «Según dónde guardas notas parecidas y lo que es cada una. Nada se mueve hasta que lo aceptas.».</li>
+    <li>Si tienes 4 o más notas sueltas de un tipo, la primera fila te propone su carpeta, por ejemplo «Crear «Recetas»» con «78 notas sin carpeta que son recetas». Si ya tienes una carpeta que se llama así, dice «Guardar en «Recetas»». Pulsa la marca de la derecha para hacerlo con todas de una vez.</li>
+    <li>Debajo están las notas que se parecen a las de alguna de tus carpetas, con la carpeta que propone para cada una. Acepta las que quieras, una a una, o todas con «Aceptar las» seguido del número.</li>
+    </ol>
+    <p>Todo se puede deshacer con «Deshacer» en el aviso que sale abajo. Si deshaces una carpeta recién creada, se borra también la carpeta, porque se ha quedado vacía.</p>
+    <p>Si no hay nada que proponer, verás «Nada que ordenar».</p>
+    <h2 id="los-datos-utiles">Los datos útiles</h2>
+    <p>En «Datos útiles», al pie de la nota, el Secretario reúne lo que conviene tener a mano. Púlsalo para abrir la lista.</p>
+    <div class="tabla">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Dato</th>
+    <th scope="col">Cuándo sale</th>
+    <th scope="col">Al pulsarlo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th scope="row">Fecha</th>
+    <td data-etiqueta="Cuándo sale">Una fecha futura con su motivo en la misma línea o justo encima: «cita», «reunión», «vuelo», «vence», «cumpleaños», «examen», «reserva» y otros.</td>
+    <td data-etiqueta="Al pulsarlo">Se copia.</td>
+    </tr>
+    <tr>
+    <th scope="row">Teléfono</th>
+    <td data-etiqueta="Cuándo sale">Un número de teléfono.</td>
+    <td data-etiqueta="Al pulsarlo">«Llamar».</td>
+    </tr>
+    <tr>
+    <th scope="row">Correo</th>
+    <td data-etiqueta="Cuándo sale">Una dirección de correo.</td>
+    <td data-etiqueta="Al pulsarlo">«Escribir un correo».</td>
+    </tr>
+    <tr>
+    <th scope="row">Enlace</th>
+    <td data-etiqueta="Cuándo sale">Una dirección web.</td>
+    <td data-etiqueta="Al pulsarlo">«Abrir en el navegador».</td>
+    </tr>
+    <tr>
+    <th scope="row">IBAN</th>
+    <td data-etiqueta="Cuándo sale">Un número de cuenta IBAN válido.</td>
+    <td data-etiqueta="Al pulsarlo">Se copia.</td>
+    </tr>
+    <tr>
+    <th scope="row">Pedido, seguimiento, localizador</th>
+    <td data-etiqueta="Cuándo sale">Un número detrás de palabras como «Pedido», «Seguimiento» o «Localizador».</td>
+    <td data-etiqueta="Al pulsarlo">Se copia.</td>
+    </tr>
+    <tr>
+    <th scope="row">Código, PIN, clave Wi-Fi, contraseña</th>
+    <td data-etiqueta="Cuándo sale">Un código o una clave escritos con dos puntos, por ejemplo «Clave wifi: Casa-2027».</td>
+    <td data-etiqueta="Al pulsarlo">Se copia.</td>
+    </tr>
+    <tr>
+    <th scope="row">Importe</th>
+    <td data-etiqueta="Cuándo sale">Una cantidad de dinero.</td>
+    <td data-etiqueta="Al pulsarlo">Se copia.</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Con las fechas, el Secretario entiende «hoy», «mañana», «pasado mañana», «en 3 días», «este viernes» o «el próximo lunes», además de fechas como «14/03/2027» o «14 de marzo», y horas como «a las 10:30» o «a las 5 de la tarde». «Mañana» cuenta desde el día en que escribiste la nota, no desde hoy. Las fechas que ya han pasado no se muestran, y las próximas llevan al lado «hoy», «mañana» o «en 5 días».</p>
+    <p>Por ejemplo, con esta nota:</p>
+    <pre tabindex="0"><code>Cita con la dentista el próximo lunes a las 10:30
+Clave wifi: Casa-2027</code></pre>
+    <p>en «Datos útiles» verías la cita, con su fecha y su hora, y la clave Wi-Fi, lista para copiar.</p>
+    <p>Nada se abre ni se llama solo: los enlaces, correos y teléfonos se abren únicamente cuando los pulsas. Con una pulsación larga (o con el botón derecho del ratón) copias cualquier dato.</p>
+    <h2 id="las-etiquetas-escritas-con-">Las etiquetas escritas con #</h2>
+    <p>Cuando traes a Snotes un archivo o una carpeta de notas en Markdown, las palabras con almohadilla del texto, como <code>#viaje</code> o <code>#casa</code>, pasan a ser etiquetas de la nota.</p>
+    <p>El Secretario no confunde el código con etiquetas. No cuentan como etiqueta:</p>
+    <ul>
+    <li>las órdenes de programación al principio de una línea, como <code>#include</code>, <code>#define</code> o <code>#endif</code>;</li>
+    <li>los colores y los números, como <code>#fff</code> o <code>#3</code>;</li>
+    <li>lo que va dentro de un bloque de código o entre comillas invertidas;</li>
+    <li>la parte final de un enlace (<code>https://web#apartado</code>);</li>
+    <li>nada de una nota que es casi toda código.</li>
+    </ul>
+    <h3 id="etiquetas-parecidas">Etiquetas parecidas</h3>
+    <p>Si escribes una etiqueta nueva que se parece a una que ya tienes, el Secretario te pregunta si quieres usar la de siempre. Así las notas no se reparten entre dos etiquetas casi iguales.</p>
+    <ol class="pasos">
+    <li>En una nota, pulsa «Añadir etiqueta» (o «Editar», si ya tiene alguna) y escribe la etiqueta, por ejemplo <code>receta</code>.</li>
+    <li>Si ya tienes <code>#recetas</code>, verás «¿Usar #recetas?» y cuántas notas la llevan.</li>
+    <li>Pulsa «Usar #recetas» para añadir la que ya existe, o «Crear #receta» si de verdad quieres una nueva.</li>
+    </ol>
+    <p>Cuenta como parecida la que solo cambia en mayúsculas, tildes, espacios o guiones (<code>café</code> y <code>cafe</code>, <code>semana-santa</code> y <code>semanasanta</code>), el singular y el plural (<code>viaje</code> y <code>viajes</code>) y una errata en una palabra larga (<code>recteas</code>). Las palabras cortas no se comparan por erratas: <code>casa</code> y <code>cosa</code> son distintas.</p>
+    <h2 id="como-aprende-de-ti">Cómo aprende de ti</h2>
+    <p>Cada vez que corriges algo, el Secretario guarda un ejemplo: cuando cambias el tipo de una nota, la mueves a una carpeta, le pones o le quitas una etiqueta, o aceptas o descartas una sugerencia. De cada ejemplo guarda las palabras clave de la nota (como mucho 40), el tipo de sus archivos adjuntos y la app de la que vino.</p>
+    <p>Con esos ejemplos afina sus sugerencias de carpeta, de etiquetas y de tipo. Necesita al menos dos ejemplos parecidos antes de proponer nada, y lo aprendido pesa poco: no pisa las reglas claras. Por ejemplo, un recibo con su total sigue siendo un recibo.</p>
+    <h3 id="ensenale-con-tus-correcciones">Enséñale con tus correcciones</h3>
+    <ol class="pasos">
+    <li>Abre una nota que el Secretario haya entendido mal.</li>
+    <li>Si el tipo no es el bueno, pulsa el botón del tipo, arriba de la nota, y elige el correcto.</li>
+    <li>Si quieres que esté en una carpeta, pulsa el botón de la carpeta, al lado del tipo, y elígela. Verás «Movida a» y el nombre de la carpeta, con «Deshacer».</li>
+    <li>Si una sugerencia no te sirve, descártala con su «x»: también cuenta, en contra.</li>
+    <li>Haz lo mismo con otras notas parecidas. A partir de dos ejemplos, el Secretario empieza a proponerlo solo.</li>
+    </ol>
+    <h2 id="ver-y-olvidar-lo-que-ha-aprendido">Ver y olvidar lo que ha aprendido</h2>
+    <ol class="pasos">
+    <li>Entra en «Ajustes › General». En el ordenador, Ajustes está en el engranaje de la barra lateral (o con Ctrl y la tecla coma); en el móvil, en la barra de abajo.</li>
+    <li>Baja hasta el grupo «Secretario». En la fila «Lo que ha aprendido» verás cuánto lleva aprendido, por ejemplo «12 cosas», o «Nada todavía».</li>
+    <li>Pulsa «Ver». Se abre «Lo que ha aprendido el secretario», con una línea por cada cosa, por ejemplo «Las notas con «factura» van a «Recibos»» y, debajo, «Lo has hecho 3 veces · última, hace una semana».</li>
+    <li>Para olvidar una sola cosa, pulsa la «x» de su línea. Verás el aviso «Olvidado».</li>
+    <li>Para olvidarlo todo, pulsa «Olvidar todo» y confírmalo. El Secretario «volverá a sugerir solo con sus reglas».</li>
+    </ol>
+    <h2 id="apagar-lo-que-no-quieras">Apagar lo que no quieras</h2>
+    <p>Todo está en «Ajustes › General»:</p>
+    <div class="tabla">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Ajuste</th>
+    <th scope="col">Dónde</th>
+    <th scope="col">Qué pasa si lo apagas</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th scope="row">«Reconocer el tipo de nota»</th>
+    <td data-etiqueta="Dónde">Grupo «Escritura y lectura»</td>
+    <td data-etiqueta="Qué pasa si lo apagas">Las notas no cambian de tipo solas. Tú puedes seguir eligiéndolo a mano.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Sugerencias para ordenar»</th>
+    <td data-etiqueta="Dónde">Grupo «Escritura y lectura»</td>
+    <td data-etiqueta="Qué pasa si lo apagas">No sale nada al pie de las notas ni el icono «Guardar en carpetas», y no se calcula nada.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Aprender de mis cambios»</th>
+    <td data-etiqueta="Dónde">Grupo «Secretario»</td>
+    <td data-etiqueta="Qué pasa si lo apagas">No aprende de tus cambios ni usa lo aprendido.</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Puedes volver a encenderlos cuando quieras.</p>
+    <h2 id="privacidad">Privacidad</h2>
+    <ul>
+    <li><strong>Todo ocurre en tu dispositivo.</strong> El Secretario funciona con reglas fijas y con lo que aprende de tus correcciones, guardado en tu dispositivo. No usa internet, no descarga nada y no hay servidores de por medio.</li>
+    <li><strong>Lo que aprende se queda aquí.</strong> Se guarda en la base de datos de Snotes de este dispositivo: no se sincroniza ni va en los respaldos. Si borras una nota para siempre, se borra también lo que aprendió de ella (salvo en la copia de seguridad que Snotes hace antes de actualizarse).</li>
+    <li><strong>Lo que descartas, también.</strong> Las sugerencias descartadas se guardan en este dispositivo y no se sincronizan.</li>
+    <li><strong>Nada se abre solo.</strong> Los enlaces, correos y teléfonos de «Datos útiles» solo se abren si los pulsas.</li>
+    </ul>
+    <p>El Secretario no tiene nada que ver con la <a href="../agentes/">conexión con agentes</a>, que sirve para otra cosa: que un programa externo de tu ordenador lea tus notas, solo si tú lo activas. El Secretario no la necesita.</p>
+    <h2 id="si-algo-falla">Si algo falla</h2>
+    <ul>
+    <li><strong>Una nota tiene un tipo que no es</strong>: cámbialo a mano con el botón del tipo, arriba de la nota. Se respeta y el Secretario lo aprende.</li>
+    <li><strong>No veo ninguna sugerencia</strong>: comprueba que «Sugerencias para ordenar» está encendido en «Ajustes › General». Al pie de la nota solo propone carpetas y etiquetas que ya tienes; solo «Guardar en carpetas» puede proponer crear una carpeta, y no la crea hasta que lo aceptas. Si la descartaste, usa «Volver a mostrarlas».</li>
+    <li><strong>Me propone siempre una carpeta que no es</strong>: descarta la sugerencia con su «x», que cuenta en contra. Si viene de lo aprendido, olvídala en «Lo que ha aprendido».</li>
+    <li><strong>Una fecha no sale en «Datos útiles»</strong>: tiene que ser futura y llevar su motivo en la misma línea o justo encima («Cita», «Reunión», «Vuelo»…). Una fecha suelta, sin motivo, no se muestra.</li>
+    <li><strong>Una clave no sale en «Datos útiles»</strong>: escríbela con dos puntos, por ejemplo «Clave wifi: Casa-2027».</li>
+    </ul>
+    <p class="nota"><a href="../">Ver todas las guías</a></p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes en GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret en GitHub</a></p>
+      <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
+    </div>
+  </footer>
+</body>
+</html>

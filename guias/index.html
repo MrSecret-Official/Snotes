@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Guías · Snotes</title>
+  <meta name="description" content="Guías paso a paso de Snotes: el Secretario, tu propio servidor en una Raspberry Pi u otro equipo, Nextcloud, WebDAV, usarlo fuera de casa, problemas frecuentes y conectar un asistente de tu equipo.">
+  <link rel="canonical" href="https://mrsecret-official.github.io/Snotes/guias/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icono-512.png">
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../"><picture><source srcset="../snotes-icono-claro.svg" media="(prefers-color-scheme: light)"><img src="../snotes-icono-oscuro.svg" alt="" width="28" height="28"></picture>Snotes</a>
+      <nav class="navegacion" aria-label="Principal">
+        <ul>
+          <li><a href="../">Inicio</a></li>
+          <li><a href="./" aria-current="page">Guías</a></li>
+          <li><a href="../privacidad/">Privacidad</a></li>
+          <li><a href="../legal/">Aviso legal</a></li>
+          <li><a href="../en/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <h1>Guías</h1>
+    <p class="entradilla">Guías paso a paso para sacar más partido a Snotes: conocer el Secretario, tener tus notas en varios dispositivos con tu propio servidor o tu Nextcloud, usarlo fuera de casa y conectar un asistente de tu equipo. No hace falta saber de informática: cada paso dice qué tocar o qué escribir, dónde y qué deberías ver.</p>
+    <ul class="documentos">
+      <li>
+        <a href="secretario/">
+          <span class="titulo">El Secretario</span>
+          <span class="detalle">Qué entiende Snotes de tus notas, qué te sugiere y cómo le enseñas, sin salir de tu dispositivo.</span>
+        </a>
+      </li>
+      <li>
+        <a href="#la-opcion-sin-servidor-google-drive">
+          <span class="titulo">Google Drive</span>
+          <span class="detalle">La opción sin servidor: inicias sesión con tu cuenta de Google y listo.</span>
+        </a>
+      </li>
+      <li>
+        <a href="raspberry-pi/">
+          <span class="titulo">Servidor Snotes en una Raspberry Pi</span>
+          <span class="detalle">Desde comprar las piezas hasta sincronizar.</span>
+        </a>
+      </li>
+      <li>
+        <a href="otro-equipo/">
+          <span class="titulo">Servidor Snotes en otro equipo de casa</span>
+          <span class="detalle">En un ordenador con Linux, Windows o macOS, o en Docker.</span>
+        </a>
+      </li>
+      <li>
+        <a href="nextcloud/">
+          <span class="titulo">Conectar con Nextcloud</span>
+          <span class="detalle">Tu Nextcloud propio o el de un proveedor.</span>
+        </a>
+      </li>
+      <li>
+        <a href="webdav/">
+          <span class="titulo">Conectar con cualquier WebDAV</span>
+          <span class="detalle">Synology, QNAP, rclone, Apache y nginx.</span>
+        </a>
+      </li>
+      <li>
+        <a href="fuera-de-casa/">
+          <span class="titulo">Usar tu servidor fuera de casa</span>
+          <span class="detalle">Tailscale, WireGuard y HTTPS, de la opción más sencilla a la más complicada.</span>
+        </a>
+      </li>
+      <li>
+        <a href="problemas/">
+          <span class="titulo">Problemas frecuentes</span>
+          <span class="detalle">Qué hacer cuando la sincronización no funciona, según lo que veas en pantalla.</span>
+        </a>
+      </li>
+      <li>
+        <a href="agentes/">
+          <span class="titulo">Conectar un asistente de tu equipo</span>
+          <span class="detalle">Solo en Windows y opcional: deja que un programa de tu ordenador consulte las notas que elijas.</span>
+        </a>
+      </li>
+    </ul>
+    <h2 id="tus-notas-en-varios-dispositivos">Tus notas en varios dispositivos</h2>
+    <p>Las guías de sincronización te llevan de cero a tener tus notas sincronizadas entre tus dispositivos, guardadas en un sitio que controlas tú.</p>
+    <p>Snotes funciona perfectamente sin nada de esto. Tus notas viven siempre en tu dispositivo, también sin conexión. Lo que explican estas guías es opcional: sirve para tener las mismas notas en el móvil y en el ordenador, y para tener una copia fuera.</p>
+    <h2 id="antes-de-empezar-cuatro-ideas">Antes de empezar: cuatro ideas</h2>
+    <h3 id="sincronizar">Sincronizar</h3>
+    <p>Sincronizar es mantener las mismas notas en varios dispositivos. Cuando cambias una nota en el móvil, Snotes envía el cambio a un sitio intermedio (tu servidor, tu Nextcloud, tu Google Drive…). Tu ordenador lo recoge de ahí y se pone al día. Ese sitio intermedio es lo que en Snotes se llama una <strong>conexión</strong>.</p>
+    <p>Si borras una nota y se sincroniza, se borra también en el resto de dispositivos. Por eso sincronizar no es lo mismo que tener una copia de seguridad.</p>
+    <h3 id="respaldo">Respaldo</h3>
+    <p>Un respaldo es una foto de todas tus notas en un momento concreto. Si algo sale mal (borras algo sin querer, pierdes el móvil, se estropea el disco), puedes volver a esa foto. Snotes hace respaldos automáticos en «Ajustes › Respaldos», y pueden ir al mismo servidor que usas para sincronizar o a otro sitio.</p>
+    <p>Lo ideal es tener las dos cosas: sincronización para el día a día y respaldos para los imprevistos.</p>
+    <h3 id="cifrado-de-extremo-a-extremo">Cifrado de extremo a extremo</h3>
+    <p>Sin cifrado, quien gestiona el sitio intermedio puede leer tus notas: Google, la empresa de tu Nextcloud o cualquiera que tenga acceso a tu Raspberry Pi o a su tarjeta.</p>
+    <p>Con el <strong>cifrado de extremo a extremo</strong>, Snotes cifra cada nota en tu dispositivo, antes de enviarla, con una clave que sale de una frase que eliges tú. El servidor solo guarda datos ilegibles. Lo único que sigue a la vista es cuántos elementos hay, cuánto ocupan y cuándo cambian.</p>
+    <p>Tres cosas importantes:</p>
+    <ul>
+    <li>Usa la misma frase en todos tus dispositivos.</li>
+    <li>Si pierdes la frase, nadie podrá descifrar lo cifrado, ni tú ni Secret Studios: Snotes no la guarda en ningún otro sitio. Apúntala en un lugar seguro.</li>
+    <li>Usa una frase larga: una corta se puede adivinar.</li>
+    </ul>
+    <p>Te recomendamos activarlo siempre, también con un servidor en tu casa.</p>
+    <h3 id="la-red-de-casa-frente-a-internet">La red de casa frente a internet</h3>
+    <p>La <strong>red de casa</strong> es la que crea tu router: tu wifi y los cables que salen de él. Los dispositivos conectados a ella se ven entre sí con direcciones como <code>192.168.1.40</code>. Esas direcciones solo existen dentro de tu casa.</p>
+    <p><strong>Internet</strong> es todo lo demás. Cuando sales a la calle con el móvil en datos, ya no estás en la red de casa y esas direcciones dejan de funcionar.</p>
+    <p>Un servidor en casa, por defecto, solo se puede usar desde casa. Para usarlo fuera necesitas un paso más, que se explica en <a href="fuera-de-casa/">Usar tu servidor fuera de casa</a>.</p>
+    <p>Ten en cuenta también que un servidor en casa pasa por tu red: dentro de ella, sin HTTPS, la contraseña del servidor viaja sin proteger y cualquiera conectado a tu wifi (un invitado, un aparato comprometido) podría verla. Con el cifrado de extremo a extremo, el contenido de tus notas sigue protegido aunque alguien vea ese tráfico.</p>
+    <h2 id="que-opcion-elegir">Qué opción elegir</h2>
+    <div class="tabla">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Opción</th>
+    <th scope="col">Lo que necesitas</th>
+    <th scope="col">Dificultad</th>
+    <th scope="col">Coste aproximado</th>
+    <th scope="col">Guía</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th scope="row">Google Drive</th>
+    <td data-etiqueta="Lo que necesitas">Una cuenta de Google (en iPhone, de momento, además un cliente propio de Google Cloud)</td>
+    <td data-etiqueta="Dificultad">Muy fácil en Windows y Android</td>
+    <td data-etiqueta="Coste aproximado">Gratis hasta llenar tus 15 GB de Google</td>
+    <td data-etiqueta="Guía"><a href="#la-opcion-sin-servidor-google-drive">En esta página, más abajo</a></td>
+    </tr>
+    <tr>
+    <th scope="row">Servidor Snotes en una Raspberry Pi</th>
+    <td data-etiqueta="Lo que necesitas">Una Raspberry Pi, su fuente y una tarjeta o un SSD</td>
+    <td data-etiqueta="Dificultad">Media</td>
+    <td data-etiqueta="Coste aproximado">Pago único por la Raspberry y sus piezas, más unos pocos euros de luz al año</td>
+    <td data-etiqueta="Guía"><a href="raspberry-pi/">Raspberry Pi</a></td>
+    </tr>
+    <tr>
+    <th scope="row">Servidor Snotes en un ordenador de casa</th>
+    <td data-etiqueta="Lo que necesitas">Un ordenador que esté encendido cuando sincronices</td>
+    <td data-etiqueta="Dificultad">Media</td>
+    <td data-etiqueta="Coste aproximado">Nada si ya lo tienes, más la luz de tenerlo encendido</td>
+    <td data-etiqueta="Guía"><a href="otro-equipo/">Otro equipo</a></td>
+    </tr>
+    <tr>
+    <th scope="row">Nextcloud de un proveedor</th>
+    <td data-etiqueta="Lo que necesitas">Una cuenta en un proveedor de Nextcloud</td>
+    <td data-etiqueta="Dificultad">Fácil</td>
+    <td data-etiqueta="Coste aproximado">Desde gratis (con poco espacio) hasta una cuota mensual</td>
+    <td data-etiqueta="Guía"><a href="nextcloud/">Nextcloud</a></td>
+    </tr>
+    <tr>
+    <th scope="row">Nextcloud propio</th>
+    <td data-etiqueta="Lo que necesitas">Un Nextcloud que ya tengas montado</td>
+    <td data-etiqueta="Dificultad">Fácil si ya lo tienes</td>
+    <td data-etiqueta="Coste aproximado">Nada extra</td>
+    <td data-etiqueta="Guía"><a href="nextcloud/">Nextcloud</a></td>
+    </tr>
+    <tr>
+    <th scope="row">NAS (Synology, QNAP) u otro WebDAV</th>
+    <td data-etiqueta="Lo que necesitas">Un NAS o un servidor WebDAV</td>
+    <td data-etiqueta="Dificultad">Fácil o media</td>
+    <td data-etiqueta="Coste aproximado">Nada si ya lo tienes</td>
+    <td data-etiqueta="Guía"><a href="webdav/">WebDAV</a></td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Los precios de las Raspberry Pi cambian a menudo: mira el precio actual en una tienda oficial antes de comprar. Una Raspberry Pi encendida todo el día gasta unos pocos vatios, mucho menos que un ordenador de sobremesa.</p>
+    <p>Algunas preguntas para decidir:</p>
+    <ul>
+    <li><strong>¿Quieres lo más sencillo y te vale con que Google guarde tus notas cifradas?</strong> Google Drive.</li>
+    <li><strong>¿Quieres que tus notas no salgan de tu casa?</strong> Servidor Snotes, en una Raspberry Pi o en un ordenador.</li>
+    <li><strong>¿Ya tienes Nextcloud o un NAS?</strong> Úsalos: no necesitas montar nada más.</li>
+    <li><strong>¿Quieres escribir en una nota a la vez con otra persona («Compartir en directo»)?</strong> Solo funciona con el servidor Snotes. Nextcloud, los NAS y Google Drive no lo admiten.</li>
+    <li><strong>¿Quieres sincronizar también cuando estás fuera de casa?</strong> Cualquier opción de servidor en casa necesita, además, <a href="fuera-de-casa/">la guía para usarlo fuera de casa</a>. Google Drive y un Nextcloud de un proveedor funcionan en cualquier sitio sin hacer nada más.</li>
+    <li><strong>¿Quieres lo mejor de dos opciones?</strong> Puedes sincronizar a la vez con tu servidor y con Google Drive: lo explica <a href="#varias-conexiones-a-la-vez">Varias conexiones a la vez</a>.</li>
+    </ul>
+    <h2 id="la-opcion-sin-servidor-google-drive">La opción sin servidor: Google Drive</h2>
+    <p>Si no quieres montar nada, Google Drive es lo más rápido. En Windows y en Android basta con iniciar sesión con tu cuenta de Google, sin crear nada en Google Cloud. Snotes guarda tus notas en una carpeta oculta de la app dentro de tu Drive, que no aparece entre tus archivos pero ocupa espacio; los respaldos van a la carpeta «Snotes · Respaldos», que sí ves. Sin cifrado, Google puede leer las dos. Snotes solo puede ver y cambiar lo que crea él mismo en tu Drive, y de tu cuenta solo guarda el correo, para mostrar cuál está conectada.</p>
+    <p>Necesitas Snotes 1.0.2 o posterior: lo ves en «Ajustes › Acerca de». Si tienes una anterior, pulsa allí «Buscar ahora».</p>
+    <ol class="pasos">
+    <li>En Snotes, entra en «Ajustes › Sincronización».</li>
+    <li>En el grupo «Conexiones», en la fila «Google Drive», pulsa «Configurar».</li>
+    <li>Pulsa «Iniciar sesión con Google». En el ordenador se abre tu navegador; en Android, la lista de cuentas de Google del teléfono. En Android hace falta una cuenta de Google añadida al teléfono.</li>
+    <li>Elige tu cuenta de Google. Si Google te enseña casillas con lo que pide Snotes, márcalas todas y pulsa el botón para seguir («Continuar» o «Permitir»).</li>
+    <li>Si estás en el ordenador, vuelve a Snotes. En los dos casos verás el aviso «Conectado como» seguido de tu correo.</li>
+    <li>En «Cifrado de extremo a extremo», escribe una frase en «Frase de cifrado» y pulsa «Guardar». Apúntala en un lugar seguro.</li>
+    <li>En el grupo «Dónde se sincroniza», activa el interruptor de «Google Drive».</li>
+    <li>En el grupo «Estado», pulsa «Sincronizar ahora».</li>
+    </ol>
+    <p>En iPhone y iPad, de momento, Google Drive solo funciona con un cliente propio de Google Cloud («Usar mi propio cliente de Google Cloud»), que exige crear un proyecto en Google Cloud. Si usas iPhone y no quieres hacerlo, elige otra opción de esta página.</p>
+    <p>Puedes quitarle el acceso a Snotes cuando quieras: con «Desconectar» en el grupo «Google Drive» o desde tu cuenta de Google. Si Drive deja de sincronizar, mira <a href="problemas/#google-drive">Google Drive</a> en «Problemas frecuentes».</p>
+    <p>Privacidad: sin cifrado, Google puede leer tus notas. Activa el cifrado de extremo a extremo.</p>
+    <h2 id="mientras-sincroniza">Mientras sincroniza</h2>
+    <p>Vale para Google Drive y para cualquier otra conexión. Snotes sube y baja varias notas a la vez y enseña el avance con número y porcentaje, por ejemplo «Sincronizando 247 de 560 · 44 %». Si la paras con «Cancelar», lo ya hecho queda guardado y la próxima vez sigue donde se quedó.</p>
+    <p>En Android, con «Terminar en segundo plano» activado en «Ajustes › Sincronización», puedes apagar la pantalla o salir de Snotes a mitad: la sincronización termina igual, salvo que cierres Snotes desde las apps recientes. La primera vez que sincronizas a mano, Snotes te pide permiso para enseñar una notificación con el avance; si lo permites, verás ahí el mismo porcentaje, sin nombres de notas ni de archivos. Si dices que no, la sincronización termina igual, sin notificación.</p>
+    <h2 id="varias-conexiones-a-la-vez">Varias conexiones a la vez</h2>
+    <p>En «Ajustes › Sincronización» hay dos grupos que conviene distinguir:</p>
+    <ul>
+    <li><strong>«Conexiones»</strong> guarda los datos de cada sitio: la dirección y la contraseña de tu servidor, tu cuenta de Google o una carpeta (esta última, solo en el ordenador). Cada fila tiene un botón «Configurar» (o «Editar», si ya tiene datos) que abre sus campos. Tener una conexión guardada no hace nada por sí solo.</li>
+    <li><strong>«Dónde se sincroniza»</strong> tiene un interruptor por conexión: «Google Drive», «Servidor» y, en el ordenador, «Carpeta del equipo». Snotes sincroniza con las que tengas activadas.</li>
+    </ul>
+    <p>Puedes activar varias a la vez, por ejemplo tu servidor de casa y Google Drive: cada cambio va a todas. Si una falla (tu servidor está apagado, estás fuera de casa), las demás siguen al día y verás «Sincronizado con avisos» (lo explica <a href="problemas/#sincronizado-con-avisos">Problemas frecuentes</a>). Sin ninguna activada, las notas se quedan solo en tu dispositivo.</p>
+    <p>El cifrado vale para todas: si uno de tus sitios ya está cifrado, Snotes cifra lo que envía a todos, porque no se puede mezclar uno cifrado con otro en claro. Entonces el interruptor «Cifrar antes de enviar» queda fijo y dice «Uno de tus sitios ya está cifrado: todo se envía cifrado.».</p>
+    <p>Los respaldos automáticos («Ajustes › Respaldos») usan los datos guardados en «Conexiones», aunque no sincronices con esa conexión.</p>
+    <h2 id="donde-se-consigue-el-servidor-snotes">Dónde se consigue el servidor Snotes</h2>
+    <p>El servidor Snotes es un único programa, gratuito, que se publica en el repositorio público <code>https://github.com/MrSecret-Official/Snotes</code>, en la carpeta <code>servidor/</code>. Las guías te dicen exactamente qué descargar y cómo. No envía nada a ningún sitio: solo responde a tus dispositivos.</p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p class="credito"><img src="../mrsecret.png" alt="" width="40" height="40"><span>Desarrollado por MrSecret</span></p>
+      <p>Snotes · © 2026 Secret Studios · <a href="mailto:mrsecret_official@protonmail.com">mrsecret_official@protonmail.com</a></p>
+      <p><a href="https://github.com/MrSecret-Official/Snotes">Snotes en GitHub</a> · <a href="https://github.com/MrSecret-Official">MrSecret en GitHub</a></p>
+      <p>Esta web no usa cookies, ni analítica, ni recursos de terceros.</p>
+    </div>
+  </footer>
+</body>
+</html>
