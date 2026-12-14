@@ -74,25 +74,23 @@
     <pre tabindex="0" data-etiqueta="Terminal"><code>curl --version</code></pre>
     <p>Si dice que no existe, instálalo:</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code>sudo apt install curl</code></pre></li>
-    <li><p>Crea una carpeta para los archivos del servidor:</p>
-    <pre tabindex="0" data-etiqueta="Terminal"><code>mkdir -p ~/snotes-servidor</code></pre></li>
-    <li><p>Entra en ella:</p>
-    <pre tabindex="0" data-etiqueta="Terminal"><code>cd ~/snotes-servidor</code></pre></li>
-    <li><p>Descarga los archivos. Copia esta orden, que va en una sola línea, y pégala:</p>
-    <pre tabindex="0" data-etiqueta="Terminal"><code>curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}</code></pre>
-    <p>Si todo va bien, no verás ningún mensaje. Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p></li>
-    <li><p>Comprueba que el programa está completo:</p>
-    <pre tabindex="0" data-etiqueta="Terminal"><code>python3 snotes_server.py --version</code></pre>
-    <p>Deberías ver <code>Snotes Server</code> y su versión, por ejemplo <code>Snotes Server 1.2.2</code>.</p></li>
-    <li><p>Ejecuta el instalador:</p>
-    <pre tabindex="0" data-etiqueta="Terminal"><code>sudo bash install-pi.sh</code></pre></li>
-    <li>Escribe dos veces la contraseña del servidor cuando te la pida: al menos 12 caracteres, sin comillas ni barras invertidas. Lo más cómodo son letras, números y guiones.</li>
-    <li>Al terminar verás <code>Snotes Server está en marcha (1.2.2).</code> (con la versión que toque) y, debajo, la dirección, por ejemplo <code>http://192.168.1.50:8787/dav/</code>. Apúntala.</li>
+    <li><p>Copia esta orden, que va en una sola línea, pégala y pulsa Intro. Descarga el instalador de la última versión de Snotes y lo ejecuta:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>cd ~ &amp;&amp; curl -fsSLO https://github.com/MrSecret-Official/Snotes/releases/latest/download/snotes-servidor.sh &amp;&amp; sudo bash snotes-servidor.sh</code></pre>
+    <p class="nota">Para copiarla entera, haz triple clic sobre ella y pulsa Ctrl y C (en el Mac, Comando y C).</p>
+    <p>La orden también está en Snotes, con un botón para copiarla: en «Ajustes › Sincronización › Conexiones › Servidor», junto a «Montar un servidor Snotes», pulsa «Cómo» y después «Copiar la orden». Si la estás viendo en el móvil, pulsa «Enviar la orden» y mándatela por correo o mensaje.</p>
+    <p>Si algo sale mal:</p>
+    <ul>
+    <li><strong>Una línea que empieza por <code>curl:</code></strong>: no se ha descargado y no se ha ejecutado nada. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</li>
+    <li><strong><code>El instalador está incompleto o dañado. Descárgalo de nuevo y repite.</code></strong>: el archivo ha llegado mal y no se ha instalado nada. Vuelve a pegar la orden.</li>
+    </ul>
+    <p>Para comprobar el instalador antes de ejecutarlo, sigue <a href="../raspberry-pi/#comprobar-el-instalador-antes-de-ejecutarlo">Comprobar el instalador antes de ejecutarlo</a>.</p></li>
+    <li>Primero <code>sudo</code> puede pedirte la contraseña de tu usuario de Linux, la de siempre. Después el instalador te pedirá la contraseña del servidor, con <code>Elige la contraseña del servidor (12 caracteres o más):</code>, y que la repitas: al menos 12 caracteres, sin comillas ni barras invertidas. Lo más cómodo son letras, números y guiones. Son dos contraseñas distintas.</li>
+    <li>Al terminar verás <code>Snotes Server está en marcha (1.3.0).</code> (con la versión que toque) y, debajo, la dirección, por ejemplo <code>http://192.168.1.50:8787/dav/</code>. Apúntala.</li>
     <li><p>Comprueba que está activo:</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl status snotes</code></pre>
     <p>Debe decir <code>active (running)</code>. Pulsa <code>q</code> para salir.</p></li>
     </ol>
-    <p>Ya arranca solo cada vez que enciendes el equipo. Para actualizarlo, copias de los datos, cambiar la contraseña o desinstalarlo, todo funciona igual que en la Raspberry: mira esos apartados en la <a href="../raspberry-pi/#actualizar-el-servidor">guía de la Raspberry Pi</a>.</p>
+    <p>Ya arranca solo cada vez que enciendes el equipo. Para actualizarlo, pega la misma orden del paso 4. Para copias de los datos, cambiar la contraseña o desinstalarlo, todo funciona igual que en la Raspberry: mira esos apartados en la <a href="../raspberry-pi/#actualizar-el-servidor">guía de la Raspberry Pi</a>.</p>
     <h3 id="si-tienes-el-cortafuegos-activado">Si tienes el cortafuegos activado</h3>
     <p>Ubuntu y Linux Mint traen el cortafuegos <code>ufw</code> desactivado de serie. Si lo has activado, abre los dos puertos:</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code>sudo ufw allow 8787/tcp</code></pre>
@@ -125,7 +123,7 @@
     <p>Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p></li>
     <li><p>Comprueba que está completo:</p>
     <pre tabindex="0" data-etiqueta="PowerShell"><code>py snotes_server.py --version</code></pre>
-    <p>Deberías ver <code>Snotes Server</code> y su versión, por ejemplo <code>Snotes Server 1.2.2</code>.</p></li>
+    <p>Deberías ver <code>Snotes Server</code> y su versión, por ejemplo <code>Snotes Server 1.3.0</code>.</p></li>
     </ol>
     <h3 id="probarlo-a-mano">Probarlo a mano</h3>
     <ol class="pasos">
@@ -134,7 +132,7 @@
     <li><p>Arranca el servidor, con los datos en la carpeta <code>datos</code>:</p>
     <pre tabindex="0" data-etiqueta="PowerShell"><code>py snotes_server.py --data $HOME\SnotesServer\datos</code></pre></li>
     <li><p>Deberías ver líneas como estas:</p>
-    <pre tabindex="0"><code>2026-12-13 10:00:00,000 INFO Snotes Server 1.2.2 listo: http://192.168.1.50:8787/dav/ (edición en directo en /collab/)
+    <pre tabindex="0"><code>2026-12-13 10:00:00,000 INFO Snotes Server 1.3.0 listo: http://192.168.1.50:8787/dav/ (edición en directo en /collab/)
 2026-12-13 10:00:00,001 INFO Datos en C:\Users\tu-usuario\SnotesServer\datos</code></pre>
     <p>Apunta la dirección.</p></li>
     <li>Windows te preguntará si permites que Python se comunique por la red. Permítelo solo en <strong>redes privadas</strong>, nunca en públicas.</li>
@@ -220,7 +218,7 @@ set "SNOTES_DATA=%USERPROFILE%\SnotesServer\datos"
     <p>Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p></li>
     <li><p>Comprueba que está completo:</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code>python3 snotes_server.py --version</code></pre>
-    <p>Deberías ver <code>Snotes Server 1.2.2</code> o la versión que toque.</p></li>
+    <p>Deberías ver <code>Snotes Server 1.3.0</code> o la versión que toque.</p></li>
     <li><p>Arranca el servidor para probarlo (cambia la contraseña por la tuya, de al menos 12 caracteres: desde la versión 1.2.2, con menos el servidor no arranca). El espacio al principio de la línea hace que la contraseña no quede guardada en el historial de Terminal:</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code> SNOTES_PASSWORD='limon-tortuga-faro-27-nube' python3 snotes_server.py --data ~/SnotesServer/datos</code></pre></li>
     <li>Deberías ver la línea <code>INFO Snotes Server … listo: http://192.168.1.60:8787/dav/</code>. Apunta la dirección.</li>

@@ -39,9 +39,9 @@
       first in thirty seconds and then in detail, what is stored on your device, who Snotes may connect to when you turn
       it on, what it does with your Google data, what each party sees and what you can decide.</p>
     <dl class="meta">
-      <div><dt>Version</dt><dd>1.1</dd></div>
+      <div><dt>Version</dt><dd>1.2</dd></div>
       <div><dt>Effective from</dt><dd>13 December 2026</dd></div>
-      <div><dt>Applies to</dt><dd>Snotes 1.0.4 and later, on Windows and Android (version 1.0 applies to Snotes 1.0.2 and 1.0.3)</dd></div>
+      <div><dt>Applies to</dt><dd>Snotes 1.0.5 and later, on Windows and Android (version 1.1 applies to Snotes 1.0.4; version 1.0 to Snotes 1.0.2 and 1.0.3)</dd></div>
     </dl>
     <p class="nota">The app’s interface is in Spanish. Where this policy names a button or setting, it gives the Spanish
       name first and an English translation in parentheses.</p>
@@ -345,8 +345,8 @@
           <dt>When</dt>
           <dd>Only when you press “Buscar” (Search).</dd>
           <dt>What it receives</dt>
-          <dd>Nothing but the question; a Snotes server replies with its name and address. Any device on the network can
-            reply, and on mobile data the question may reach the carrier’s network.</dd>
+          <dd>Nothing but the question; a Snotes server replies with its name, its address and its version (so you are
+            told if there is a newer one). Any device on the network can reply, and on mobile data the question may reach the carrier’s network.</dd>
           <dt>What for</dt>
           <dd>Finding your Snotes server without typing its address.</dd>
           <dt>How to avoid it</dt>
@@ -668,7 +668,10 @@
         <li><strong>The system and its apps.</strong> On Android, Google sign-in is handled by Google Play Services, and
           the photo picker may cause Google Play Services to download its module without you asking, and it may send
           Google technical data about those calls: the system manages that. On Windows, the widgets board (by Microsoft) receives what the widget shows, if you add it. The apps you
-          share with receive what you send them.</li>
+          share with receive what you send them. On Android and iOS, with “Corrector ortográfico” (spell check) on
+          (it is on by default; turn it off in Ajustes › General), the text of the note you are editing goes to the
+          system spell checker, which on Android is the one chosen in the phone’s settings and may be from another
+          company.</li>
         <li><strong>Proton AG,</strong> which stores our email on our behalf (processor;
           <a href="https://proton.me/legal/privacy">its policy</a>): only if you write to us.</li>
       </ul>
@@ -776,6 +779,11 @@
     <section aria-labelledby="history">
       <h2 id="history"><span class="num">16.</span> Version history</h2>
       <ul class="historial">
+        <li><strong>Version 1.2 (13 December 2026)</strong> For Snotes 1.0.5: when you press “Buscar” (Search), a Snotes
+          server (from its version 1.3) also replies with its version, so you are told if there is a newer one. The
+          command to set up or update the server is only copied: Snotes does not connect to anything for it. Section 9
+          now says that, with spell check on, the text of the note you are editing goes to the system spell
+          checker.</li>
         <li><strong>Version 1.1 (13 December 2026)</strong> For Snotes 1.0.4: section 10 explains the Android
           permissions used to finish a sync with the screen off (foreground service, processor kept awake and
           notification).</li>

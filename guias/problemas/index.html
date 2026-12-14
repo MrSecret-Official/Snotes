@@ -295,8 +295,17 @@
     <h3 id="en-tu-dispositivo">En tu dispositivo</h3>
     <p>Lo que ves: «No queda espacio en el disco.». El que está lleno es tu móvil u ordenador, no el servidor. Libera espacio en el dispositivo y vuelve a sincronizar.</p>
     <h2 id="el-servidor-no-se-descarga">El servidor no se descarga</h2>
-    <p>Lo que ves: al pegar la orden que descarga el servidor, una línea que empieza por <code>curl:</code>, por ejemplo <code>curl: (22)</code>, y al volver a pegarla sale otra vez.</p>
+    <p>Lo que ves: al pegar la orden que instala o actualiza el servidor (o la que lo descarga, en Windows y macOS), una línea que empieza por <code>curl:</code>, por ejemplo <code>curl: (22)</code> o <code>curl: (6)</code>, y al volver a pegarla sale otra vez. Si la descarga falla, el instalador no se ejecuta: el servidor que tuvieras sigue igual.</p>
+    <p>Si en lugar de eso ves «El instalador está incompleto o dañado. Descárgalo de nuevo y repite.», el archivo ha llegado mal, por ejemplo porque la conexión se cortó a mitad. No se ha instalado ni cambiado nada. Vuelve a pegar la orden: descarga el instalador de nuevo y sustituye al dañado. Si sale otra vez, sigue los pasos de más abajo.</p>
+    <p>Algunos mensajes tienen arreglo directo:</p>
+    <ul>
+    <li><strong><code>curl: (22) The requested URL returned error: 404</code></strong>: el instalador aún no está publicado. No es cosa de tu equipo: prueba dentro de un rato.</li>
+    <li><strong><code>curl: (23)</code></strong>: no se puede escribir en la carpeta en la que estás. Escribe <code>cd</code>, pulsa Intro y vuelve a pegar la orden.</li>
+    <li><strong>Texto rojo que habla de «fsSLO» o de «&amp;&amp;»</strong>: la has pegado en tu ordenador y no en la Raspberry. Entra primero por SSH, como en <a href="../raspberry-pi/#4-entrar-en-la-raspberry-por-ssh">Entrar en la Raspberry por SSH</a>, y vuelve a pegarla.</li>
+    </ul>
+    <p>Si no es ninguno de estos:</p>
     <ol class="pasos">
+    <li><strong>Copia la orden entera.</strong> Va en una sola línea, sin cortes ni espacios de más. Lo más seguro es copiarla desde Snotes: en «Ajustes › Sincronización › Conexiones › Servidor», junto a «Montar un servidor Snotes», pulsa «Cómo» y después «Copiar la orden». También está en la <a href="../raspberry-pi/#6-instalar-el-servidor-snotes">guía de la Raspberry Pi</a>.</li>
     <li><p><strong>Comprueba que el equipo tiene internet.</strong> En la Raspberry (o en el equipo donde descargas), escribe:</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code>ping -c 3 github.com</code></pre>
     <p>En Windows, la orden es <code>ping -n 3 github.com</code>. Si hay internet, verás tres líneas con <code>bytes from</code> y un tiempo en <code>ms</code>. Si ves <code>Temporary failure in name resolution</code>, <code>unknown host</code> o <code>100% packet loss</code>, el equipo no tiene internet: revisa el cable o el wifi, reinicia el router y vuelve a probar. Para reiniciar la Raspberry, escribe <code>sudo reboot</code> y vuelve a entrar por SSH al cabo de un par de minutos.</p></li>
@@ -304,7 +313,7 @@
     <pre tabindex="0" data-etiqueta="Terminal"><code>date</code></pre>
     <p>Debe salir la fecha y la hora de hoy. Si están mal, las conexiones seguras fallan. La Raspberry pone la hora sola en cuanto tiene internet: espera unos minutos o reiníciala con <code>sudo reboot</code> y vuelve a mirar.</p></li>
     <li><strong>Vuelve a probar más tarde.</strong> A veces GitHub, la web donde se publica el servidor, falla un rato. Espera media hora y vuelve a pegar la orden.</li>
-    <li><strong>Si sigue sin descargarse</strong>, escribe a <code>mrsecret_official@protonmail.com</code> y copia en el correo la línea que empieza por <code>curl:</code>. No pongas en el correo ninguna contraseña.</li>
+    <li><strong>Si sigue sin descargarse</strong>, escribe a <code>mrsecret_official@protonmail.com</code> y copia en el correo la línea que empieza por <code>curl:</code> o el mensaje que veas. No pongas en el correo ninguna contraseña.</li>
     </ol>
     <h2 id="el-servidor-no-arranca">El servidor no arranca</h2>
     <p>Mira el registro (siguiente apartado) y busca uno de estos mensajes:</p>
