@@ -168,51 +168,10 @@ Antes de instalar nada, actualiza el sistema. Escribe cada orden en la ventana d
 
 ## 6. Instalar el servidor Snotes
 
-Primero descargas los archivos a una carpeta: así puedes comprobarlos antes de instalar. Después ejecutas el
-instalador desde ella.
+El servidor se instala con una sola orden. Descarga el instalador de la última versión de Snotes y lo ejecuta. El
+instalador lleva dentro todo lo que necesita y comprueba que ha llegado entero antes de tocar nada.
 
-1. Crea una carpeta para los archivos del servidor:
-
-   ```bash
-   mkdir -p ~/snotes-servidor
-   ```
-
-2. Entra en ella:
-
-   ```bash
-   cd ~/snotes-servidor
-   ```
-
-3. Descarga los archivos del servidor desde el repositorio público de Snotes. Copia esta orden, que va en una sola
-   línea, y pégala:
-
-   ```bash
-   curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}
-   ```
-
-   Si todo va bien, no verás ningún mensaje: vuelve a aparecer la línea de siempre. Si ves una línea que empieza por
-   `curl:`, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira
-   [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
-
-   Para pegar en PowerShell: clic derecho o Ctrl y V. En el Terminal del Mac: Comando y V.
-
-4. Comprueba que se han descargado:
-
-   ```bash
-   ls
-   ```
-
-   Deberías ver los cuatro archivos: `README.md`, `install-pi.sh`, `snotes.service` y `snotes_server.py`.
-
-5. Comprueba que el programa del servidor está completo:
-
-   ```bash
-   python3 snotes_server.py --version
-   ```
-
-   Deberías ver `Snotes Server` y su número de versión, por ejemplo `Snotes Server 1.2.2`.
-
-6. Piensa la contraseña del servidor. Es la que escribirás en Snotes en cada dispositivo. Reglas:
+1. Piensa la contraseña del servidor. Es la que escribirás en Snotes en cada dispositivo. Reglas:
    - al menos 12 caracteres (mejor 20 o más);
    - sin comillas (`"` y `'`) ni barras invertidas (`\`), porque el instalador no las admite;
    - lo más cómodo: letras, números y guiones, por ejemplo `limon-tortuga-faro-27-nube`.
@@ -220,46 +179,68 @@ instalador desde ella.
    No es la misma contraseña que la de tu usuario de la Raspberry, ni la frase de cifrado de Snotes. Son tres cosas
    distintas.
 
-7. Ejecuta el instalador:
+2. Pega esta orden dentro de la ventana de SSH, cuando veas la línea `tu-usuario@snotes:~ $`, y pulsa Intro. Va en
+   una sola línea:
 
    ```bash
-   sudo bash install-pi.sh
+   cd ~ && curl -fsSLO https://github.com/MrSecret-Official/Snotes/releases/latest/download/snotes-servidor.sh && sudo bash snotes-servidor.sh
    ```
 
-8. El instalador te pedirá la contraseña del servidor:
+   Para pegar en PowerShell: clic derecho o Ctrl y V. En el Terminal del Mac: Comando y V.
+
+   La orden también está en Snotes, con un botón para copiarla: en «Ajustes › Sincronización › Conexiones ›
+   Servidor», junto a «Montar un servidor Snotes», pulsa «Cómo» y después «Copiar la orden». Si la estás viendo en
+   el móvil, pulsa «Enviar la orden» y mándatela por correo o mensaje para pegarla en el ordenador.
+
+   La orden entra en tu carpeta personal, descarga allí el instalador, `snotes-servidor.sh`, y lo ejecuta como
+   administrador. Si prefieres comprobar el instalador antes de ejecutarlo, mira
+   [Comprobar el instalador antes de ejecutarlo](#comprobar-el-instalador-antes-de-ejecutarlo), al final de este
+   apartado.
+
+   Si algo sale mal:
+
+   - **Texto rojo que habla de «fsSLO» o de «&&»**: la has pegado en tu ordenador y no en la Raspberry. Entra
+     primero por SSH, como en el [paso 4](#4-entrar-en-la-raspberry-por-ssh), y vuelve a pegarla.
+   - **Una línea que empieza por `curl:`**: no se ha descargado y no se ha ejecutado nada. Vuelve a pegar la orden;
+     si sale otra vez, mira [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
+   - **`El instalador está incompleto o dañado. Descárgalo de nuevo y repite.`**: el archivo ha llegado mal y no se
+     ha instalado nada. Vuelve a pegar la orden.
+
+3. El instalador te pedirá la contraseña del servidor:
 
    ```text
-   Contraseña para Snotes (mínimo 12 caracteres):
+   Elige la contraseña del servidor (12 caracteres o más):
    ```
 
    Escríbela (no se ve mientras escribes) y pulsa Intro.
-9. Te pedirá que la repitas:
+4. Te pedirá que la repitas:
 
    ```text
    Repítela:
    ```
 
    Escríbela otra vez y pulsa Intro. Si no coinciden, verás `No coinciden. Prueba otra vez.` y te la volverá a pedir.
-   Si es corta, verás `Demasiado corta: usa al menos 12 caracteres.`.
-10. Al terminar verás un resumen parecido a este:
+   Si es corta, verás `Demasiado corta: usa al menos 12 caracteres.`. Si lleva comillas o barras invertidas, verás
+   `Sin comillas ni barras invertidas. Prueba otra vez.`. En los dos casos te la volverá a pedir.
+5. Al terminar verás un resumen parecido a este:
 
-    ```text
-    Snotes Server está en marcha (1.2.2).
-      Dirección:  http://192.168.1.40:8787/dav/
-      Usuario:    snotes
-      Nombre:     snotes
-      Datos:      /var/lib/snotes
+   ```text
+   Snotes Server está en marcha (1.3.0).
+     Dirección:  http://192.168.1.40:8787/dav/
+     Usuario:    snotes
+     Nombre:     snotes
+     Datos:      /var/lib/snotes
 
-    En Snotes: Ajustes › Sincronización › Conexiones › Servidor › Configurar › Buscar.
-    Sin HTTPS, la contraseña del servidor y el tráfico viajan sin cifrar por tu red: activa el cifrado de extremo a extremo en Snotes.
-    ```
+   En Snotes: Ajustes › Sincronización › Conexiones › Servidor › Configurar › Buscar.
+   Si aún no lo tienes, activa en Snotes el cifrado de extremo a extremo: sin HTTPS, la contraseña del servidor y el tráfico viajan sin cifrar por tu red.
+   ```
 
-    Apunta la dirección y el usuario. El número entre paréntesis es la versión del servidor y puede ser otro. El
-    nombre es el que pusiste en Imager. La última línea es un recordatorio: el cifrado lo activas en el
-    [paso 9](#paso-b-cifrado-de-extremo-a-extremo).
+   Apunta la dirección y el usuario. El número entre paréntesis es la versión del servidor y puede ser otro. El
+   nombre es el que pusiste en Imager. La última línea es un recordatorio: el cifrado lo activas en el
+   [paso 9](#paso-b-cifrado-de-extremo-a-extremo).
 
-    Si en lugar de eso ves `El servidor no ha arrancado.`, mira
-    [El servidor no arranca](problemas.md#el-servidor-no-arranca).
+   Si en lugar de eso ves `El servidor no ha arrancado.`, mira
+   [El servidor no arranca](problemas.md#el-servidor-no-arranca).
 
 Qué ha hecho el instalador, por si te lo preguntas:
 
@@ -270,6 +251,32 @@ Qué ha hecho el instalador, por si te lo preguntas:
 - ha guardado la configuración, con tu contraseña, en `/etc/snotes/server.env`, que solo puede leer el administrador;
 - ha dejado el servidor como servicio: arranca solo cada vez que se enciende la Raspberry y se reinicia solo si
   falla.
+
+El instalador, `snotes-servidor.sh`, se queda en tu carpeta personal. Puedes borrarlo con
+`rm ~/snotes-servidor.sh`: para actualizar, la misma orden descarga uno nuevo.
+
+### Comprobar el instalador antes de ejecutarlo
+
+Es opcional. Sirve para detectar una descarga dañada o incompleta antes de ejecutar nada. No te protege si alguien
+cambiara el instalador en el sitio donde se publica, porque el instalador y la lista de comprobación salen del mismo
+sitio.
+
+En lugar de la orden del paso 2, escribe estas cuatro, una a una:
+
+```bash
+cd ~
+curl -fsSLO https://github.com/MrSecret-Official/Snotes/releases/latest/download/snotes-servidor.sh
+curl -fsSLO https://github.com/MrSecret-Official/Snotes/releases/latest/download/SHA256SUMS.txt
+sha256sum --ignore-missing -c SHA256SUMS.txt
+```
+
+La última debe decir `snotes-servidor.sh: OK`. Entonces ejecuta el instalador y sigue en el paso 3:
+
+```bash
+sudo bash snotes-servidor.sh
+```
+
+Si dice `FAILED`, no lo ejecutes: vuelve a escribir las cuatro órdenes.
 
 ## 7. Comprobar que funciona
 
@@ -290,7 +297,7 @@ Qué ha hecho el instalador, por si te lo preguntas:
    Entre ellas deberías ver una parecida a esta:
 
    ```text
-   INFO Snotes Server 1.2.2 listo: http://192.168.1.40:8787/dav/ (edición en directo en /collab/)
+   INFO Snotes Server 1.3.0 listo: http://192.168.1.40:8787/dav/ (edición en directo en /collab/)
    ```
 
 3. Comprueba que pide contraseña y que acepta la tuya. Escribe esta orden y, cuando te la pida, escribe la contraseña
@@ -482,50 +489,54 @@ En la columna `Avail` verás el espacio libre.
 
 ## Actualizar el servidor
 
-Cuando se publique una versión nueva del servidor:
+Para actualizar se usa la misma orden que para instalar. Si al pulsar «Buscar» en «Ajustes › Sincronización ›
+Conexiones › Servidor» ves junto a tu servidor «· Hay una versión nueva del servidor», toca actualizarlo.
 
-1. Entra en la Raspberry por SSH.
-2. Entra en la carpeta de los archivos del servidor. Si lo instalaste de otra forma, esta orden la crea:
+¿Tu servidor está en Windows o en un Mac? Mira la guía [Otro equipo de casa](otro-equipo.md).
 
-   ```bash
-   mkdir -p ~/snotes-servidor && cd ~/snotes-servidor
-   ```
-
-3. Descarga los archivos nuevos (sustituyen a los anteriores). La orden va en una sola línea:
-
-   ```bash
-   curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}
-   ```
-
-   Para pegar en PowerShell: clic derecho o Ctrl y V. Si ves una línea que empieza por `curl:`, algún archivo no
-   se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira
-   [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
-
-4. Vuelve a ejecutar el instalador:
+1. Entra en la Raspberry por SSH, como en el [paso 4](#4-entrar-en-la-raspberry-por-ssh), con el usuario y la
+   contraseña que elegiste en Raspberry Pi Imager.
+2. Pega esta orden (la misma que para instalar) dentro de la ventana de SSH, cuando veas la línea
+   `tu-usuario@snotes:~ $`, y pulsa Intro. Va en una sola línea:
 
    ```bash
-   sudo bash install-pi.sh
+   cd ~ && curl -fsSLO https://github.com/MrSecret-Official/Snotes/releases/latest/download/snotes-servidor.sh && sudo bash snotes-servidor.sh
    ```
+
+   Para pegar en PowerShell: clic derecho o Ctrl y V. También la tienes en Snotes, con un botón para copiarla: en
+   «Ajustes › Sincronización › Conexiones › Servidor», pulsa «Cómo» junto a «Actualizar el servidor» (o junto a
+   «Montar un servidor Snotes») y después «Copiar la orden». En el móvil, «Enviar la orden» te la manda por correo o
+   mensaje.
+
+   Descarga el instalador de la última versión, que sustituye al que tuvieras, y lo ejecuta. Si algo sale mal (texto
+   rojo, una línea que empieza por `curl:` o «El instalador está incompleto o dañado»), mira la lista «Si algo sale
+   mal» del [paso 6](#6-instalar-el-servidor-snotes): no se habrá tocado nada.
 
    Normalmente no te pide contraseña: verás «Se mantiene la contraseña ya configurada.». Al final verás, con el
    número de la versión nueva entre paréntesis:
 
    ```text
-   Snotes Server actualizado y en marcha (1.2.2). Tu configuración y tus datos siguen igual.
+   Snotes Server actualizado y en marcha (1.3.0). Tu configuración y tus datos siguen igual.
    ```
 
    Si la que tenías es de menos de 12 caracteres, verás «La contraseña que tenías es demasiado corta para esta
-   versión. Elige otra y ponla después en Snotes.»: elige una nueva como en el paso 6 y escríbela luego en cada
-   dispositivo, en «Ajustes › Sincronización › Conexiones › Servidor › Editar › Contraseña». En ese caso, al final
-   verás:
+   versión. Elige otra y ponla después en Snotes.»: elige una nueva como en el paso 6. Después escríbela en Snotes,
+   en cada dispositivo, en «Contraseña» («Ajustes › Sincronización › Conexiones › Servidor › Editar»). En ese caso, al
+   final verás:
 
    ```text
-   Snotes Server actualizado y en marcha (1.2.2). Tus datos siguen igual; la contraseña es la nueva.
+   Snotes Server actualizado y en marcha (1.3.0). Tus datos siguen igual; la contraseña es la nueva.
    ```
 
    Si no te pidió contraseña, no tienes que repetir nada: se conservan la contraseña, el usuario, el puerto, el nombre
    y cualquier línea que hubieras añadido a `/etc/snotes/server.env` (por ejemplo `SNOTES_BIND`, de la guía para
    usarlo fuera de casa). Tus datos no se tocan y el servidor se reinicia solo con la versión nueva.
+
+3. Comprueba que está al día: en Snotes, en «Ajustes › Sincronización › Conexiones › Servidor», pulsa «Buscar». Si
+   junto a tu servidor ya no sale «Hay una versión nueva del servidor», está al día.
+
+Si instalaste el servidor con una versión anterior de esta guía, tendrás una carpeta `snotes-servidor` con los
+archivos sueltos. Ya no hace falta: puedes borrarla con `rm -r ~/snotes-servidor`.
 
 Aprovecha para actualizar también el sistema de vez en cuando, con `sudo apt update` y después
 `sudo apt full-upgrade -y`, como en el paso 5.
@@ -699,14 +710,20 @@ Si un día quieres quitarlo:
    sudo rm -r /opt/snotes /etc/snotes
    ```
 
-6. Solo si estás seguro de que tus notas están en tus dispositivos o en otro sitio, borra los datos. Esto no se puede
+6. Borra el instalador, si sigue en tu carpeta personal:
+
+   ```bash
+   rm -f ~/snotes-servidor.sh
+   ```
+
+7. Solo si estás seguro de que tus notas están en tus dispositivos o en otro sitio, borra los datos. Esto no se puede
    deshacer:
 
    ```bash
    sudo rm -r /var/lib/snotes
    ```
 
-7. En Snotes, en cada dispositivo, entra en «Ajustes › Sincronización › Conexiones › Servidor › Editar» y pulsa
+8. En Snotes, en cada dispositivo, entra en «Ajustes › Sincronización › Conexiones › Servidor › Editar» y pulsa
    «Olvidar este servidor».
 
 ## Si algo falla

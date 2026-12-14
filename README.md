@@ -54,7 +54,7 @@ avisar con SmartScreen («Más información» › «Ejecutar de todas formas»).
 el SHA-256 de `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\Snotes-1.0.4a-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Snotes-1.0.5-windows-x64.zip -Algorithm SHA256
 ```
 
 Para actualizar, cierra Snotes y descomprime la versión nueva encima de la anterior, reemplazando los archivos. Tus
@@ -69,6 +69,14 @@ Puedes sincronizar con un servidor tuyo en casa: una Raspberry Pi, otro ordenado
 - [Otro ordenador o un NAS](guias/otro-equipo.md): Windows, Linux, macOS o Docker.
 - [Nextcloud](guias/nextcloud.md) y [otros servicios WebDAV](guias/webdav.md).
 - [Usarlo fuera de casa](guias/fuera-de-casa.md) y [si algo no va](guias/problemas.md).
+
+En una Raspberry Pi u otro equipo con Linux se instala con una sola orden:
+
+```bash
+cd ~ && curl -fsSLO https://github.com/MrSecret-Official/Snotes/releases/latest/download/snotes-servidor.sh && sudo bash snotes-servidor.sh
+```
+
+El mismo instalador sirve para actualizarlo: conserva la contraseña y tus notas.
 
 El servidor está en [`servidor/`](servidor/README.md): un solo archivo de Python 3, sin dependencias.
 

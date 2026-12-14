@@ -13,6 +13,10 @@ WebDAV. Tus notas se quedan en tu casa, en una carpeta que controlas.
   segundos), y con 30 responde «Demasiados intentos» hasta que pase el minuto. Cuenta los fallos de todo el servidor,
   no por dirección, porque detrás de un proxy todas las peticiones llegan de la misma.
 - Responde a la búsqueda automática de Snotes en la red local (UDP 47820), para que no tengas que escribir la IP.
+  La respuesta lleva el nombre, el puerto, si usa HTTPS y, desde la 1.3, la versión del servidor (para que Snotes
+  avise si hay una más nueva); solo se responde a direcciones de la red local. Así, cualquier equipo de tu red puede
+  saber qué versión tienes sin contraseña; si no lo quieres, apaga la búsqueda con `SNOTES_NO_DISCOVERY=1` en
+  `/etc/snotes/server.env` (o `--no-discovery`) y escribe la dirección a mano en Snotes.
 - Escribe cada archivo de forma atómica: un corte de luz a mitad de una subida no deja archivos a medias.
 - Admite HTTPS si le das un certificado (`--cert` y `--key`).
 - Desde la versión 1.1, **edición en directo**: varias personas escriben a la vez en una nota compartida y ven los
@@ -21,32 +25,43 @@ WebDAV. Tus notas se quedan en tu casa, en una carpeta que controlas.
 ## Instalación en Raspberry Pi OS
 
 Guía paso a paso, desde una Raspberry recién comprada:
-[guías de Snotes › Raspberry Pi](https://github.com/MrSecret-Official/Snotes/blob/main/guias/raspberry-pi.md). En resumen, en la Raspberry:
+[guías de Snotes › Raspberry Pi](https://github.com/MrSecret-Official/Snotes/blob/main/guias/raspberry-pi.md). En resumen,
+en la Raspberry (o en cualquier Debian o Ubuntu con systemd) pega esta orden, que va en una sola línea:
 
 ```bash
-mkdir -p ~/snotes-servidor && cd ~/snotes-servidor
-curl -fsSLO https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/install-pi.sh
-sudo bash install-pi.sh
+cd ~ && curl -fsSLO https://github.com/MrSecret-Official/Snotes/releases/latest/download/snotes-servidor.sh && sudo bash snotes-servidor.sh
 ```
 
-El script descarga lo que falte (`snotes_server.py` y `snotes.service`) si no está junto a él, crea el usuario de
-sistema `snotes`, instala el servidor en `/opt/snotes`, guarda los datos en `/var/lib/snotes`, te pide una
-contraseña (se guarda en `/etc/snotes/server.env`, legible solo por root) y deja el servicio activo al arrancar. Al
-terminar muestra la dirección, por ejemplo `http://192.168.1.40:8787/dav/`.
+**La misma orden sirve para instalar y para actualizar.** También la tienes en Snotes, con un botón para copiarla:
+Ajustes › Sincronización › Conexiones › Servidor › Montar un servidor Snotes.
 
-**Para actualizar**, vuelve a descargar los cuatro archivos en la misma carpeta y ejecuta el instalador. No basta
-con bajar solo el script: usaría el `snotes_server.py` viejo que ya tienes en la carpeta.
+`snotes-servidor.sh` es el instalador de un solo archivo de la última versión publicada: lleva dentro
+`snotes_server.py`, `snotes.service` y este README, cada uno con su SHA-256, y no descarga nada más. Si la descarga se
+corta, no ejecuta nada; si un archivo de dentro no cuadra con su SHA-256, se para sin tocar lo instalado. La orden lo
+descarga en tu carpeta personal (`cd ~`), no en una carpeta compartida donde otro usuario del equipo pudiera cambiarlo
+antes del `sudo`. Su SHA-256 está en `SHA256SUMS.txt` de cada versión, para quien quiera comprobar que la descarga
+llegó entera:
 
 ```bash
-mkdir -p ~/snotes-servidor && cd ~/snotes-servidor
-curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}
-sudo bash install-pi.sh
+curl -fsSLO https://github.com/MrSecret-Official/Snotes/releases/latest/download/SHA256SUMS.txt
+sha256sum --ignore-missing -c SHA256SUMS.txt
 ```
 
-Se conservan la contraseña, el usuario, el puerto, el nombre, la carpeta de datos y cualquier otra línea de
-`/etc/snotes/server.env`; el servicio se reinicia con la versión nueva. Si la contraseña guardada tiene menos de 12
-caracteres, el instalador pide una nueva: escríbela después en Snotes, en cada dispositivo. Para cambiar un valor al
-actualizar, pásalo delante, por ejemplo `sudo SNOTES_NAME=salon bash install-pi.sh`.
+Esa comprobación detecta una descarga dañada, no un instalador cambiado por quien controle la publicación: los dos
+archivos salen del mismo sitio.
+
+El instalador crea el usuario de sistema `snotes`, instala el servidor en `/opt/snotes`, guarda los datos en
+`/var/lib/snotes`, te pide una contraseña (se guarda en `/etc/snotes/server.env`, legible solo por root) y deja el
+servicio activo al arrancar. Al terminar muestra la dirección, por ejemplo `http://192.168.1.40:8787/dav/`.
+
+**Al actualizar** se conservan la contraseña, el usuario, el puerto, el nombre, la carpeta de datos y cualquier otra
+línea de `/etc/snotes/server.env`; el servicio se reinicia con la versión nueva. Si la contraseña guardada tiene menos
+de 12 caracteres, el instalador pide una nueva: escríbela después en Snotes, en cada dispositivo. Para cambiar un
+valor al actualizar, pásalo delante, por ejemplo `sudo SNOTES_NAME=salon bash snotes-servidor.sh`. Desde la versión
+1.3, «Buscar» en Snotes avisa cuando el servidor encontrado es de una versión anterior.
+
+`install-pi.sh` sigue funcionando suelto, junto a `snotes_server.py` y `snotes.service` (por ejemplo, desde una copia
+del repositorio): `sudo bash install-pi.sh`.
 
 Comandos útiles:
 

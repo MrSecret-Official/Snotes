@@ -54,56 +54,43 @@ En Linux con systemd se usa el mismo instalador que en la Raspberry Pi, y hace e
    sudo apt install curl
    ```
 
-4. Crea una carpeta para los archivos del servidor:
+4. Copia esta orden, que va en una sola línea, pégala y pulsa Intro. Descarga el instalador de la última versión de
+   Snotes y lo ejecuta:
 
    ```bash
-   mkdir -p ~/snotes-servidor
+   cd ~ && curl -fsSLO https://github.com/MrSecret-Official/Snotes/releases/latest/download/snotes-servidor.sh && sudo bash snotes-servidor.sh
    ```
 
-5. Entra en ella:
+   La orden también está en Snotes, con un botón para copiarla: en «Ajustes › Sincronización › Conexiones ›
+   Servidor», junto a «Montar un servidor Snotes», pulsa «Cómo» y después «Copiar la orden». Si la estás viendo en
+   el móvil, pulsa «Enviar la orden» y mándatela por correo o mensaje.
+
+   Si algo sale mal:
+
+   - **Una línea que empieza por `curl:`**: no se ha descargado y no se ha ejecutado nada. Vuelve a pegar la orden;
+     si sale otra vez, mira [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
+   - **`El instalador está incompleto o dañado. Descárgalo de nuevo y repite.`**: el archivo ha llegado mal y no se
+     ha instalado nada. Vuelve a pegar la orden.
+
+   Para comprobar el instalador antes de ejecutarlo, sigue
+   [Comprobar el instalador antes de ejecutarlo](raspberry-pi.md#comprobar-el-instalador-antes-de-ejecutarlo).
+
+5. Primero `sudo` puede pedirte la contraseña de tu usuario de Linux, la de siempre. Después el instalador te pedirá
+   la contraseña del servidor, con `Elige la contraseña del servidor (12 caracteres o más):`, y que la repitas: al
+   menos 12 caracteres, sin comillas ni barras invertidas. Lo más cómodo son letras, números y guiones. Son dos
+   contraseñas distintas.
+6. Al terminar verás `Snotes Server está en marcha (1.3.0).` (con la versión que toque) y, debajo, la dirección,
+   por ejemplo `http://192.168.1.50:8787/dav/`. Apúntala.
+7. Comprueba que está activo:
 
    ```bash
-   cd ~/snotes-servidor
+   sudo systemctl status snotes
    ```
 
-6. Descarga los archivos. Copia esta orden, que va en una sola línea, y pégala:
+   Debe decir `active (running)`. Pulsa `q` para salir.
 
-   ```bash
-   curl -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/{snotes_server.py,snotes.service,install-pi.sh,README.md}
-   ```
-
-   Si todo va bien, no verás ningún mensaje. Si ves una línea que empieza por `curl:`, algún archivo no se ha
-   descargado. Vuelve a pegar la orden; si sale otra vez, mira
-   [El servidor no se descarga](problemas.md#el-servidor-no-se-descarga).
-
-7. Comprueba que el programa está completo:
-
-   ```bash
-   python3 snotes_server.py --version
-   ```
-
-   Deberías ver `Snotes Server` y su versión, por ejemplo `Snotes Server 1.2.2`.
-
-8. Ejecuta el instalador:
-
-   ```bash
-   sudo bash install-pi.sh
-   ```
-
-9. Escribe dos veces la contraseña del servidor cuando te la pida: al menos 12 caracteres, sin comillas ni barras
-   invertidas. Lo más cómodo son letras, números y guiones.
-10. Al terminar verás `Snotes Server está en marcha (1.2.2).` (con la versión que toque) y, debajo, la dirección,
-    por ejemplo `http://192.168.1.50:8787/dav/`. Apúntala.
-11. Comprueba que está activo:
-
-    ```bash
-    sudo systemctl status snotes
-    ```
-
-    Debe decir `active (running)`. Pulsa `q` para salir.
-
-Ya arranca solo cada vez que enciendes el equipo. Para actualizarlo, copias de los datos, cambiar la contraseña o
-desinstalarlo, todo funciona igual que en la Raspberry: mira esos apartados en la
+Ya arranca solo cada vez que enciendes el equipo. Para actualizarlo, pega la misma orden del paso 4. Para copias de
+los datos, cambiar la contraseña o desinstalarlo, todo funciona igual que en la Raspberry: mira esos apartados en la
 [guía de la Raspberry Pi](raspberry-pi.md#actualizar-el-servidor).
 
 ### Si tienes el cortafuegos activado
@@ -179,7 +166,7 @@ En la configuración de energía de tu escritorio, desactiva la suspensión auto
    py snotes_server.py --version
    ```
 
-   Deberías ver `Snotes Server` y su versión, por ejemplo `Snotes Server 1.2.2`.
+   Deberías ver `Snotes Server` y su versión, por ejemplo `Snotes Server 1.3.0`.
 
 ### Probarlo a mano
 
@@ -200,7 +187,7 @@ En la configuración de energía de tu escritorio, desactiva la suspensión auto
 3. Deberías ver líneas como estas:
 
    ```text
-   2026-12-13 10:00:00,000 INFO Snotes Server 1.2.2 listo: http://192.168.1.50:8787/dav/ (edición en directo en /collab/)
+   2026-12-13 10:00:00,000 INFO Snotes Server 1.3.0 listo: http://192.168.1.50:8787/dav/ (edición en directo en /collab/)
    2026-12-13 10:00:00,001 INFO Datos en C:\Users\tu-usuario\SnotesServer\datos
    ```
 
@@ -365,7 +352,7 @@ anterior) y ejecuta la tarea otra vez. Tus datos, en `SnotesServer\datos`, no se
    python3 snotes_server.py --version
    ```
 
-   Deberías ver `Snotes Server 1.2.2` o la versión que toque.
+   Deberías ver `Snotes Server 1.3.0` o la versión que toque.
 
 5. Arranca el servidor para probarlo (cambia la contraseña por la tuya, de al menos 12 caracteres: desde la versión
    1.2.2, con menos el servidor no arranca). El espacio al principio de la línea hace que la contraseña no quede

@@ -37,7 +37,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-VERSION = "1.2.2"
+VERSION = "1.3.0"
 DAV_PREFIX = "/dav/"
 DISCOVERY_PORT = 47820
 DISCOVERY_QUERY = b"SNOTES?"
@@ -1512,6 +1512,8 @@ class DiscoveryResponder(threading.Thread):
             "port": self.cfg.port,
             "path": DAV_PREFIX,
             "tls": self.cfg.tls,
+            # Para que Snotes diga si hay una versión más nueva del servidor (solo llega a la red local).
+            "version": VERSION,
         }).encode("utf-8")
 
     def run(self) -> None:

@@ -480,10 +480,31 @@ en el dispositivo y vuelve a sincronizar.
 
 ## El servidor no se descarga
 
-Lo que ves: al pegar la orden que descarga el servidor, una línea que empieza por `curl:`, por ejemplo `curl: (22)`, y
-al volver a pegarla sale otra vez.
+Lo que ves: al pegar la orden que instala o actualiza el servidor (o la que lo descarga, en Windows y macOS), una línea
+que empieza por `curl:`, por ejemplo `curl: (22)` o `curl: (6)`, y al volver a pegarla sale otra vez. Si la descarga
+falla, el instalador no se ejecuta: el servidor que tuvieras sigue igual.
 
-1. **Comprueba que el equipo tiene internet.** En la Raspberry (o en el equipo donde descargas), escribe:
+Si en lugar de eso ves «El instalador está incompleto o dañado. Descárgalo de nuevo y repite.», el archivo ha llegado
+mal, por ejemplo porque la conexión se cortó a mitad. No se ha instalado ni cambiado nada. Vuelve a pegar la orden:
+descarga el instalador de nuevo y sustituye al dañado. Si sale otra vez, sigue los pasos de más abajo.
+
+Algunos mensajes tienen arreglo directo:
+
+- **`curl: (22) The requested URL returned error: 404`**: el instalador aún no está publicado. No es cosa de tu
+  equipo: prueba dentro de un rato.
+- **`curl: (23)`**: no se puede escribir en la carpeta en la que estás. Escribe `cd`, pulsa Intro y vuelve a pegar la
+  orden.
+- **Texto rojo que habla de «fsSLO» o de «&&»**: la has pegado en tu ordenador y no en la Raspberry. Entra primero por
+  SSH, como en [Entrar en la Raspberry por SSH](raspberry-pi.md#4-entrar-en-la-raspberry-por-ssh), y vuelve a pegarla.
+
+Si no es ninguno de estos:
+
+1. **Copia la orden entera.** Va en una sola línea, sin cortes ni espacios de más. Lo más seguro es copiarla desde
+   Snotes: en «Ajustes › Sincronización › Conexiones › Servidor», junto a «Montar un servidor Snotes», pulsa «Cómo» y
+   después «Copiar la orden». También está en la
+   [guía de la Raspberry Pi](raspberry-pi.md#6-instalar-el-servidor-snotes).
+
+2. **Comprueba que el equipo tiene internet.** En la Raspberry (o en el equipo donde descargas), escribe:
 
    ```bash
    ping -c 3 github.com
@@ -494,7 +515,7 @@ al volver a pegarla sale otra vez.
    internet: revisa el cable o el wifi, reinicia el router y vuelve a probar. Para reiniciar la Raspberry, escribe
    `sudo reboot` y vuelve a entrar por SSH al cabo de un par de minutos.
 
-2. **Comprueba la fecha y la hora del equipo.** Escribe:
+3. **Comprueba la fecha y la hora del equipo.** Escribe:
 
    ```bash
    date
@@ -503,11 +524,11 @@ al volver a pegarla sale otra vez.
    Debe salir la fecha y la hora de hoy. Si están mal, las conexiones seguras fallan. La Raspberry pone la hora sola
    en cuanto tiene internet: espera unos minutos o reiníciala con `sudo reboot` y vuelve a mirar.
 
-3. **Vuelve a probar más tarde.** A veces GitHub, la web donde se publica el servidor, falla un rato. Espera media hora
+4. **Vuelve a probar más tarde.** A veces GitHub, la web donde se publica el servidor, falla un rato. Espera media hora
    y vuelve a pegar la orden.
 
-4. **Si sigue sin descargarse**, escribe a `mrsecret_official@protonmail.com` y copia en el correo la línea que empieza
-   por `curl:`. No pongas en el correo ninguna contraseña.
+5. **Si sigue sin descargarse**, escribe a `mrsecret_official@protonmail.com` y copia en el correo la línea que empieza
+   por `curl:` o el mensaje que veas. No pongas en el correo ninguna contraseña.
 
 ## El servidor no arranca
 

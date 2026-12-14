@@ -3,15 +3,21 @@
 # Uso:  sudo bash install-pi.sh
 # Variables opcionales: SNOTES_USER, SNOTES_PASSWORD, SNOTES_PORT, SNOTES_NAME
 #
-# Si junto a este script faltan snotes_server.py o snotes.service, se descargan de
+# Lo normal es usar el instalador de un solo archivo de cada versión, que es este mismo script con los archivos del
+# servidor dentro (lo genera server/empaquetar.py) y sirve igual para instalar y para actualizar:
+#   cd ~ && curl -fsSLO https://github.com/MrSecret-Official/Snotes/releases/latest/download/snotes-servidor.sh && sudo bash snotes-servidor.sh
+# Suelto, si junto a este script faltan snotes_server.py o snotes.service, se descargan de
 # https://github.com/MrSecret-Official/Snotes (carpeta servidor/). Al actualizar se conserva la configuración de
 # /etc/snotes/server.env: solo cambia lo que indiques con las variables de arriba.
 #
 # Secret Studios · Desarrollado por MrSecret · © 2026 Secret Studios
 set -euo pipefail
 
+# Todo va dentro de main, que se llama en la última línea: si la descarga se corta a medias, no se ejecuta nada.
+main() {
+
 if [[ $EUID -ne 0 ]]; then
-  echo "Ejecuta este script con sudo:  sudo bash install-pi.sh" >&2
+  echo "Ejecuta este script con sudo:  sudo bash $(basename "${BASH_SOURCE[0]:-install-pi.sh}")" >&2
   exit 1
 fi
 
@@ -28,7 +34,7 @@ if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
 fi
 
 command -v python3 >/dev/null || { echo "Falta python3. Instálalo con:  sudo apt install python3" >&2; exit 1; }
-python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' \
+python3 -I -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' \
   || { echo "Se necesita Python 3.9 o superior." >&2; exit 1; }
 command -v systemctl >/dev/null || { echo "Este instalador necesita systemd." >&2; exit 1; }
 
@@ -39,6 +45,15 @@ trap 'rm -rf "$SRC"' EXIT
 
 fetch() {
   local name="$1"
+  # En el instalador de un solo archivo, los archivos van dentro y se comprueban con su SHA-256. Mandan sobre los que
+  # haya junto a él, que pueden ser de una versión anterior.
+  if declare -F snotes_embedded >/dev/null; then
+    if ! snotes_embedded "$name" "$SRC/$name"; then
+      echo "El instalador está incompleto o dañado. Descárgalo de nuevo y repite." >&2
+      exit 1
+    fi
+    return 0
+  fi
   if [[ -n "$HERE" && -f "$HERE/$name" ]]; then
     cp "$HERE/$name" "$SRC/$name"
     return 0
@@ -56,7 +71,11 @@ fetch() {
 
 fetch snotes_server.py
 fetch snotes.service
-if [[ -n "$HERE" && -f "$HERE/README.md" ]]; then cp "$HERE/README.md" "$SRC/README.md"; fi
+if declare -F snotes_embedded >/dev/null; then
+  fetch README.md
+elif [[ -n "$HERE" && -f "$HERE/README.md" ]]; then
+  cp "$HERE/README.md" "$SRC/README.md"
+fi
 
 # Comprobar que lo descargado es el servidor y no una página de error o un archivo cortado. Solo se lee y se analiza
 # su sintaxis: no se ejecuta nada descargado como root.
@@ -113,11 +132,12 @@ while [[ -z "$PASSWORD" ]]; do
     echo "No hay terminal para pedir la contraseña. Ejecuta el instalador desde una ventana de terminal (por SSH, por ejemplo)." >&2
     exit 1
   fi
-  read -r -s -p "Contraseña para Snotes (mínimo 12 caracteres): " P1 </dev/tty; echo
+  read -r -s -p "Elige la contraseña del servidor (12 caracteres o más): " P1 </dev/tty; echo
   read -r -s -p "Repítela: " P2 </dev/tty; echo
   if [[ "$P1" != "$P2" ]]; then echo "No coinciden. Prueba otra vez."; continue; fi
   if [[ ${#P1} -lt 12 ]]; then echo "Demasiado corta: usa al menos 12 caracteres."; continue; fi
   if [[ "$P1" =~ ^[[:space:]] || "$P1" =~ [[:space:]]$ ]]; then echo "Sin espacios al principio ni al final."; continue; fi
+  if [[ "$P1" == *[\"\'\\]* || "$P1" =~ [[:cntrl:]] ]]; then echo "Sin comillas ni barras invertidas. Prueba otra vez."; continue; fi
   PASSWORD="$P1"
 done
 # Al actualizar con otra contraseña (la antigua era corta o llega en SNOTES_PASSWORD), hay que escribirla en Snotes.
@@ -206,5 +226,9 @@ elif [[ $UPDATING == no && $LOCAL_ONLY == no ]]; then
   echo "En Snotes: Ajustes › Sincronización › Conexiones › Servidor › Configurar › Buscar."
 fi
 if [[ $LOCAL_ONLY == no ]]; then
-  echo "Sin HTTPS, la contraseña del servidor y el tráfico viajan sin cifrar por tu red: activa el cifrado de extremo a extremo en Snotes."
+  echo "Si aún no lo tienes, activa en Snotes el cifrado de extremo a extremo: sin HTTPS, la contraseña del servidor y el tráfico viajan sin cifrar por tu red."
 fi
+}
+
+# En la misma línea que main: bash no vuelve a leer el archivo, aunque cambie mientras se instala.
+main "$@"; exit $?
