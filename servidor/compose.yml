@@ -1,0 +1,43 @@
+# Snotes Server con Docker Compose (un NAS Synology, QNAP, Unraid, TrueNAS o cualquier equipo con Linux y Docker).
+#
+# En la carpeta que contiene este archivo, Dockerfile y snotes_server.py:
+#   1. Crea un archivo .env al lado con la contraseña (al menos 12 caracteres, mejor una frase). Si lleva $ o #,
+#      ponla entre comillas simples:
+#        SNOTES_PASSWORD='una frase larga que solo sepas tú'
+#   2. chmod 600 .env
+#   3. docker compose up -d
+#
+# Usa la red del propio equipo (network_mode: host) para que Snotes lo encuentre solo, con «Buscar» en Ajustes ›
+# Sincronización › Conexiones › Servidor › «Configurar»; escucha en el puerto 8787 (si el equipo tiene cortafuegos,
+# abre 8787/TCP y 47820/UDP). Solo en Linux: en Docker Desktop de Windows o Mac, sigue la guía «Otro equipo de casa».
+# Las notas quedan en el volumen snotes-data, el mismo que usa la orden «docker run» de la guía: si ya lo tenías así,
+# quita antes ese contenedor (docker rm -f snotes) y seguirás con tus datos. Para actualizar, cambia
+# snotes_server.py por el nuevo y: docker compose up -d --build
+#
+# Secret Studios · Desarrollado por MrSecret · © 2026 Secret Studios
+
+services:
+  snotes:
+    build: .
+    image: snotes-server
+    container_name: snotes
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      SNOTES_PASSWORD: ${SNOTES_PASSWORD:?Falta SNOTES_PASSWORD en el archivo .env}
+      SNOTES_USER: ${SNOTES_USER:-snotes}
+      SNOTES_PORT: ${SNOTES_PORT:-8787}
+      SNOTES_NAME: ${SNOTES_NAME:-snotes-nas}
+    volumes:
+      - snotes-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  snotes-data:
+    name: snotes-data

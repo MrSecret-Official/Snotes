@@ -75,6 +75,10 @@ orden:
 
    Debe decir `active (running)`. Si no, mira [El servidor no arranca](#el-servidor-no-arranca).
 
+   En Windows, con la vía rápida: comprueba que tu sesión de Windows está iniciada y mira el registro, como en
+   [Cómo ver el registro del servidor](#cómo-ver-el-registro-del-servidor); si está en marcha, verás
+   `listo: http://…:8787/dav/`.
+
 2. **Tu dispositivo está en el mismo wifi que el servidor.** No en datos móviles, no en la red de invitados del
    router, no en un repetidor que crea una red aparte. Muchos routers tienen dos redes (2,4 GHz y 5 GHz): normalmente
    son la misma red, pero en algunos no.
@@ -113,7 +117,10 @@ Snotes no consigue hablar con el servidor. Comprueba:
    «Buscar» y elige el servidor otra vez, o escribe la IP nueva. Para que no vuelva a pasar, reserva la IP en el router
    (lo explica la [guía de la Raspberry Pi](raspberry-pi.md#8-encontrar-la-dirección-ip-y-fijarla)).
 4. **Que la dirección está bien escrita**: `http://`, la IP, `:8787` y `/dav/` al final.
-5. **Que el ordenador del servidor no está suspendido**, si no es una Raspberry.
+5. **Que el ordenador del servidor no está suspendido**, si no es una Raspberry. Si lo instalaste en Windows con la
+   [vía rápida](otro-equipo.md#windows-la-vía-rápida), además tiene que estar con tu sesión de Windows iniciada (vale
+   con la pantalla bloqueada): tras un reinicio, por ejemplo por una actualización de Windows, el servidor no vuelve
+   hasta que inicias sesión.
 
 Snotes reintenta solo varias veces antes de mostrar el error, y vuelve a probar en la siguiente sincronización
 automática. Si el servidor estaba apagado un rato, en cuanto vuelva se pondrá al día sin que hagas nada.
@@ -235,8 +242,10 @@ Hay dos casos.
 ### El servidor corre en Windows y nadie lo ve
 
 1. Comprueba que la red de ese ordenador es **privada** (como arriba).
-2. Abre los dos puertos del servidor, como se explica en
+2. Si lo instalaste con la [vía rápida](otro-equipo.md#windows-la-vía-rápida), vuelve a pegar su orden y pulsa «Sí»
+   cuando Windows pregunte; si lo hiciste a mano, abre los dos puertos del servidor como en
    [Abrir los puertos en el cortafuegos de Windows](otro-equipo.md#abrir-los-puertos-en-el-cortafuegos-de-windows).
+   Si no te pregunta nada, el cortafuegos ya estaba bien: sigue con el paso 3.
 3. Desde otro dispositivo, abre el navegador y entra en `http://IP-del-ordenador:8787/dav/`. Si te pide usuario y
    contraseña, el puerto está abierto. Tras escribirlos, verás «Es una carpeta.»: es lo normal, el servidor no está
    pensado para el navegador.
@@ -545,7 +554,9 @@ Mira el registro (siguiente apartado) y busca uno de estos mensajes:
 - **«Address already in use»** (en Windows, un mensaje que dice que solo se permite un uso de cada dirección de
   socket). Otro programa ya usa el puerto `8787`, o el servidor ya estaba arrancado en otra
   ventana. Cierra la otra copia, o cambia `SNOTES_PORT` en `/etc/snotes/server.env` (y usa ese puerto en la dirección
-  de Snotes).
+  de Snotes). En Windows, si antes lo montaste a mano, deshabilita esa tarea en el Programador de tareas (clic
+  derecho › «Deshabilitar»). Con la vía rápida, para usar otro puerto, añade `-Puerto 8788` tras
+  `.\instalar-windows.ps1` en su orden y vuelve a pegarla.
 - **«Error: --cert y --key van juntos.»** Si usas certificado propio, hay que indicar los dos archivos.
 - **`Permission denied`**. El servidor no puede escribir en la carpeta de datos. En la Raspberry:
 
@@ -591,7 +602,13 @@ sudo journalctl -u snotes -f
 
 Pulsa Ctrl y C para salir.
 
-**Windows** (con la tarea programada):
+**Windows**, si lo instalaste con la [vía rápida](otro-equipo.md#windows-la-vía-rápida):
+
+```powershell
+Get-Content "$env:LOCALAPPDATA\Snotes Server\servidor.log" -Tail 50
+```
+
+Si lo montaste a mano, con la tarea programada:
 
 ```powershell
 Get-Content $HOME\SnotesServer\registro.txt -Tail 50

@@ -46,6 +46,9 @@ Huella SHA-256 del certificado de firma:
 
 ## Instalar en Windows
 
+Lo más sencillo es el instalador: descarga `Snotes-<versión>-windows-x64-instalador.exe` de la última versión y
+ábrelo. Si prefieres no instalar nada:
+
 1. Descarga `Snotes-<versión>-windows-x64.zip` de la última versión.
 2. Descomprímelo en una carpeta tuya (por ejemplo, `Documentos\Snotes`) y abre `Snotes.exe`.
 
@@ -54,7 +57,7 @@ avisar con SmartScreen («Más información» › «Ejecutar de todas formas»).
 el SHA-256 de `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\Snotes-1.0.5-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Snotes-1.1.0-windows-x64.zip -Algorithm SHA256
 ```
 
 Para actualizar, cierra Snotes y descomprime la versión nueva encima de la anterior, reemplazando los archivos. Tus

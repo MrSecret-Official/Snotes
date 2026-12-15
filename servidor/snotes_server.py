@@ -37,7 +37,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 DAV_PREFIX = "/dav/"
 DISCOVERY_PORT = 47820
 DISCOVERY_QUERY = b"SNOTES?"
@@ -1499,7 +1499,7 @@ class DiscoveryResponder(threading.Thread):
         super().__init__(daemon=True, name="snotes-discovery")
         self.cfg = cfg
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        _reserve_port(self.sock)
         self.sock.bind(("", port))
         self.sock.settimeout(1.0)
         self.port = self.sock.getsockname()[1]
@@ -1540,12 +1540,30 @@ class DiscoveryResponder(threading.Thread):
             pass
 
 
+def _reserve_port(sock: socket.socket) -> None:
+    """En Linux y macOS, SO_REUSEADDR deja volver a arrancar enseguida en el mismo puerto. En Windows significa otra
+    cosa: otro programa podría ponerse en el mismo puerto y quedarse con las conexiones (y con la contraseña), así que
+    allí el puerto se pide en exclusiva."""
+    if os.name == "nt":
+        sock.setsockopt(socket.SOL_SOCKET, getattr(socket, "SO_EXCLUSIVEADDRUSE", -5), 1)
+    else:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+
+
+class _HTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = False  # lo decide _reserve_port según el sistema
+
+    def server_bind(self):
+        _reserve_port(self.socket)
+        super().server_bind()
+
+
 def build_server(cfg: Config, bind: str, port: int,
                  tls_context: Optional[ssl.SSLContext] = None) -> ThreadingHTTPServer:
     collab = CollabStore(cfg.data)
     auth_limiter = AuthLimiter()
     handler = type("SnotesHandler", (Handler,), {"cfg": cfg, "collab": collab, "auth_limiter": auth_limiter})
-    httpd = ThreadingHTTPServer((bind, port), handler)
+    httpd = _HTTPServer((bind, port), handler)
     httpd.collab = collab  # type: ignore[attr-defined]
     httpd.auth_limiter = auth_limiter  # type: ignore[attr-defined]
     httpd.daemon_threads = True

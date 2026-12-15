@@ -135,6 +135,41 @@ docker run -d --name snotes --restart unless-stopped \
   -e SNOTES_PASSWORD='una-contraseña-larga' -v snotes-data:/data snotes-server
 ```
 
+En Windows, sin ventanas: `instalar-windows.ps1`, junto a `snotes_server.py`, lo instala solo para tu cuenta, sin ser
+administrador. Copia el servidor a `%LOCALAPPDATA%\Snotes Server`, pide una contraseña nueva para el servidor (12
+caracteres o más, dos veces; si ya hay una, Intro la conserva) y la guarda en `clave.txt`, en claro pero con permisos
+solo para tu cuenta. Crea la tarea programada «Snotes Server», que lo abre con `pythonw` al iniciar sesión, sin
+ventanas, y pide permiso de administrador una vez para dejar pasar a `pythonw` por TCP 8787 y UDP 47820 desde la red
+local, solo en redes privadas. Necesita Python 3. La guía, con la orden de una línea que lo descarga:
+[guías de Snotes › Otro equipo › Windows, la vía rápida](https://github.com/MrSecret-Official/Snotes/blob/main/guias/otro-equipo.md#windows-la-vía-rápida).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\instalar-windows.ps1
+```
+
+- `-Datos <carpeta>`: dónde guardar los datos (de serie, `%USERPROFILE%\snotes-data`).
+- `-Puerto <número>`: de serie, 8787.
+- `-Quitar`: quita la tarea, lo instalado y, con permiso de administrador, las reglas del cortafuegos. Los datos no se
+  tocan.
+
+El registro va a `%LOCALAPPDATA%\Snotes Server\servidor.log`, con la IP y la ruta de cada petición; al pasar de 1 MB
+se aparta como `servidor.log.1`.
+
+Con Docker Compose (un NAS o cualquier equipo con Linux; no en Docker Desktop de Windows o Mac): `compose.yml`, junto a
+`Dockerfile` y `snotes_server.py`, y un archivo `.env` al lado con la contraseña (entre comillas simples si lleva `$` o
+`#`; queda en claro, así que `chmod 600 .env`):
+
+```text
+SNOTES_PASSWORD=una-contraseña-larga
+```
+
+y después `docker compose up -d`.
+
+Al compilar descarga `python:3-slim` de Docker Hub. Usa la red del equipo (`network_mode: host`), así que «Buscar» lo
+encuentra como `snotes-nas`; si el equipo tiene cortafuegos, abre 8787/TCP y 47820/UDP. Los datos quedan en el volumen
+`snotes-data` y el registro, con las IP, en `docker logs snotes`. Para actualizar, baja los archivos de nuevo y
+`docker compose up -d --build`.
+
 ## HTTPS y acceso desde fuera de casa
 
 Sin HTTPS, el tráfico entre Snotes y el servidor viaja sin cifrar por tu red local. Opciones:
