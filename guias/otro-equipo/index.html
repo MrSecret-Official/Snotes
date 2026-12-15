@@ -39,10 +39,11 @@
     <h2 class="etiqueta" id="antes-de-empezar">Antes de empezar</h2>
     <dl class="ficha">
     <dt>Lo que consigues</dt><dd>El servidor Snotes funcionando en un ordenador de tu casa (Linux, Windows o Mac) o en Docker, arrancando solo, y Snotes sincronizando con él.</dd>
-    <dt>Lo que necesitas</dt><dd>Un ordenador que esté encendido cuando sincronices, con Python 3.9 o superior (la guía explica cómo comprobarlo e instalarlo). En Linux y en Windows, poder usar la cuenta de administrador.</dd>
-    <dt>Tiempo</dt><dd>Entre media hora y una hora, según el sistema.</dd>
+    <dt>Lo que necesitas</dt><dd>Un ordenador que esté encendido cuando sincronices, con Python 3.9 o superior (la guía explica cómo comprobarlo e instalarlo). En Linux, poder usar la cuenta de administrador; en Windows, poder pulsar «Sí» una vez cuando Windows pida permiso.</dd>
+    <dt>Tiempo</dt><dd>Unos 10 minutos en Windows con <a href="#windows-via-rapida">la vía rápida</a>; entre media hora y una hora por las demás vías.</dd>
     </dl>
     </section>
+    <p><strong>¿Qué equipo es?</strong> <a href="#windows-via-rapida">Windows (la vía rápida, 10 minutos)</a> · <a href="#macos">Mac</a> · <a href="#linux-debian-ubuntu-linux-mint-y-parecidos">Linux</a> · <a href="#docker">NAS o Docker</a></p>
     <p>Si no sabes qué es sincronizar o el cifrado de extremo a extremo, mira primero <a href="../">el índice de las guías</a>.</p>
     <h2 id="antes-de-elegir-equipo">Antes de elegir equipo</h2>
     <p>El servidor solo funciona mientras el ordenador está encendido y despierto. Si el ordenador se suspende o se apaga, tus dispositivos no podrán sincronizar hasta que vuelva (tus notas siguen en ellos, no se pierde nada).</p>
@@ -100,7 +101,34 @@
     <pre tabindex="0" data-etiqueta="Terminal"><code>sudo firewall-cmd --reload</code></pre>
     <h3 id="que-no-se-suspenda">Que no se suspenda</h3>
     <p>En la configuración de energía de tu escritorio, desactiva la suspensión automática cuando esté enchufado.</p>
-    <h2 id="windows-con-python">Windows, con Python</h2>
+    <h2 id="windows-via-rapida">Windows, la vía rápida</h2>
+    <p>Un solo archivo lo deja todo hecho: instala el servidor para tu cuenta, guarda la contraseña en un archivo que solo tú puedes leer, lo deja abriéndose solo al iniciar sesión, sin ventanas, y lo abre a la red de casa. Unos 10 minutos.</p>
+    <ol class="pasos">
+    <li>Instala Python 3, como se explica en <a href="#instalar-python">Instalar Python</a>. Si ya lo tienes, sigue.</li>
+    <li>Abre PowerShell: pulsa la tecla de Windows, escribe <code>PowerShell</code> y abre «Windows PowerShell». No hace falta abrirlo como administrador.</li>
+    <li><p>Copia esta orden, que va en una sola línea, pégala y pulsa Intro. Crea la carpeta <code>SnotesServer</code> en tu carpeta personal, descarga en ella el servidor y su instalador, y lo ejecuta:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>New-Item -ItemType Directory -Force $HOME\SnotesServer | Out-Null; cd $HOME\SnotesServer; curl.exe -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/snotes_server.py https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/instalar-windows.ps1; if ($LASTEXITCODE -eq 0) { powershell -ExecutionPolicy Bypass -File .\instalar-windows.ps1 }</code></pre>
+    <p class="nota">Para copiarla entera, haz triple clic sobre ella y pulsa Ctrl y C.</p>
+    <p>Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado y no se ha ejecutado nada. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p></li>
+    <li>Elige la contraseña del servidor. Es una contraseña nueva, solo para el servidor: no pongas la de Windows. Al menos 12 caracteres; una frase va bien. Mientras la escribes solo verás asteriscos. Pulsa Intro, escríbela otra vez y pulsa Intro. Apúntala: la escribirás en Snotes, en cada dispositivo.</li>
+    <li>Windows te preguntará si quieres permitir que «Windows PowerShell» haga cambios en el dispositivo. Pulsa «Sí»: es solo para abrir el servidor a tu red de casa (en redes privadas). Si tu cuenta no es de administrador, quien lo sea tendrá que escribir su contraseña.</li>
+    <li>Al terminar verás <code>Listo: Snotes Server está en marcha en http://…:8787/dav/</code>, con la dirección de tu equipo, por ejemplo <code>http://192.168.1.50:8787/dav/</code>. Apúntala por si «Buscar» no lo encuentra. Si empieza por «Casi listo», no diste permiso en el paso anterior: vuelve a pegar la orden y pulsa «Sí».</li>
+    <li>Comprueba que tu red es privada (<a href="#tu-red-tiene-que-ser-privada">Tu red tiene que ser «privada»</a>) y que Windows no se suspende (<a href="#que-windows-no-se-suspenda">Que Windows no se suspenda</a>).</li>
+    <li>Conecta Snotes, como se explica en <a href="#conectar-snotes">Conectar Snotes</a>.</li>
+    </ol>
+    <p>El servidor se abre al iniciar sesión en Windows, no antes: deja la sesión iniciada (puedes bloquear la pantalla). Sus datos se guardan en la carpeta <code>snotes-data</code> de tu carpeta personal.</p>
+    <h3 id="si-ya-lo-montaste-a-mano">Si ya lo montaste a mano con esta guía</h3>
+    <p>Para seguir con los datos que ya tienes, añade <code>-Datos $HOME\SnotesServer\datos</code> al final de la orden, dentro de la llave, justo detrás de <code>.\instalar-windows.ps1</code>. Queda así:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>New-Item -ItemType Directory -Force $HOME\SnotesServer | Out-Null; cd $HOME\SnotesServer; curl.exe -fsSL --remote-name-all https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/snotes_server.py https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/instalar-windows.ps1; if ($LASTEXITCODE -eq 0) { powershell -ExecutionPolicy Bypass -File .\instalar-windows.ps1 -Datos $HOME\SnotesServer\datos }</code></pre>
+    <p>Si creaste la tarea del Programador de tareas con otro nombre, deshabilítala o bórrala (clic derecho › «Deshabilitar» o «Eliminar»): si no, habría dos servidores peleando por el mismo puerto. Si se llamaba «Snotes Server», se sustituye sola.</p>
+    <p><strong>Para actualizarlo</strong>, vuelve a pegar la misma orden. Cuando diga <code>Ya hay una contraseña guardada. Pulsa Intro para conservarla o escribe una nueva</code>, pulsa Intro.</p>
+    <p><strong>Para quitarlo</strong>, pega esta orden. Deja de abrirse al iniciar sesión, borra lo instalado y, si pulsas «Sí» cuando Windows pida permiso, quita las reglas del cortafuegos. Tus datos no se tocan.</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>powershell -ExecutionPolicy Bypass -File $HOME\SnotesServer\instalar-windows.ps1 -Quitar</code></pre>
+    <p><strong>Si algo falla</strong>, mira las últimas líneas del registro del servidor:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>Get-Content "$env:LOCALAPPDATA\Snotes Server\servidor.log" -Tail 5</code></pre>
+    <p>Si está en marcha, verás la línea <code>INFO Snotes Server … listo: http://…:8787/dav/</code>. Si no, busca el mensaje en <a href="../problemas/">Problemas frecuentes</a>.</p>
+    <h2 id="windows-a-mano">Windows, a mano</h2>
+    <p>Solo si prefieres hacerlo paso a paso; <a href="#windows-via-rapida">la vía rápida</a> hace lo mismo.</p>
     <h3 id="instalar-python">Instalar Python</h3>
     <ol class="pasos">
     <li>Abre el navegador y entra en <code>https://www.python.org/downloads/</code>.</li>
@@ -110,8 +138,10 @@
     <li>Abre PowerShell: pulsa la tecla de Windows, escribe <code>PowerShell</code> y abre «Windows PowerShell».</li>
     <li><p>Comprueba que Python funciona:</p>
     <pre tabindex="0" data-etiqueta="PowerShell"><code>py --version</code></pre>
-    <p>Deberías ver algo como <code>Python 3.13.1</code>. Si dice que no reconoce <code>py</code>, cierra PowerShell, vuelve a abrirlo y prueba otra vez; si sigue igual, reinicia el ordenador.</p></li>
+    <p>Deberías ver algo como <code>Python 3.13.1</code>. Si dice que no reconoce <code>py</code>, cierra PowerShell, vuelve a abrirlo y prueba otra vez; si sigue igual, reinicia el ordenador.</p>
+    <p>Si en lugar de la versión te hace preguntas en inglés (por ejemplo, si quieres instalar Python ahora), contesta que sí a cada una: escribe <code>y</code> y pulsa Intro. Cuando termine, vuelve a escribir <code>py --version</code>.</p></li>
     </ol>
+    <p>Si venías de la <a href="#windows-via-rapida">vía rápida</a>, vuelve a su paso 2.</p>
     <h3 id="descargar-el-servidor">Descargar el servidor</h3>
     <ol class="pasos">
     <li><p>Crea una carpeta para el servidor dentro de tu carpeta personal:</p>
@@ -277,6 +307,39 @@ set "SNOTES_DATA=%USERPROFILE%\SnotesServer\datos"
     <p>Para actualizarlo: páralo con la orden anterior, vuelve a descargar <code>snotes_server.py</code> con la misma orden de antes y actívalo otra vez con <code>launchctl bootstrap</code> (paso 6).</p>
     <h2 id="docker">Docker</h2>
     <p>Docker es cómodo si ya lo usas (por ejemplo, en un NAS o en un servidor casero). Si no lo conoces, es más sencillo cualquiera de las opciones anteriores.</p>
+    <h3 id="docker-compose">En un NAS, con Docker Compose</h3>
+    <p>Si tu NAS (Synology, QNAP, Unraid, TrueNAS…) o tu servidor casero tiene Linux con Docker Compose, es la forma más cómoda: un archivo lo deja todo puesto y «Buscar» lo encuentra solo. Solo funciona en Linux: con Docker Desktop de Windows o de Mac, usa <a href="#docker-run">docker run</a>.</p>
+    <ol class="pasos">
+    <li>Abre una terminal en el equipo (en un NAS, normalmente por SSH).</li>
+    <li><p>Crea una carpeta y entra en ella:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>mkdir -p ~/snotes-servidor &amp;&amp; cd ~/snotes-servidor</code></pre></li>
+    <li><p>Descarga el programa, la receta del contenedor (<code>Dockerfile</code>) y la de Compose (<code>compose.yml</code>):</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>curl -fsSL --remote-name-all \
+  https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/snotes_server.py \
+  https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/Dockerfile \
+  https://raw.githubusercontent.com/MrSecret-Official/Snotes/main/servidor/compose.yml</code></pre>
+    <p>Si ves una línea que empieza por <code>curl:</code>, algún archivo no se ha descargado. Vuelve a pegar la orden; si sale otra vez, mira <a href="../problemas/#el-servidor-no-se-descarga">El servidor no se descarga</a>.</p></li>
+    <li><p>Crea el archivo de la contraseña, que se llama <code>.env</code> (con el punto delante):</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>nano .env</code></pre></li>
+    <li><p>Escribe esta línea con tu contraseña, de al menos 12 caracteres:</p>
+    <pre tabindex="0"><code>SNOTES_PASSWORD=limon-tortuga-faro-27-nube</code></pre>
+    <p>Si lleva <code>$</code> o <code>#</code>, ponla entre comillas simples: <code>SNOTES_PASSWORD='mi$frase#de-ejemplo-larga'</code>.</p></li>
+    <li>Guarda con Ctrl y O, Intro, y sal con Ctrl y X.</li>
+    <li><p>Haz que solo tú puedas leerlo, porque la contraseña queda escrita tal cual:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>chmod 600 .env</code></pre></li>
+    <li><p>Arráncalo:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>docker compose up -d</code></pre>
+    <p>La primera vez descarga de Docker Hub la imagen <code>python:3-slim</code> y construye la del servidor; tarda unos minutos. Si sale un error con <code>Falta SNOTES_PASSWORD en el archivo .env</code>, revisa que el archivo se llame exactamente <code>.env</code>, que esté en esta carpeta y que la línea empiece por <code>SNOTES_PASSWORD=</code>.</p></li>
+    <li><p>Comprueba que ha arrancado:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>docker logs snotes</code></pre>
+    <p>Deberías ver <code>INFO Snotes Server … listo: http://…:8787/dav/</code>. Ese registro anota también la IP de cada dispositivo que se conecta.</p></li>
+    </ol>
+    <p>En Snotes, «Buscar» lo encuentra como <code>snotes-nas</code>; conéctalo como en <a href="#conectar-snotes">Conectar Snotes</a>. Arranca solo cada vez que arranca Docker. Tus datos se guardan en el volumen <code>snotes-data</code>, el mismo que usa <code>docker run</code> más abajo. Si ya lo tenías montado así, quita antes ese contenedor con <code>docker rm -f snotes</code> y seguirás con tus datos.</p>
+    <p>Si el NAS tiene el cortafuegos activado, abre en él <code>8787</code> (TCP) y <code>47820</code> (UDP) para tu red de casa. No lo montes así en un equipo con IP pública (un VPS): quedaría abierto a internet; mira <a href="../fuera-de-casa/">Usar tu servidor fuera de casa</a>.</p>
+    <p>Para actualizarlo, entra en la carpeta, descarga otra vez los tres archivos (paso 3) y escribe:</p>
+    <pre tabindex="0" data-etiqueta="Terminal"><code>docker compose up -d --build</code></pre>
+    <h3 id="docker-run">Con docker run</h3>
+    <p>La forma de siempre, que sirve también en Docker Desktop.</p>
     <ol class="pasos">
     <li><p>Crea una carpeta y entra en ella:</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code>mkdir -p ~/snotes-servidor &amp;&amp; cd ~/snotes-servidor</code></pre></li>
@@ -338,6 +401,16 @@ SNOTES_NAME=snotes-docker</code></pre></li>
     <li>Sin HTTPS, la contraseña del servidor viaja sin proteger por tu red de casa.</li>
     <li>El registro del servidor anota la IP de cada dispositivo y las rutas pedidas, nunca títulos ni contenido.</li>
     <li>El servidor no se conecta a nada por su cuenta.</li>
+    </ul>
+    <h2 id="actualizar-el-servidor">Actualizar el servidor</h2>
+    <p>Cuando Snotes avisa de que hay una versión nueva del servidor, actualízalo por la misma vía por la que lo montaste. Tus notas, la contraseña y la configuración se conservan.</p>
+    <p>¿No recuerdas cómo lo montaste en Windows? Si en tu carpeta <code>SnotesServer</code> hay un archivo <code>instalar-windows.ps1</code>, usas la vía rápida; si no, lo montaste a mano.</p>
+    <ul>
+    <li><strong>Linux</strong>: pega la misma orden del <a href="#linux-debian-ubuntu-linux-mint-y-parecidos">paso 4</a>.</li>
+    <li><strong>Windows por la vía rápida</strong>: vuelve a pegar la <a href="#windows-via-rapida">misma orden</a> y, cuando pregunte por la contraseña, pulsa Intro para conservarla.</li>
+    <li><strong>Windows a mano</strong>: sigue <a href="#que-arranque-solo-en-windows">«Para actualizarlo»</a>.</li>
+    <li><strong>macOS</strong>: sigue <a href="#que-arranque-solo-en-macos">«Para actualizarlo»</a>.</li>
+    <li><strong>Docker</strong>: sigue <a href="#docker-compose">Docker Compose</a> o <a href="#docker-run">docker run</a>, en su «Para actualizarlo».</li>
     </ul>
     <h2 id="si-algo-falla">Si algo falla</h2>
     <ul>

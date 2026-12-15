@@ -79,7 +79,8 @@
     <ol class="pasos">
     <li><p><strong>El servidor está encendido y en marcha.</strong> En la Raspberry, por SSH:</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code>sudo systemctl status snotes</code></pre>
-    <p>Debe decir <code>active (running)</code>. Si no, mira <a href="#el-servidor-no-arranca">El servidor no arranca</a>.</p></li>
+    <p>Debe decir <code>active (running)</code>. Si no, mira <a href="#el-servidor-no-arranca">El servidor no arranca</a>.</p>
+    <p>En Windows, con la vía rápida: comprueba que tu sesión de Windows está iniciada y mira el registro, como en <a href="#como-ver-el-registro-del-servidor">Cómo ver el registro del servidor</a>; si está en marcha, verás <code>listo: http://…:8787/dav/</code>.</p></li>
     <li><strong>Tu dispositivo está en el mismo wifi que el servidor.</strong> No en datos móviles, no en la red de invitados del router, no en un repetidor que crea una red aparte. Muchos routers tienen dos redes (2,4 GHz y 5 GHz): normalmente son la misma red, pero en algunos no.</li>
     <li><strong>No tienes una VPN activada en el dispositivo.</strong> Algunas VPN impiden ver los aparatos de casa. Desactívala un momento y vuelve a buscar. (Tailscale no molesta, pero tampoco permite «Buscar»: con Tailscale la dirección se escribe a mano.)</li>
     <li><strong>Tu router no aísla los dispositivos.</strong> Algunos routers, sobre todo en redes de invitados, tienen una opción de «aislamiento de clientes» o «aislamiento de AP» que impide que los aparatos se vean entre sí. Si está activada en tu red principal, desactívala.</li>
@@ -97,7 +98,7 @@
     <li><strong>Que estás en casa</strong>, o que tienes Tailscale activado si usas su dirección. Mira <a href="#el-movil-esta-en-datos-y-no-en-el-wifi">El móvil está en datos y no en el wifi</a>.</li>
     <li><strong>Que la IP no ha cambiado.</strong> Si el router le dio otra dirección al servidor (pasa tras cortes de luz), pulsa «Buscar» y elige el servidor otra vez, o escribe la IP nueva. Para que no vuelva a pasar, reserva la IP en el router (lo explica la <a href="../raspberry-pi/#8-encontrar-la-direccion-ip-y-fijarla">guía de la Raspberry Pi</a>).</li>
     <li><strong>Que la dirección está bien escrita</strong>: <code>http://</code>, la IP, <code>:8787</code> y <code>/dav/</code> al final.</li>
-    <li><strong>Que el ordenador del servidor no está suspendido</strong>, si no es una Raspberry.</li>
+    <li><strong>Que el ordenador del servidor no está suspendido</strong>, si no es una Raspberry. Si lo instalaste en Windows con la <a href="../otro-equipo/#windows-via-rapida">vía rápida</a>, además tiene que estar con tu sesión de Windows iniciada (vale con la pantalla bloqueada): tras un reinicio, por ejemplo por una actualización de Windows, el servidor no vuelve hasta que inicias sesión.</li>
     </ol>
     <p>Snotes reintenta solo varias veces antes de mostrar el error, y vuelve a probar en la siguiente sincronización automática. Si el servidor estaba apagado un rato, en cuanto vuelva se pondrá al día sin que hagas nada.</p>
     <h2 id="el-movil-esta-en-datos-y-no-en-el-wifi">El móvil está en datos y no en el wifi</h2>
@@ -165,7 +166,7 @@
     <h3 id="el-servidor-corre-en-windows-y-nadie-lo-ve">El servidor corre en Windows y nadie lo ve</h3>
     <ol class="pasos">
     <li>Comprueba que la red de ese ordenador es <strong>privada</strong> (como arriba).</li>
-    <li>Abre los dos puertos del servidor, como se explica en <a href="../otro-equipo/#abrir-los-puertos-en-el-cortafuegos-de-windows">Abrir los puertos en el cortafuegos de Windows</a>.</li>
+    <li>Si lo instalaste con la <a href="../otro-equipo/#windows-via-rapida">vía rápida</a>, vuelve a pegar su orden y pulsa «Sí» cuando Windows pregunte; si lo hiciste a mano, abre los dos puertos del servidor como en <a href="../otro-equipo/#abrir-los-puertos-en-el-cortafuegos-de-windows">Abrir los puertos en el cortafuegos de Windows</a>. Si no te pregunta nada, el cortafuegos ya estaba bien: sigue con el paso 3.</li>
     <li>Desde otro dispositivo, abre el navegador y entra en <code>http://IP-del-ordenador:8787/dav/</code>. Si te pide usuario y contraseña, el puerto está abierto. Tras escribirlos, verás «Es una carpeta.»: es lo normal, el servidor no está pensado para el navegador.</li>
     </ol>
     <p>Si tienes otro antivirus con cortafuegos propio, también tendrás que permitir los puertos <code>8787</code> (TCP) y <code>47820</code> (UDP) en él.</p>
@@ -320,7 +321,7 @@
     <ul>
     <li><strong>«Error: falta la contraseña. Define SNOTES_PASSWORD o usa --password.»</strong> El servidor no tiene contraseña. En la Raspberry, revisa que <code>/etc/snotes/server.env</code> tiene la línea <code>SNOTES_PASSWORD=…</code>. Si arrancas el servidor a mano, define la contraseña antes, como explica <a href="../otro-equipo/">otro equipo</a>.</li>
     <li><strong>«Error: la contraseña es demasiado corta. Usa al menos 12 caracteres…».</strong> Desde la versión 1.2.2, el servidor no arranca con una contraseña de menos de 12 caracteres. Pon una más larga donde la tengas guardada y escríbela también en Snotes en todos tus dispositivos. En la Raspberry o en Linux, en <code>/etc/snotes/server.env</code>, como explica <a href="../raspberry-pi/#usuario-y-contrasena-del-servidor">Usuario y contraseña del servidor</a>; con Docker, en <code>snotes.env</code>; en Windows, en <code>arrancar.cmd</code>; en macOS, en el archivo de arranque <code>.plist</code>.</li>
-    <li><strong>«Address already in use»</strong> (en Windows, un mensaje que dice que solo se permite un uso de cada dirección de socket). Otro programa ya usa el puerto <code>8787</code>, o el servidor ya estaba arrancado en otra ventana. Cierra la otra copia, o cambia <code>SNOTES_PORT</code> en <code>/etc/snotes/server.env</code> (y usa ese puerto en la dirección de Snotes).</li>
+    <li><strong>«Address already in use»</strong> (en Windows, un mensaje que dice que solo se permite un uso de cada dirección de socket). Otro programa ya usa el puerto <code>8787</code>, o el servidor ya estaba arrancado en otra ventana. Cierra la otra copia, o cambia <code>SNOTES_PORT</code> en <code>/etc/snotes/server.env</code> (y usa ese puerto en la dirección de Snotes). En Windows, si antes lo montaste a mano, deshabilita esa tarea en el Programador de tareas (clic derecho › «Deshabilitar»). Con la vía rápida, para usar otro puerto, añade <code>-Puerto 8788</code> tras <code>.\instalar-windows.ps1</code> en su orden y vuelve a pegarla.</li>
     <li><strong>«Error: --cert y --key van juntos.»</strong> Si usas certificado propio, hay que indicar los dos archivos.</li>
     <li><p><strong><code>Permission denied</code></strong>. El servidor no puede escribir en la carpeta de datos. En la Raspberry:</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code>sudo chown -R snotes:snotes /var/lib/snotes</code></pre>
@@ -341,7 +342,9 @@
     <p>Muestra las últimas 50 líneas. Para verlo en directo mientras sincronizas desde el móvil:</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code>sudo journalctl -u snotes -f</code></pre>
     <p>Pulsa Ctrl y C para salir.</p>
-    <p><strong>Windows</strong> (con la tarea programada):</p>
+    <p><strong>Windows</strong>, si lo instalaste con la <a href="../otro-equipo/#windows-via-rapida">vía rápida</a>:</p>
+    <pre tabindex="0" data-etiqueta="PowerShell"><code>Get-Content "$env:LOCALAPPDATA\Snotes Server\servidor.log" -Tail 50</code></pre>
+    <p>Si lo montaste a mano, con la tarea programada:</p>
     <pre tabindex="0" data-etiqueta="PowerShell"><code>Get-Content $HOME\SnotesServer\registro.txt -Tail 50</code></pre>
     <p><strong>macOS</strong> (con el arranque automático):</p>
     <pre tabindex="0" data-etiqueta="Terminal"><code>tail -n 50 ~/SnotesServer/registro.txt</code></pre>

@@ -39,9 +39,9 @@
       first in thirty seconds and then in detail, what is stored on your device, who Snotes may connect to when you turn
       it on, what it does with your Google data, what each party sees and what you can decide.</p>
     <dl class="meta">
-      <div><dt>Version</dt><dd>1.2</dd></div>
-      <div><dt>Effective from</dt><dd>13 December 2026</dd></div>
-      <div><dt>Applies to</dt><dd>Snotes 1.0.5 and later, on Windows and Android (version 1.1 applies to Snotes 1.0.4; version 1.0 to Snotes 1.0.2 and 1.0.3)</dd></div>
+      <div><dt>Version</dt><dd>1.3</dd></div>
+      <div><dt>Effective from</dt><dd>15 December 2026</dd></div>
+      <div><dt>Applies to</dt><dd>Snotes 1.1.0 and later, on Windows and Android (version 1.2 applies to Snotes 1.0.5; version 1.1 to Snotes 1.0.4; version 1.0 to Snotes 1.0.2 and 1.0.3)</dd></div>
     </dl>
     <p class="nota">The app’s interface is in Spanish. Where this policy names a button or setting, it gives the Spanish
       name first and an English translation in parentheses.</p>
@@ -133,9 +133,10 @@
         <li><strong>Importing from other apps.</strong> Exports from Google Keep (Takeout), ColorNote, Evernote,
           Simplenote, Windows Sticky Notes and folders or ZIP files of Markdown are read on your device, offline. Remote
           links and images in those notes are stored as text.</li>
-        <li><strong>Suggestions for organizing.</strong> The folder, tags, duplicate or related notes and useful details
-          Snotes suggests come from fixed rules applied to your notes, on your device, with no downloads and no
-          connection. Nothing is moved or changed unless you accept it.</li>
+        <li><strong>Help at the foot of the note (“Ayudas al pie de la nota”).</strong> The folder, tags, duplicate or related notes and useful details
+          Snotes suggests come from fixed rules applied to your notes and, with “Aprender de mis cambios” (Learn from my
+          changes), from what it has learned on this device (<a href="#learning">section 4</a>). No model is downloaded
+          and there’s no connection. Nothing is moved or changed unless you accept it.</li>
         <li><strong>Voice notes and photos.</strong> Recordings are stored on your device. “Foto” (Photo) opens the
           system camera.</li>
       </ul>
@@ -206,9 +207,19 @@
           outside the app.</li>
         <li id="learning"><strong>What it learns from your changes.</strong> If “Aprender de mis cambios” (Learn from my changes) is on
           (Settings › General › Secretario; on by default), when you move a note, change its type or tags, or accept or
-          dismiss a suggestion, Snotes stores the note’s keywords (40 at most), the type of its attachments and the app
-          it came from, to make better suggestions. It doesn’t leave the device, isn’t synced and isn’t included in
-          backups. “Lo que ha aprendido” (What it has learned) shows it to you and lets you forget it.</li>
+          dismiss a suggestion of where to file it (folder, tags or type), Snotes stores the note’s keywords (40 at
+          most), the type of its attachments and the app it came from, to make better suggestions. For the other kinds
+          of help it only counts two numbers per kind (how many times you accept it and how many you dismiss it), with
+          nothing from the note. It doesn’t leave the device, isn’t synced and isn’t included in backups. With “Usar el
+          Secretario” (Use the Secretary) off, it neither learns nor uses what it learned, which stays on your device.
+          You can see or forget it in Settings › General › Secretario › “Lo que ha aprendido” (What it has
+          learned).</li>
+        <li><strong>Writes like you.</strong> To write totals and lists the way you usually do, the Secretary reads up
+          to 40 of your recent notes with totals or checkboxes, on your device and offline. What it works out (how you
+          write totals and lists) stays in memory for a few minutes: it isn’t saved to disk or sent anywhere. It’s
+          turned off with “Usar el Secretario” (Use the Secretary).</li>
+        <li><strong>Windows installer.</strong> It installs Snotes for your account only, with no connection.
+          Uninstalling it doesn’t delete your notes, which stay in <code>%APPDATA%\Secret Studios\Snotes</code>.</li>
         <li><strong>Copy before updating.</strong> When a new version changes the database, it first saves a copy next to
           it, without your secrets or your PIN, which is deleted after 30 days. Until then it also keeps what you delete
           permanently and the settings of that time (for example, the connected Google email address).</li>
@@ -329,6 +340,9 @@
           <dd>With its switch in “Dónde se sincroniza” (Where to sync), or “Olvidar este servidor” (Forget this server),
             which deletes its address, your username and your password from this device.</dd>
         </dl>
+        <p>The Snotes server, including the Windows and Docker ones, keeps a log on the computer where you set it up with
+          the IP of the devices that connect and the paths they request, never titles or content. That log stays on your
+          computer: it never reaches us.</p>
       </div>
 
       <div class="tarjeta">
@@ -366,8 +380,11 @@
           <dt>What it receives</dt>
           <dd>A request with no account, token or cookies, identifying itself as “Snotes”. It doesn’t send the version
             you have or anything from your notes. GitHub sees your IP and the time. Snotes doesn’t download or install
-            anything: “Descargar” (Download) and “Ver novedades” (See what’s new) open GitHub in your browser, which
-            connects with its own cookies and settings.</dd>
+            anything on its own: on Windows, only if you press “Actualizar ahora” (Update now) does it download from
+            GitHub that version’s ZIP, its checksum list and the list’s signature (also with no account or cookies),
+            check that the list is signed by Secret Studios and that the ZIP matches it, and install it when you
+            restart. The other buttons (“Descargar” (Download), “Ver novedades” (See what’s new) and the like) open
+            GitHub in your browser, which connects with its own cookies and settings.</dd>
           <dt>What for</dt>
           <dd>Letting you know there’s a new version.</dd>
           <dt>How to turn it off</dt>
@@ -635,6 +652,11 @@
               <td data-etiqueta="Who receives it">Your browser opens GitHub, like any visit.</td>
             </tr>
             <tr>
+              <th scope="row">Press “Actualizar ahora” (Update now) on Windows</th>
+              <td data-etiqueta="Who receives it">GitHub, which sends the version’s ZIP, its checksum list and the list’s
+                signature. It sees your IP and the time, as when checking for versions.</td>
+            </tr>
+            <tr>
               <th scope="row">You tap a link in Settings (Snotes website, privacy policy, legal notice or GitHub)</th>
               <td data-etiqueta="Who receives it">Your browser opens that page, hosted by GitHub (GitHub Pages or
                 github.com), like any visit.</td>
@@ -712,7 +734,9 @@
           system’s lock and, if you can, disk encryption (BitLocker on Windows). No app protects you from malware that
           already controls your device.</li>
         <li><strong>Verifiable downloads.</strong> Each version publishes, next to its files, a
-          <code>SHA256SUMS.txt</code> with the SHA-256 fingerprint of each one. The Android APK is signed; the SHA-256
+          <code>SHA256SUMS.txt</code> with the SHA-256 fingerprint of each one, signed with Ed25519 in
+          <code>SHA256SUMS.txt.sig</code>: on Windows, Snotes won’t install from the app anything whose list doesn’t carry
+          that signature. Public key: <code>QmjIoI06ImNELeeYJFT8ssLwZMx1WGf6yGUlRVRa30w=</code>. The Android APK is signed; the SHA-256
           fingerprint of its certificate is
           <code>5A:A9:6B:92:05:57:BC:43:58:5C:2D:A3:AA:73:C8:3B:5F:B0:29:ED:6E:7B:CE:5C:CA:9D:D0:6C:A3:5B:4C:FF</code>.
           The Windows executable isn’t code-signed yet.</li>
@@ -779,6 +803,12 @@
     <section aria-labelledby="history">
       <h2 id="history"><span class="num">16.</span> Version history</h2>
       <ul class="historial">
+        <li><strong>Version 1.3 (15 December 2026)</strong> For Snotes 1.1.0: on Windows, “Actualizar ahora” (Update
+          now) downloads the new version from GitHub and checks its signature before installing it. The Secretary
+          counts, on your device, which helps you accept or dismiss and reads how you write in your recent notes; when
+          it is off, it does not learn. The Windows installer does not connect to anything and uninstalling does not
+          delete your notes. The Windows and Docker servers keep a log on your computer with the IP addresses of your
+          devices.</li>
         <li><strong>Version 1.2 (13 December 2026)</strong> For Snotes 1.0.5: when you press “Buscar” (Search), a Snotes
           server (from its version 1.3) also replies with its version, so you are told if there is a newer one. The
           command to set up or update the server is only copied: Snotes does not connect to anything for it. Section 9

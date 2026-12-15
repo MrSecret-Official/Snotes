@@ -38,9 +38,9 @@
     <section class="tarjeta destacada antes" aria-labelledby="antes-de-empezar">
     <h2 class="etiqueta" id="antes-de-empezar">Antes de empezar</h2>
     <dl class="ficha">
-    <dt>Lo que consigues</dt><dd>Saber qué hace el Secretario, cómo aceptar o descartar lo que te propone, cómo enseñarle, cómo ver y olvidar lo que ha aprendido, y cómo apagar lo que no quieras.</dd>
+    <dt>Lo que consigues</dt><dd>Saber qué hace el Secretario, cómo aceptar o descartar lo que te propone, cómo hace las cuentas, qué le puedes pedir, cómo enseñarle, cómo ver y olvidar lo que ha aprendido, y cómo apagar lo que no quieras.</dd>
     <dt>Lo que necesitas</dt><dd>Snotes, en Windows o en Android. No hay que instalar ni configurar nada: viene activado.</dd>
-    <dt>Tiempo</dt><dd>Unos 10 minutos de lectura.</dd>
+    <dt>Tiempo</dt><dd>Unos 15 minutos de lectura.</dd>
     </dl>
     </section>
     <h2 id="que-hace-en-pocas-palabras">Qué hace, en pocas palabras</h2>
@@ -48,7 +48,11 @@
     <li><strong>Reconoce el tipo de nota.</strong> Al escribir una receta, un recibo, unos pasos o una lista, la nota cambia de tipo y, según el tipo, muestra una tarjeta con lo que ha entendido.</li>
     <li><strong>Te propone cómo ordenarla.</strong> Al pie de cada nota: en qué carpeta guardarla, qué etiqueta añadir, si ya la tienes repetida, qué título ponerle o cómo convertir una lista en tareas.</li>
     <li><strong>Te deja a mano los datos útiles.</strong> Fechas con su motivo, teléfonos, correos, enlaces, IBAN, números de pedido, códigos, claves Wi-Fi e importes.</li>
+    <li><strong>Hace las cuentas.</strong> Suma las listas con precios, te propone escribir el total y calcula lo que escribes antes de «=».</li>
+    <li><strong>Arregla pequeños fallos del texto.</strong> Líneas cortadas al copiar de un PDF, pasos mal numerados, fechas desordenadas o enlaces con datos de seguimiento.</li>
+    <li><strong>Te prepara lo que le pidas.</strong> Con «Pedir al Secretario…»: un resumen, lo que falta, las cuentas, quién debe a quién o la lista de la compra de una receta.</li>
     <li><strong>Aprende de tus correcciones.</strong> Cuando cambias el tipo de una nota o la mueves a una carpeta, lo recuerda para sugerir mejor la próxima vez.</li>
+    <li><strong>Se adapta a ti.</strong> Escribe los totales y las listas como los escribes tú, y deja de proponerte lo que siempre descartas.</li>
     </ul>
     <p>Salvo el tipo de la nota, que cambia solo y que tú puedes cambiar cuando quieras, nada se mueve ni se cambia sin que lo aceptes.</p>
     <h2 id="los-tipos-que-reconoce">Los tipos que reconoce</h2>
@@ -132,6 +136,36 @@ Para 4 personas
     <td data-etiqueta="Cuándo sale">Otra nota tiene el mismo archivo o el mismo texto.</td>
     </tr>
     <tr>
+    <th scope="row">«Se parece mucho a «…»»</th>
+    <td data-etiqueta="Botón">«Abrir»</td>
+    <td data-etiqueta="Cuándo sale">La nota es nueva (de menos de 2 días) y se parece mucho a otra que ya tienes.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Cita mañana: fijar la nota arriba»</th>
+    <td data-etiqueta="Botón">«Fijar»</td>
+    <td data-etiqueta="Cuándo sale">En «Datos útiles» hay una fecha de hoy o de mañana. Delante va su motivo: «Cita», «Vence», «Plazo», «Reunión»…</td>
+    </tr>
+    <tr>
+    <th scope="row">«Escribir el total: 42,50 €»</th>
+    <td data-etiqueta="Botón">«Añadir»</td>
+    <td data-etiqueta="Cuándo sale">Una lista con tres precios o más y sin total. Lo escribe debajo de la lista.</td>
+    </tr>
+    <tr>
+    <th scope="row">«El total escrito (40,00 €) no cuadra: suma 42,50 €»</th>
+    <td data-etiqueta="Botón">«Corregir»</td>
+    <td data-etiqueta="Cuándo sale">El total que escribiste debajo de la lista no es la suma de los precios.</td>
+    </tr>
+    <tr>
+    <th scope="row">««Leche» está dos veces: quitar la ya marcada»</th>
+    <td data-etiqueta="Botón">«Quitar»</td>
+    <td data-etiqueta="Cuándo sale">Algo está dos veces en la misma lista de tareas, una vez marcado y otra sin marcar.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Lista acabada: desmarca las 12 para volver a usarla»</th>
+    <td data-etiqueta="Botón">«Desmarcar»</td>
+    <td data-etiqueta="Cuándo sale">Has marcado las tareas de una lista (3 o más) y no la has tocado en 2 días. Sobre todo en las que se reutilizan, como la de la compra o la de la maleta.</td>
+    </tr>
+    <tr>
     <th scope="row">«Poner de título «…»»</th>
     <td data-etiqueta="Botón">«Aplicar»</td>
     <td data-etiqueta="Cuándo sale">La nota no tiene título. Lo saca de su primera línea o de su primer encabezado.</td>
@@ -154,8 +188,10 @@ Para 4 personas
     </tbody>
     </table>
     </div>
+    <p>Si el texto es largo, la sugerencia ocupa dos líneas. También puede proponerte pequeños arreglos del texto: se explican un poco más abajo.</p>
     <p>Debajo de la sugerencia también puedes ver:</p>
     <ul>
+    <li>las cuentas de una lista con precios: «Total» y, si tiene casillas, «Hecho» y «Falta» (más en «Las cuentas»);</li>
     <li>cuántas tareas llevas hechas, por ejemplo «2 de 5 tareas hechas», cuando la nota tiene al menos dos;</li>
     <li>«Relacionadas»: notas que se le parecen. Púlsalo para ver la lista y pulsa una para abrirla;</li>
     <li>«Datos útiles»: lo que se explica en el apartado siguiente.</li>
@@ -166,14 +202,56 @@ Para 4 personas
     <li>Para descartarla, pulsa la «x» de su derecha («Descartar»). Verás «Sugerencia descartada», también con «Deshacer». Lo que descartas no vuelve a proponerse en esa nota.</li>
     <li>Si quieres que vuelvan a salir las que descartaste, entra en «Ajustes › General» y, en «Sugerencias descartadas», pulsa «Volver a mostrarlas».</li>
     </ol>
+    <p>Si descartas una y otra vez la misma clase de ayuda (por ejemplo, «Escribir el total»), el Secretario deja de proponerla en todas tus notas. Se explica en <a href="#se-adapta-a-ti">«Se adapta a ti»</a>.</p>
+    <h3 id="pequenos-arreglos-del-texto">Pequeños arreglos del texto</h3>
+    <p>Al pie de la nota, el Secretario también te propone arreglar algunas cosas del texto. Solo cuando está claro y nunca dentro de un bloque de código.</p>
+    <div class="tabla">
+    <table>
+    <thead>
+    <tr>
+    <th scope="col">Lo que ves</th>
+    <th scope="col">Botón</th>
+    <th scope="col">Qué hace</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <th scope="row">«Un enlace lleva datos de seguimiento»</th>
+    <td data-etiqueta="Botón">«Quitar»</td>
+    <td data-etiqueta="Qué hace">Quita del enlace lo que solo sirve para seguir a quien lo abre, como «utm_…» o «fbclid». El enlace lleva al mismo sitio.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Hay 4 líneas cortadas a mitad de frase»</th>
+    <td data-etiqueta="Botón">«Unir»</td>
+    <td data-etiqueta="Qué hace">Une las líneas de un párrafo que se partió al copiarlo de un PDF o de una foto.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Los pasos no van seguidos»</th>
+    <td data-etiqueta="Botón">«Renumerar»</td>
+    <td data-etiqueta="Qué hace">Vuelve a numerar unos pasos cuando falta, sobra o se ha movido alguno.</td>
+    </tr>
+    <tr>
+    <th scope="row">«Las fechas de la lista están desordenadas»</th>
+    <td data-etiqueta="Botón">«Ordenar»</td>
+    <td data-etiqueta="Qué hace">Ordena de la más antigua a la más nueva las líneas que empiezan por una fecha, como «18/12 Luz 45 €».</td>
+    </tr>
+    <tr>
+    <th scope="row">«Hay líneas en blanco de más entre párrafos»</th>
+    <td data-etiqueta="Botón">«Compactar»</td>
+    <td data-etiqueta="Qué hace">Deja una sola línea en blanco entre párrafos.</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>En las recetas no une líneas ni ordena por fechas. Como siempre, el aviso trae «Deshacer».</p>
     <h3 id="ordenar-varias-notas-a-la-vez">Ordenar varias notas a la vez</h3>
     <p>Si tienes carpetas o muchas notas sueltas de un mismo tipo (recetas, listas, recibos o instrucciones):</p>
     <ol class="pasos">
     <li>Abre «Todas las notas».</li>
     <li>Arriba de la lista, en «Todas las notas», pulsa el icono de la bandeja. Al dejar el puntero encima (o mantenerlo pulsado en el móvil) dice «Guardar en carpetas».</li>
     <li>Se abre una ventana. Arriba dice «Según dónde guardas notas parecidas y lo que es cada una. Nada se mueve hasta que lo aceptas.».</li>
-    <li>Si tienes 4 o más notas sueltas de un tipo, la primera fila te propone su carpeta, por ejemplo «Crear «Recetas»» con «78 notas sin carpeta que son recetas». Si ya tienes una carpeta que se llama así, dice «Guardar en «Recetas»». Pulsa la marca de la derecha para hacerlo con todas de una vez.</li>
-    <li>Debajo están las notas que se parecen a las de alguna de tus carpetas, con la carpeta que propone para cada una. Acepta las que quieras, una a una, o todas con «Aceptar las» seguido del número.</li>
+    <li>Si tienes 4 o más notas sueltas de un tipo, la primera fila te propone su carpeta, por ejemplo «Crear la carpeta «Recetas»» con «Tus 78 recetas sin carpeta». Si ya tienes una carpeta que se llama así, dice «Guardar en la carpeta «Recetas»». Pulsa la marca de la derecha para hacerlo con todas de una vez.</li>
+    <li>Debajo están las notas que se parecen a las de alguna de tus carpetas, con la carpeta que propone para cada una. Acepta las que quieras, una a una, o todas con el botón «Guardar las», seguido del número de notas.</li>
     </ol>
     <p>Todo se puede deshacer con «Deshacer» en el aviso que sale abajo. Si deshaces una carpeta recién creada, se borra también la carpeta, porque se ha quedado vacía.</p>
     <p>Si no hay nada que proponer, verás «Nada que ordenar».</p>
@@ -238,6 +316,34 @@ Para 4 personas
 Clave wifi: Casa-2027</code></pre>
     <p>en «Datos útiles» verías la cita, con su fecha y su hora, y la clave Wi-Fi, lista para copiar.</p>
     <p>Nada se abre ni se llama solo: los enlaces, correos y teléfonos se abren únicamente cuando los pulsas. Con una pulsación larga (o con el botón derecho del ratón) copias cualquier dato.</p>
+    <h2 id="las-cuentas">Las cuentas</h2>
+    <p>Cuando una nota tiene una lista con precios, el Secretario la suma solo:</p>
+    <ul>
+    <li><strong>Al pie de la nota</strong> verás «Total» y, si la lista tiene casillas, «Hecho» (lo marcado) y «Falta». Pulsa una cifra para copiarla.</li>
+    <li><strong>Escribir el total.</strong> Si la lista no tiene total, te propone escribirlo debajo. Si ya lo tiene y no cuadra, te propone corregirlo; lo que apuntes debajo del total también cuenta.</li>
+    <li><strong>Lo tachado no cuenta.</strong> Ni una línea tachada ni un precio viejo tachado: en <code>- Leche ~~1,20 €~~ 1,00 €</code> cuenta 1,00 €.</li>
+    <li><strong>Monedas distintas.</strong> Si mezclas, por ejemplo, euros y dólares, no suma nada y te avisa: «Importes en euros y dólares: no se suman juntos».</li>
+    <li><strong>Un horario no es dinero.</strong> En una lista como «Salida 10.30», «Llegada 12.45», esas horas no se suman.</li>
+    </ul>
+    <h3 id="calcular-al-escribir">Calcular al escribir «=»</h3>
+    <ol class="pasos">
+    <li>Escribe una cuenta y acaba la línea con «=», por ejemplo <code>120 entre 4 =</code> o <code>45 + 21% IVA =</code>.</li>
+    <li>Justo debajo aparece el resultado, con «Escribir» al lado.</li>
+    <li>Tócalo (o pulsa Tab en el ordenador) y se escribe detrás del «=». Si no lo quieres, pulsa su «x» («Ahora no»).</li>
+    </ol>
+    <h2 id="pedir-al-secretario">Pedir al Secretario</h2>
+    <p>El Secretario también te prepara un resumen o una tabla con lo útil de una nota. Lo ves antes de usarlo.</p>
+    <ol class="pasos">
+    <li>Abre la nota y pulsa el botón «⋯» de arriba.</li>
+    <li>Elige «Pedir al Secretario…».</li>
+    <li>Elige qué quieres. Solo salen las opciones que tienen sentido para esa nota: «Resumir la nota», «Lo que falta», «Tabla con las cuentas», «Quién debe a quién», «Tabla de ingredientes», «Tabla del recibo», «Tabla de tareas» o «Tabla con los datos útiles».</li>
+    <li>Míralo en la vista previa. Pulsa «Insertar en la nota» para añadirlo al final, o «Copiar» para pegarlo en un mensaje.</li>
+    </ol>
+    <ul>
+    <li><strong>Repartir gastos.</strong> En «Tabla con las cuentas», con «Más» y «Menos» eliges entre cuántas personas se reparte. Empieza en «Sin repartir», salvo que la nota diga cuántos sois, por ejemplo «somos 4».</li>
+    <li><strong>Quién debe a quién.</strong> Apunta quién pagó qué, por ejemplo «Ana pagó la cena 45 €» y «Luis pagó la gasolina 30 €». Verás cuánto ha puesto cada uno, cuánto le toca y quién paga a quién. Una línea como «Ana: 45 €» solo cuenta como un pago si la nota habla de repartir («pagó», «somos 4», «a medias», «bote»…) o si ese nombre sale en dos líneas. Las tiendas, los días y los meses no son personas, y lo que va entre paréntesis no se suma.</li>
+    <li><strong>Lista de la compra.</strong> En una receta, «Tabla de ingredientes» trae el botón «Lista de la compra»: crea una nota nueva de tipo lista, con una casilla por ingrediente. No se guarda en la carpeta ni con la etiqueta que estabas mirando. Si no la querías, pulsa «Deshacer» en el aviso.</li>
+    </ul>
     <h2 id="las-etiquetas-escritas-con-">Las etiquetas escritas con #</h2>
     <p>Cuando traes a Snotes un archivo o una carpeta de notas en Markdown, las palabras con almohadilla del texto, como <code>#viaje</code> o <code>#casa</code>, pasan a ser etiquetas de la nota.</p>
     <p>El Secretario no confunde el código con etiquetas. No cuentan como etiqueta:</p>
@@ -267,11 +373,16 @@ Clave wifi: Casa-2027</code></pre>
     <li>Si una sugerencia no te sirve, descártala con su «x»: también cuenta, en contra.</li>
     <li>Haz lo mismo con otras notas parecidas. A partir de dos ejemplos, el Secretario empieza a proponerlo solo.</li>
     </ol>
+    <h3 id="se-adapta-a-ti">Se adapta a ti</h3>
+    <ul>
+    <li><strong>Escribe como tú.</strong> Cuando escribe un total, usa el mismo formato que tus precios («9,25€», «$9.25»…) y empieza la línea como sueles hacerlo en tus notas («Total:», «TOTAL =»…). La lista de la compra sale con tus casillas y, si sueles poner la cantidad delante («2 kg patatas»), también. Lo saca en el momento de unas pocas notas tuyas recientes con totales o casillas: no guarda nada aparte.</li>
+    <li><strong>Deja de proponer lo que no quieres.</strong> Si descartas 3 veces una misma clase de ayuda (por ejemplo, «Escribir el total») y casi nunca la aceptas, deja de proponerla en todas tus notas. Lo verás en «Lo que ha aprendido». Si la quieres de vuelta, olvídala con su «x».</li>
+    </ul>
     <h2 id="ver-y-olvidar-lo-que-ha-aprendido">Ver y olvidar lo que ha aprendido</h2>
     <ol class="pasos">
     <li>Entra en «Ajustes › General». En el ordenador, Ajustes está en el engranaje de la barra lateral (o con Ctrl y la tecla coma); en el móvil, en la barra de abajo.</li>
     <li>Baja hasta el grupo «Secretario». En la fila «Lo que ha aprendido» verás cuánto lleva aprendido, por ejemplo «12 cosas», o «Nada todavía».</li>
-    <li>Pulsa «Ver». Se abre «Lo que ha aprendido el secretario», con una línea por cada cosa, por ejemplo «Las notas con «factura» van a «Recibos»» y, debajo, «Lo has hecho 3 veces · última, hace una semana».</li>
+    <li>Pulsa «Ver». Se abre «Lo que ha aprendido el Secretario», con una línea por cada cosa, por ejemplo «Las notas con «factura» van a «Recibos»» y, debajo, «Lo has hecho 3 veces · última, hace una semana». Las ayudas que ya no te propone salen así: «No te propone escribir el total de las listas: lo has descartado 4 veces», con «Olvídalo y te lo volverá a proponer» debajo.</li>
     <li>Para olvidar una sola cosa, pulsa la «x» de su línea. Verás el aviso «Olvidado».</li>
     <li>Para olvidarlo todo, pulsa «Olvidar todo» y confírmalo. El Secretario «volverá a sugerir solo con sus reglas».</li>
     </ol>
@@ -288,39 +399,47 @@ Clave wifi: Casa-2027</code></pre>
     </thead>
     <tbody>
     <tr>
+    <th scope="row">«Usar el Secretario»</th>
+    <td data-etiqueta="Dónde">Grupo «Secretario»</td>
+    <td data-etiqueta="Qué pasa si lo apagas">Snotes queda como un cuaderno: nada al pie de las notas, ni cuentas, ni «Pedir al Secretario…», ni resultado al escribir «=», y no aprende nada. Tus notas no cambian, y lo aprendido se queda guardado para cuando lo vuelvas a encender.</td>
+    </tr>
+    <tr>
     <th scope="row">«Reconocer el tipo de nota»</th>
     <td data-etiqueta="Dónde">Grupo «Escritura y lectura»</td>
     <td data-etiqueta="Qué pasa si lo apagas">Las notas no cambian de tipo solas. Tú puedes seguir eligiéndolo a mano.</td>
     </tr>
     <tr>
-    <th scope="row">«Sugerencias para ordenar»</th>
-    <td data-etiqueta="Dónde">Grupo «Escritura y lectura»</td>
+    <th scope="row">«Ayudas al pie de la nota»</th>
+    <td data-etiqueta="Dónde">Grupo «Secretario»</td>
     <td data-etiqueta="Qué pasa si lo apagas">No sale nada al pie de las notas ni el icono «Guardar en carpetas», y no se calcula nada.</td>
     </tr>
     <tr>
     <th scope="row">«Aprender de mis cambios»</th>
     <td data-etiqueta="Dónde">Grupo «Secretario»</td>
-    <td data-etiqueta="Qué pasa si lo apagas">No aprende de tus cambios ni usa lo aprendido.</td>
+    <td data-etiqueta="Qué pasa si lo apagas">No aprende de tus cambios ni usa lo aprendido, y vuelve a proponerte las ayudas que habías descartado muchas veces.</td>
     </tr>
     </tbody>
     </table>
     </div>
-    <p>Puedes volver a encenderlos cuando quieras.</p>
+    <p>«Ayudas al pie de la nota» y «Aprender de mis cambios» solo aparecen con «Usar el Secretario» encendido. Puedes volver a encenderlos cuando quieras.</p>
     <h2 id="privacidad">Privacidad</h2>
     <ul>
     <li><strong>Todo ocurre en tu dispositivo.</strong> El Secretario funciona con reglas fijas y con lo que aprende de tus correcciones, guardado en tu dispositivo. No usa internet, no descarga nada y no hay servidores de por medio.</li>
     <li><strong>Lo que aprende se queda aquí.</strong> Se guarda en la base de datos de Snotes de este dispositivo: no se sincroniza ni va en los respaldos. Si borras una nota para siempre, se borra también lo que aprendió de ella (salvo en la copia de seguridad que Snotes hace antes de actualizarse).</li>
-    <li><strong>Lo que descartas, también.</strong> Las sugerencias descartadas se guardan en este dispositivo y no se sincronizan.</li>
+    <li><strong>Lo que descartas, también.</strong> Las sugerencias descartadas, y cuántas veces has aceptado o descartado cada clase de ayuda, se guardan en este dispositivo y no se sincronizan.</li>
+    <li><strong>Tu estilo no se guarda.</strong> Para escribir como tú, el Secretario mira tus notas recientes en el momento, sin guardar nada aparte.</li>
     <li><strong>Nada se abre solo.</strong> Los enlaces, correos y teléfonos de «Datos útiles» solo se abren si los pulsas.</li>
     </ul>
     <p>El Secretario no tiene nada que ver con la <a href="../agentes/">conexión con agentes</a>, que sirve para otra cosa: que un programa externo de tu ordenador lea tus notas, solo si tú lo activas. El Secretario no la necesita.</p>
     <h2 id="si-algo-falla">Si algo falla</h2>
     <ul>
     <li><strong>Una nota tiene un tipo que no es</strong>: cámbialo a mano con el botón del tipo, arriba de la nota. Se respeta y el Secretario lo aprende.</li>
-    <li><strong>No veo ninguna sugerencia</strong>: comprueba que «Sugerencias para ordenar» está encendido en «Ajustes › General». Al pie de la nota solo propone carpetas y etiquetas que ya tienes; solo «Guardar en carpetas» puede proponer crear una carpeta, y no la crea hasta que lo aceptas. Si la descartaste, usa «Volver a mostrarlas».</li>
+    <li><strong>No veo ninguna sugerencia</strong>: comprueba que «Usar el Secretario» y «Ayudas al pie de la nota» están encendidos en «Ajustes › General», grupo «Secretario». Al pie de la nota solo propone carpetas y etiquetas que ya tienes; solo «Guardar en carpetas» puede proponer crear una carpeta, y no la crea hasta que lo aceptas. Si la descartaste, usa «Volver a mostrarlas».</li>
     <li><strong>Me propone siempre una carpeta que no es</strong>: descarta la sugerencia con su «x», que cuenta en contra. Si viene de lo aprendido, olvídala en «Lo que ha aprendido».</li>
     <li><strong>Una fecha no sale en «Datos útiles»</strong>: tiene que ser futura y llevar su motivo en la misma línea o justo encima («Cita», «Reunión», «Vuelo»…). Una fecha suelta, sin motivo, no se muestra.</li>
     <li><strong>Una clave no sale en «Datos útiles»</strong>: escríbela con dos puntos, por ejemplo «Clave wifi: Casa-2027».</li>
+    <li><strong>Ya no me propone algo que antes sí</strong>: lo has descartado varias veces. Búscalo en «Lo que ha aprendido» («No te propone…») y olvídalo con su «x».</li>
+    <li><strong>No me propone escribir el total</strong>: hacen falta tres precios o más en una sola lista, sin otro total escrito y sin importes fuera de la lista. Lo tachado no cuenta.</li>
     </ul>
     <p class="nota"><a href="../">Ver todas las guías</a></p>
   </main>
