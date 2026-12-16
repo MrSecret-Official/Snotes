@@ -57,7 +57,7 @@ avisar con SmartScreen («Más información» › «Ejecutar de todas formas»).
 el SHA-256 de `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\Snotes-1.1.0-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Snotes-1.1.1-windows-x64.zip -Algorithm SHA256
 ```
 
 Para actualizar, cierra Snotes y descomprime la versión nueva encima de la anterior, reemplazando los archivos. Tus
